@@ -53,7 +53,7 @@ export function LinkCard({ id, title, description, url, image, featured }: LinkC
             <div>
               <h3 className="font-serif text-xl">{title}</h3>
               {description && (
-                <p className="text-black/70 text-sm mt-1">{description}</p>
+                <p className="text-white/70 text-sm mt-1">{description}</p>
               )}
             </div>
           </div>
