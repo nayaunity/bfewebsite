@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/work-with-naya",
     "/claudecode",
     "/ai-video-editor-workshop",
+    "/newspaper-waitlist",
     "/links",
     "/privacy",
     "/terms",
