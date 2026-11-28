@@ -58,6 +58,8 @@ const NON_BLOG_SLUGS = [
   "ai-video-editor-workshop-registered",
   "ai-video-editor-plugin-purchased",
   "ai-video-editor-membership-joined",
+  "newspaper-waitlist",
+  "newspaper-waitlist-signup",
 ];
 
 // Get start of today in Denver timezone (Mountain Time)
@@ -576,6 +578,57 @@ async function getAnalytics() {
   const aiveAbandonedWithEmail = await prisma.abandonedCheckout.count({ where: { email: { not: null } } });
   const aiveAbandonedRecovered = await prisma.abandonedCheckout.count({ where: { recoveredAt: { not: null } } });
 
+  // Personal Newspaper waitlist metrics
+  const [
+    npUniqueToday,
+    npUniqueWeek,
+    npUniqueAllTime,
+    npViewsToday,
+    npViewsWeek,
+    npViewsAllTime,
+    npSignupsToday,
+    npSignupsWeek,
+    npSignupsAllTime,
+    npSignupsByInterest,
+    npByCountry,
+  ] = await Promise.all([
+    prisma.pagePresence.groupBy({
+      by: ["visitorId"],
+      where: { page: "newspaper-waitlist", lastSeenAt: { gte: todayStart } },
+      _count: true,
+    }).then((r) => r.length),
+    prisma.pagePresence.groupBy({
+      by: ["visitorId"],
+      where: { page: "newspaper-waitlist", lastSeenAt: { gte: weekStart } },
+      _count: true,
+    }).then((r) => r.length),
+    prisma.pagePresence.groupBy({
+      by: ["visitorId"],
+      where: { page: "newspaper-waitlist" },
+      _count: true,
+    }).then((r) => r.length),
+    prisma.blogView.count({ where: { slug: "newspaper-waitlist", viewedAt: { gte: todayStart } } }),
+    prisma.blogView.count({ where: { slug: "newspaper-waitlist", viewedAt: { gte: weekStart } } }),
+    prisma.blogView.count({ where: { slug: "newspaper-waitlist" } }),
+    prisma.blogView.count({ where: { slug: "newspaper-waitlist-signup", viewedAt: { gte: todayStart } } }),
+    prisma.blogView.count({ where: { slug: "newspaper-waitlist-signup", viewedAt: { gte: weekStart } } }),
+    prisma.blogView.count({ where: { slug: "newspaper-waitlist-signup" } }),
+    prisma.blogView.groupBy({
+      by: ["title"],
+      where: { slug: "newspaper-waitlist-signup" },
+      _count: { id: true },
+      orderBy: { _count: { id: "desc" } },
+      take: 5,
+    }),
+    prisma.pagePresence.groupBy({
+      by: ["country"],
+      where: { page: "newspaper-waitlist", country: { not: null } },
+      _count: { visitorId: true },
+      orderBy: { _count: { visitorId: "desc" } },
+      take: 10,
+    }),
+  ]);
+
   return {
     site: {
       totalVisitors: totalUniqueVisitors,
@@ -645,6 +698,35 @@ async function getAnalytics() {
       ctaAllTime: ccCtaAllTime,
       conversionRate: ccUniqueAllTime > 0 ? Math.round((ccCtaAllTime / ccUniqueAllTime) * 100) : 0,
       byCountry: ccByCountry
+        .filter((c) => c.country)
+        .map((c) => ({
+          country: c.country as string,
+          countryName: getCountryName(c.country as string),
+          visitors: c._count.visitorId,
+        })),
+    },
+    newspaperWaitlist: {
+      uniqueToday: npUniqueToday,
+      uniqueWeek: npUniqueWeek,
+      uniqueAllTime: npUniqueAllTime,
+      viewsToday: npViewsToday,
+      viewsWeek: npViewsWeek,
+      viewsAllTime: npViewsAllTime,
+      signupsToday: npSignupsToday,
+      signupsWeek: npSignupsWeek,
+      signupsAllTime: npSignupsAllTime,
+      signupRate:
+        npUniqueAllTime > 0
+          ? Math.round((npSignupsAllTime / npUniqueAllTime) * 100)
+          : 0,
+      byInterest: npSignupsByInterest.map((row) => ({
+        interest: (row.title || "Newspaper Signup: unknown").replace(
+          "Newspaper Signup: ",
+          ""
+        ),
+        signups: row._count.id,
+      })),
+      byCountry: npByCountry
         .filter((c) => c.country)
         .map((c) => ({
           country: c.country as string,
@@ -1590,6 +1672,110 @@ export default async function AnalyticsPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Personal Newspaper Waitlist */}
+      <div className="mb-8">
+        <div className="flex items-center gap-3 mb-4">
+          <h2 className="font-serif text-xl text-[var(--foreground)]">
+            Personal Newspaper Waitlist
+          </h2>
+          <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--cta-bg)]/10 text-[var(--accent)]">
+            WAITLIST
+          </span>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-4">
+            <p className="text-sm font-medium text-[var(--gray-600)] mb-3">Unique Visitors</p>
+            <div className="flex gap-4">
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.uniqueToday}</p>
+                <p className="text-xs text-[var(--gray-600)]">Today</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.uniqueWeek}</p>
+                <p className="text-xs text-[var(--gray-600)]">Week</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.uniqueAllTime}</p>
+                <p className="text-xs text-[var(--gray-600)]">All Time</p>
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-4">
+            <p className="text-sm font-medium text-[var(--gray-600)] mb-3">Page Views</p>
+            <div className="flex gap-4">
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.viewsToday}</p>
+                <p className="text-xs text-[var(--gray-600)]">Today</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.viewsWeek}</p>
+                <p className="text-xs text-[var(--gray-600)]">Week</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.viewsAllTime}</p>
+                <p className="text-xs text-[var(--gray-600)]">All Time</p>
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-4">
+            <p className="text-sm font-medium text-[var(--gray-600)] mb-3">
+              Signups ({analytics.newspaperWaitlist.signupRate}% of visitors)
+            </p>
+            <div className="flex gap-4">
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.signupsToday}</p>
+                <p className="text-xs text-[var(--gray-600)]">Today</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.signupsWeek}</p>
+                <p className="text-xs text-[var(--gray-600)]">Week</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--foreground)]">{analytics.newspaperWaitlist.signupsAllTime}</p>
+                <p className="text-xs text-[var(--gray-600)]">All Time</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {analytics.newspaperWaitlist.byInterest.length > 0 && (
+            <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--card-border)]">
+                <h3 className="font-semibold text-sm text-[var(--foreground)]">What Signups Want</h3>
+              </div>
+              <div className="divide-y divide-[var(--card-border)]">
+                {analytics.newspaperWaitlist.byInterest.map((row) => (
+                  <div key={row.interest} className="px-4 py-2 flex items-center justify-between gap-2">
+                    <span className="truncate text-sm text-[var(--foreground)]">{row.interest}</span>
+                    <span className="flex-shrink-0 text-sm font-semibold text-[var(--foreground)]">{row.signups}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {analytics.newspaperWaitlist.byCountry.length > 0 && (
+            <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--card-border)]">
+                <h3 className="font-semibold text-sm text-[var(--foreground)]">Waitlist Visitors by Country</h3>
+              </div>
+              <div className="divide-y divide-[var(--card-border)] max-h-48 overflow-y-auto">
+                {analytics.newspaperWaitlist.byCountry.map((country, index) => (
+                  <div key={country.country} className="px-4 py-2 flex items-center justify-between">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[var(--gray-100)] flex items-center justify-center text-xs text-[var(--gray-600)]">
+                        {index + 1}
+                      </span>
+                      <span className="truncate text-sm text-[var(--foreground)]">{country.countryName}</span>
+                    </div>
+                    <span className="flex-shrink-0 ml-2 text-sm font-semibold text-[var(--foreground)]">{country.visitors}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
