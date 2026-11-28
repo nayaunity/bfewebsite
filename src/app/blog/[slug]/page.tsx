@@ -196,7 +196,7 @@ function renderContent(content: string) {
     if (trimmed.startsWith("### ")) {
       elements.push(
         <h3 key={keyIndex++} className="font-serif text-xl md:text-2xl mt-8 mb-3 text-[var(--foreground)]">
-          {trimmed.slice(4)}
+          {parseInlineMarkdown(trimmed.slice(4), `h3-${keyIndex}`)}
         </h3>
       );
       i++;
@@ -207,7 +207,7 @@ function renderContent(content: string) {
     if (trimmed.startsWith("## ")) {
       elements.push(
         <h2 key={keyIndex++} className="font-serif text-2xl md:text-3xl mt-12 mb-4 text-[var(--foreground)]">
-          {trimmed.slice(3)}
+          {parseInlineMarkdown(trimmed.slice(3), `h2-${keyIndex}`)}
         </h2>
       );
       i++;
