@@ -196,6 +196,8 @@ See `src/app/globals.css` for the full variable list.
 
 **IMPORTANT**: NEVER commit, push, merge, or deploy unless the user explicitly asks you to. Do not chain these actions together automatically. Wait for explicit instructions for each step.
 
+**Exception, set by Naya on November 28, 2026: blog post updates auto deploy.** New blog posts, edits to existing posts, and code changes whose only purpose is to make a post render correctly ship without asking: write the post to production Turso and run the full deploy chain below. Test first, then report what shipped. Everything else (features, pages, pricing, workers, infrastructure) still waits for an explicit instruction.
+
 **CRITICAL**: Deployments MUST ALWAYS be made from the `main` branch. NEVER run `vercel --prod` from any other branch. If you are on a feature branch, the deploy flow is:
 1. Commit changes on the current branch
 2. Push the current branch

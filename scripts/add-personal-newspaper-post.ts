@@ -47,15 +47,18 @@ Here's how you can build yours.
 
 ## 01. What you'll need
 
-Good news: **you only need to purchase two things.** I've linked the exact products I used below. I ordered both from Amazon, and they arrived the next day.
+Good news: **you only need to purchase two things.** Here are the exact products I used. I ordered both from Amazon, and they arrived the next day.
+
+- [CanaKit Raspberry Pi 5 Essentials Starter Kit (4GB RAM)](${PI_KIT_URL})
+- [Rongta 80mm Thermal Receipt Printer](${PRINTER_URL})
 
 As an Amazon Associate, I earn from qualifying purchases.
 
-### The Raspberry Pi
+### [CanaKit Raspberry Pi 5 Essentials Starter Kit (4GB RAM)](${PI_KIT_URL})
 
 A Raspberry Pi is essentially a tiny computer. It's going to run our software, communicate with our printer, and make sure our newspaper prints automatically every morning.
 
-I recommend this specific starter kit because it includes:
+I recommend [this specific starter kit](${PI_KIT_URL}) because it includes:
 
 - Raspberry Pi 5 (4GB RAM)
 - Protective case
@@ -68,11 +71,11 @@ You don't need to purchase any of these components separately.
 
 [[Get the CanaKit Raspberry Pi 5 starter kit on Amazon|${PI_KIT_URL}]]
 
-### The thermal printer
+### [Rongta 80mm Thermal Receipt Printer](${PRINTER_URL})
 
 This is what will physically print your newspaper.
 
-Thermal printers use heat instead of ink, which means you don't need to purchase ink cartridges. This particular printer also has an automatic cutter, so your newspaper will be cut for you once it's finished printing.
+Thermal printers use heat instead of ink, which means you don't need to purchase ink cartridges. [This particular printer](${PRINTER_URL}) also has an automatic cutter, so your newspaper will be cut for you once it's finished printing.
 
 Mine came with:
 
@@ -102,6 +105,8 @@ I had never assembled a Raspberry Pi before. There was a lot I didn't know:
 Whenever I got confused, I took a picture of my hardware, uploaded it to AI, and asked it to walk me through the next step.
 
 This is one of my favorite ways to use AI: acquiring an entirely new skill by actually doing the thing.
+
+The prompt below already names my exact equipment, the [CanaKit Raspberry Pi 5 starter kit](${PI_KIT_URL}) and the [Rongta 80mm thermal printer](${PRINTER_URL}), so your AI assistant gives you instructions for the hardware in front of you instead of generic advice.
 
 ### Copy and paste this prompt into your AI assistant
 
@@ -688,7 +693,7 @@ No. This was my first hardware build. There is no soldering required.
 
 ### Do I need to buy anything besides the two linked products?
 
-Not to recreate my initial build, assuming you already have a computer with a compatible USB connection and Wi-Fi. The kits include the necessary components, cables, memory card, and starter paper.
+Not to recreate my initial build, assuming you already have a computer with a compatible USB connection and Wi-Fi. The [CanaKit Raspberry Pi 5 starter kit](${PI_KIT_URL}) and the [Rongta 80mm thermal printer](${PRINTER_URL}) include the necessary components, cables, memory card, and starter paper.
 
 ### Does my laptop need to stay on overnight?
 
@@ -700,7 +705,7 @@ Yes, if you want it to automatically run your scheduled printing tasks. The prin
 
 ### Do I need to buy ink?
 
-No. Thermal printers use heat instead of ink. You'll only need replacement thermal paper.
+No. Thermal printers use heat instead of ink. You'll only need replacement thermal paper for the [Rongta printer](${PRINTER_URL}).
 
 ### Will the code automatically read my emails and calendar?
 
