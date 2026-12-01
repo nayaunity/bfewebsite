@@ -19,7 +19,7 @@ const SKOOL_CTA = `[[Join Disgustingly Paid on Skool|https://www.skool.com/disgu
 
 const content = `${SKOOL_CTA}
 
-Most creators pitch brands by guessing. You pick a company you like, write a nice email, and hope. I wanted a system built on evidence, so in September I spent a day building a [Claude](https://claude.ai) plugin that works backwards from proof. It studies creators my size, finds the brands that are verifiably paying them, and drafts pitches I review before anything goes out.
+Most creators pitch brands by guessing. You pick a company you like, write a nice email, and hope. I wanted a system built on evidence, so in September I spent a day building a [Codex](https://openai.com/codex) agent that works backwards from proof. It studies creators my size, finds the brands that are verifiably paying them, and drafts pitches I review before anything goes out.
 
 Below is every step, the prompt behind it, what broke on the first run, and what I changed.
 
@@ -27,7 +27,7 @@ Below is every step, the prompt behind it, what broke on the first run, and what
 
 You'll need:
 
-- [Claude](https://claude.ai) with browser access. I use [Claude in Chrome](https://claude.com/chrome), because the built-in browser couldn't scroll [Instagram](https://instagram.com).
+- [Codex](https://openai.com/codex) with browser access. Point it at a Chrome window you control rather than a fresh one, because it needs a session that is already signed in to [Instagram](https://instagram.com).
 - To be signed in to Instagram in that browser
 - A folder for results. Mine is a folder named brand-pitch in [Google Drive](https://drive.google.com).
 
@@ -174,7 +174,7 @@ async function main() {
   const data = {
     title: 'How I Built an AI Agent That Finds Brands Already Paying Creators Like Me',
     excerpt:
-      'A step by step build for a Claude agent that studies creators your size, proves which brands are verifiably paying them, and drafts pitches you approve before anything goes out. Every prompt included, plus the three things that broke on the first run.',
+      'A step by step build for a Codex agent that studies creators your size, proves which brands are verifiably paying them, and drafts pitches you approve before anything goes out. Every prompt included, plus the three things that broke on the first run.',
     content,
     author: 'Nyaradzo',
     category: 'Coding',
@@ -183,7 +183,7 @@ async function main() {
       'agents',
       'brand deals',
       'creators',
-      'Claude',
+      'Codex',
       'automation',
     ]),
     featured: false,
