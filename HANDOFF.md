@@ -8,6 +8,13 @@
 - Enquiry buttons and the brief form open email drafts to naya@bfepartnerships.com; they do not send messages or submit leads to a server.
 - Validation: production build and TypeScript passed; changed React files lint clean; browser checked desktop/mobile, all seven offer controls, five audience paths, project previews/video, filters, mobile menu, empty brief validation, and no broken images or console errors. The production email-handler test verifies recipient, subjects, Unicode/multiline encoding, and whitespace guards without sending email.
 
+### Follow-up fixes, December 13
+
+- Mobile/tablet hero (up to 800px): a grid gives the portrait its own row. Heading, cursor, folder, notification, and project windows cannot overlap the photo. Verified at 320, 393, 430, and 768px frame widths.
+- Email composer now has a native About selector for all five enquiry paths. It synchronizes with the section-three audience selector and updates the draft subject/body and question. Automated tests exercise changes from both selectors.
+- Desktop hero uses the untouched 4284px original at widths >=1101px. The existing crop excludes the background people; wider screens use 32% vertical positioning for headroom. Smaller views use the background-cleaned photo.
+- Partner order is Microsoft, Amazon, OpenAI, LinkedIn, Anthropic, as requested.
+
 ---
 
 # Session Handoff — October 10, 2026 (AI Video Editor Workshop registration page, $147)

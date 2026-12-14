@@ -12,7 +12,7 @@ function element(value = '') {
 }
 
 const ids = ['experience-dialog','experience-dialog-content','visitor-type','visitor-pronoun',
-  'visitor-ambition','invitation-response-title','invitation-response-copy','brief-route',
+  'visitor-ambition','invitation-response-title','invitation-response-copy','brief-type',
   'brief-context-label','brief-status','brief-form','brief-company','brief-context','brief-timing'];
 const nodes = Object.fromEntries(ids.map(id => ['#' + id, element()]));
 nodes['.invitation-work-link'] = element();
@@ -51,6 +51,11 @@ const timing = 'Q1 + Q2 / 2027';
 for (const [audience, subject, opening] of audiences) {
   nodes['#visitor-type'].value = audience;
   nodes['#visitor-type'].events.change();
+  assert.equal(nodes['#brief-type'].value, audience, 'Invitation choice must update the brief selector');
+  nodes['#visitor-type'].value = 'brand';
+  nodes['#brief-type'].value = audience;
+  nodes['#brief-type'].events.change();
+  assert.equal(nodes['#visitor-type'].value, audience, 'Brief selector must update the invitation');
   nodes['#brief-company'].value = company;
   nodes['#brief-context'].value = message;
   nodes['#brief-timing'].value = timing;

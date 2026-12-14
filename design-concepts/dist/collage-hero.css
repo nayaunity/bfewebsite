@@ -11,6 +11,9 @@
   background:var(--studio-sky);
   color:var(--studio-ink);
 }
+/* The desktop crop excludes the upper row of seats, so it can use the
+   untouched 4284px original. Smaller layouts use the cleaned portrait. */
+.collage-photo-sources { display:contents; }
 .collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; z-index:-2; }
 .collage-hero:before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#fffef545,transparent 37%,transparent 75%,#fffef515); }
 .collage-heading { position:absolute; top:7%; left:4.5%; z-index:2; width:37%; max-width:480px; }
@@ -58,7 +61,7 @@
 .collage-selected-note { position:absolute; right:5%; bottom:4.6%; font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--studio-ink); background:var(--butter); padding:4px 8px; transform:rotate(-3deg); }
 .collage-hero :focus-visible { outline:3px solid var(--studio-blue); outline-offset:5px; }
 @media(min-width:1101px) { .collage-greeting { white-space:nowrap; font-size:.92em; } }
-@media(min-width:1600px) { .collage-photo { object-position:50% 40%; }.collage-heading { top:9%; }.collage-content-window { left:7%; width:270px; }.collage-content-window>img { height:200px; }.collage-notification { width:320px; }.collage-ai-window { width:310px; }.collage-ai-window>img { height:185px; } }
+@media(min-width:1600px) { .collage-photo { object-position:50% 32%; }.collage-heading { top:9%; }.collage-content-window { left:7%; width:270px; }.collage-content-window>img { height:200px; }.collage-notification { width:320px; }.collage-ai-window { width:310px; }.collage-ai-window>img { height:185px; } }
 @media(max-width:1100px) {
   .collage-hero { height:750px; }
   .collage-photo { object-position:50% 42%; }
@@ -81,75 +84,114 @@
   .collage-dock>button { font-size:.7rem; padding:12px 14px; }
   .collage-selected-note { display:none; }
 }
+/* On phones and portrait tablets, the photo has its own grid row. Nothing
+   floats over the portrait, even when the headline wraps or text is enlarged. */
 @media(max-width:800px) {
-  .collage-hero { height:800px; }
-  .collage-photo { object-position:50% 46%; }
-  .collage-heading { width:45%; top:6%; }
-  .collage-heading h1 { font-size:4.3rem; }
-  .collage-selection { padding-inline:10px; margin-left:-5px; }
-  .collage-eyebrow { max-width:230px; line-height:1.5; margin-bottom:20px; }
-  .collage-cursor { right:5%; bottom:-40px; }
-  .collage-cursor>span { font-size:.8rem; padding:5px 12px; }
-  .collage-notification { width:210px; top:6%; }
-  .collage-notification h2 { font-size:1rem; }
-  .collage-notification>p:not(:first-child) { font-size:.7rem; }
-  .collage-notification>a { font-size:.7rem; padding-block:10px; }
-  .collage-folder { top:34%; right:3%; width:150px; }
-  .collage-folder>span:last-child { font-size:.7rem; }
-  .collage-content-window { bottom:18%; width:180px; }
-  .collage-content-window>img { height:135px; }
-  .collage-window-caption { font-size:.9rem; }
-  .collage-ai-window { width:185px; bottom:17%; }
-  .collage-ai-window>img { height:130px; }
-  .collage-play { font-size:.65rem; }
-  .collage-caption { display:none; }
-  .collage-dock { left:50%; right:auto; transform:translateX(-50%); bottom:5%; }
-  .collage-dock>button { font-size:.8rem; padding:13px 20px; }
-}
-@media(max-width:560px) {
-  .collage-hero { height:870px; }
-  .collage-photo { object-position:51% 47%; }
-  .collage-hero:before { background:linear-gradient(180deg,#fffef540,transparent 35%,transparent 85%,#26334c25); }
-  .collage-heading { top:27px; left:25px; width:62%; }
-  .collage-eyebrow { font-size:.45rem; letter-spacing:.045em; padding:7px 8px; margin-bottom:22px; max-width:none; }
-  .collage-heading h1 { font-size:3.75rem; }
-  .collage-selection { margin-top:14px; padding:8px 12px 10px 7px; }
+  .collage-hero {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:22px 18px;
+    height:auto;
+    padding:28px 24px 26px;
+    background:var(--desktop-bg,var(--studio-paper));
+  }
+  .collage-hero:before { display:none; }
+  .collage-heading {
+    position:relative;
+    inset:auto;
+    grid-column:1/-1;
+    grid-row:1;
+    width:100%;
+    max-width:none;
+    padding-bottom:36px;
+  }
+  .collage-eyebrow { font-size:.55rem; letter-spacing:.04em; line-height:1.5; margin-bottom:22px; padding:7px 8px; max-width:none; }
+  .collage-heading h1 { font-size:clamp(2.5rem,11.5vw,4.8rem); }
+  .collage-greeting { white-space:nowrap; }
+  .collage-selection { padding:8px 12px 10px 7px; margin:14px 0 0; }
   .collage-selection em { font-size:1.06em; }
-  .collage-cursor { right:0; bottom:-33px; }
+  .collage-cursor { right:auto; left:34%; bottom:12px; }
   .collage-cursor>svg { width:26px; height:31px; }
   .collage-cursor>span { font-size:.75rem; padding:5px 10px; transform:translateY(13px); }
-  .collage-notification { top:328px; right:16px; width:158px; padding:12px 12px 0; border-radius:11px; }
-  .collage-notification>p:first-child { font-size:.56rem; gap:6px; margin-bottom:7px; }
-  .notification-icon { width:19px; height:19px; font-size:.8rem; border-radius:4px; }
-  .collage-notification h2 { font-size:.9rem; }
-  .collage-notification>p:not(:first-child) { display:none; }
-  .collage-notification>a { margin:12px -12px 0; font-size:.62rem; padding:10px 5px; gap:5px; }
-  .collage-folder { top:80px; right:12px; width:114px; transform:rotate(6deg); }
-  .folder-graphic { width:91px; height:60px; margin-bottom:10px; border-radius:5px; }
-  .folder-graphic:before { width:40px; height:12px; top:-8px; }
-  .folder-graphic:after { inset:7px -1px -1px; border-radius:5px; }
-  .collage-folder>span:last-child { font-size:.6rem; }
-  .collage-content-window { width:143px; left:19px; bottom:170px; transform:rotate(-5deg); }
-  .collage-content-window>img { height:110px; }
-  .collage-window-bar { padding:7px 7px; font-size:.45rem; gap:4px; }
-  .window-dots { gap:3px; }.window-dots>i { width:4px; height:4px; }
-  .collage-window-caption { font-size:.8rem; padding:8px; }
-  .collage-ai-window { width:163px; right:18px; bottom:125px; transform:rotate(4deg); }
-  .collage-ai-window>img { height:106px; }
-  .collage-play { font-size:.6rem; padding:9px 10px; }
-  .collage-dock { bottom:29px; padding:3px; width:max-content; max-width:calc(100% - 30px); }
-  .collage-dock>button { font-size:.7rem; padding:12px 15px; }
-  .collage-dock>a { font-size:1.2rem; padding:7px 13px; }
+  .collage-folder {
+    position:relative;
+    inset:auto;
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+    justify-self:end;
+    width:clamp(82px,24vw,150px);
+    margin-top:25px;
+    transform:rotate(5deg);
+    z-index:3;
+  }
+  .collage-folder .folder-graphic { width:80%; height:auto; aspect-ratio:1.5; margin-bottom:10px; }
+  .collage-folder .folder-graphic:before { width:40%; height:12px; top:-8px; }
+  .collage-folder>span:last-child { display:inline-block; font-size:clamp(.55rem,2.2vw,.75rem); line-height:1.3; }
+  .collage-photo {
+    position:relative;
+    inset:auto;
+    grid-column:1/-1;
+    grid-row:2;
+    z-index:0;
+    width:100%;
+    height:auto;
+    aspect-ratio:1086/1448;
+    object-fit:contain;
+    object-position:center;
+    border:6px solid var(--studio-paper);
+    border-radius:6px;
+    box-shadow:0 10px 25px var(--collage-shadow);
+  }
+  .collage-notification {
+    position:relative;
+    inset:auto;
+    grid-column:1/-1;
+    grid-row:3;
+    width:100%;
+    padding:15px 17px 0;
+  }
+  .collage-notification h2 { font-size:1.1rem; }
+  .collage-notification>p:first-child { font-size:.68rem; margin-bottom:9px; }
+  .collage-notification>p:not(:first-child) { display:block; font-size:.8rem; max-width:none; }
+  .collage-notification>a { margin:13px -17px 0; font-size:.75rem; padding:12px 8px; }
+  .collage-content-window,.collage-ai-window {
+    position:relative;
+    inset:auto;
+    grid-row:4;
+    width:100%;
+    align-self:start;
+    margin-top:8px;
+  }
+  .collage-content-window { grid-column:1; transform:rotate(-3deg); }
+  .collage-ai-window { grid-column:2; transform:rotate(3deg); }
+  .collage-content-window>img,.collage-ai-window>img { height:clamp(100px,27vw,190px); }
+  .collage-window-bar { padding:8px 7px; font-size:.5rem; gap:4px; }
+  .collage-window-bar .window-dots { gap:3px; }
+  .collage-window-bar .window-dots>i { width:4px; height:4px; }
+  .collage-window-caption { font-size:.85rem; padding:9px; }
+  .collage-play { font-size:.65rem; padding:10px 7px; gap:6px; }
+  .collage-caption,.collage-selected-note { display:none; }
+  .collage-dock {
+    position:relative;
+    inset:auto;
+    grid-column:1/-1;
+    grid-row:5;
+    justify-self:center;
+    transform:none;
+    width:max-content;
+    max-width:100%;
+    margin-top:8px;
+    padding:3px;
+  }
+  .collage-dock>button { font-size:.75rem; padding:12px 14px; }
+  .collage-dock>a { font-size:1.2rem; padding:7px 12px; }
 }
-@media(max-width:390px) {
-  .collage-heading { left:20px; }
-  .collage-heading h1 { font-size:3.2rem; }
-  .collage-eyebrow { font-size:.4rem; padding-inline:6px; }
-  .collage-folder { right:8px; top:83px; width:100px; }
-  .folder-graphic { width:80px; height:54px; }
-  .collage-folder>span:last-child { font-size:.52rem; }
-  .collage-notification { top:290px; width:145px; }
-  .collage-content-window { left:14px; width:133px; }
-  .collage-ai-window { right:14px; width:148px; }
-  .collage-dock>button { font-size:.65rem; padding-inline:12px; }
+@media(max-width:360px) {
+  .collage-hero { padding-inline:18px; gap:20px 14px; }
+  .collage-eyebrow { font-size:.45rem; }
+  .collage-heading h1 { font-size:11.5vw; }
+  .collage-folder { width:78px; }
+  .collage-window-bar { font-size:.43rem; }
+  .collage-dock>button { font-size:.65rem; padding-inline:10px; }
 }
