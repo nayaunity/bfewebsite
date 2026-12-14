@@ -110,7 +110,7 @@ function initStudioExperiences() {
       const workLink=document.querySelector('.invitation-work-link');
       if(concept!=='world') workLink.dataset.project=path.project;
       if(concept==='world') {
-        const destinations={brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/content-coaching',executive:'/content-coaching',support:'/work-with-naya#support'};
+        const destinations={brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/content-coaching',executive:'/content-coaching'};
         workLink.href=`${live}${destinations[value]}`;
         workLink.textContent=['agency','vc'].includes(value) ? 'See the workshop agenda' : ['founder','executive'].includes(value) ? 'Explore the 90-day engagement' : 'See the approach';
       }

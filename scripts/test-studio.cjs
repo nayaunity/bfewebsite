@@ -16,7 +16,7 @@ function setup(search = '') {
     });
     return elements.get(key);
   };
-  const offers = Array.from({ length: 4 }, (_, i) => Object.assign(element(`offer-${i}`), { dataset: { offer: String(i) } }));
+  const offers = Array.from({ length: 3 }, (_, i) => Object.assign(element(`offer-${i}`), { dataset: { offer: String(i) } }));
   const document = {
     querySelector: element,
     querySelectorAll: selector => selector === '[data-offer]' ? offers : [],
@@ -27,7 +27,7 @@ function setup(search = '') {
   return { element, offers, window };
 }
 
-for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support']) {
+for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
   const { element, window } = setup(`?inquiry=${path}`);
   assert.equal(element('#brief-type').value, path);
   assert.equal(element('#visitor-type').value, path);
@@ -57,7 +57,7 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   element('#brief-form').handlers.submit({ preventDefault() {} });
   assert.equal(window.location.href, '');
   assert.ok(element('#brief-context').focused);
-  ['brand', 'agency', 'founder', 'support'].forEach((path, i) => {
+  ['brand', 'agency', 'founder'].forEach((path, i) => {
     offers[i].handlers.click();
     assert.match(element('#experience-dialog-content').innerHTML, new RegExp(`data-inquiry="${path}"`));
     element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry: path } }) } });
@@ -73,7 +73,9 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   photoLayers.forEach(layer => assert.match(layer, /style="visibility:hidden"/, 'The server HTML must never expose an incomplete portrait.'));
   assert.doesNotMatch(html, /data-offer=/, 'Homepage offers must lead directly to the composer, without a repeated sales modal.');
   const inquiries = [...html.matchAll(/<a[^>]*href="#brief-form"[^>]*data-inquiry="([^"]+)"[^>]*>/g)].map(match => match[1]);
-  assert.deepEqual(inquiries, ['agency', 'support']);
+  assert.deepEqual(inquiries, ['agency']);
+  assert.doesNotMatch(html, /coaching graduate|returning client|value="support"|data-inquiry="support"/);
+  assert.match(html, /href="\/content-coaching#ownership-title">See what you take with you/);
   assert.match(html, /href="\/content-coaching">Explore the 90-day engagement/);
   const { element } = setup();
   for (const inquiry of inquiries) {
@@ -87,9 +89,13 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   element('#visitor-type').value = 'vc';
   element('#visitor-type').handlers.change();
   assert.equal(element('.invitation-work-link').href, '/workshops');
-  for (const [inquiry, destination] of Object.entries({brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/content-coaching',executive:'/content-coaching',support:'/work-with-naya#support'})) {
+  for (const [inquiry, destination] of Object.entries({brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/content-coaching',executive:'/content-coaching'})) {
     const context = setup(`?inquiry=${inquiry}`);
     assert.equal(context.element('.invitation-work-link').href, destination);
   }
 }
-console.log('Studio flows passed: six enquiry paths, direct workshop/support CTAs and dedicated offer destinations, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');
+{
+  const { element } = setup('?inquiry=support');
+  assert.equal(element('#brief-type').value, 'brand', 'Retired support URLs must fall back to a valid prospect inquiry.');
+}
+console.log('Studio flows passed: five prospect enquiry paths, direct workshop CTA and dedicated offer destinations, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');

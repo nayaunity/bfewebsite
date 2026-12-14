@@ -17,12 +17,6 @@ const studioOffers = [
     copy:'A 90-day engagement for founders and executives whose expertise should carry more weight in the market. We sharpen your point of view, connect it to the decisions your buyers face, and build an AI content team around your brand. Build the team in month one, hone what works in month two, and establish sustainable autonomous operations in month three.',
     formats:'Weekly 1:1 content coaching / Executive positioning & voice guide / Your AI content team / Shared support channel / Monthly results report',
     cta:'Discuss 1:1 coaching', subject:'Executive Content Coaching Inquiry', inquiry:'founder'
-  },
-  {
-    label:'After coaching', title:'Protect the voice you’ve established.',
-    copy:'Once your AI content team is trained, we can keep supporting it with monthly review and tuning. Prefer to run it yourself? We can discuss access to your trained system without ongoing team review.',
-    formats:'For coaching graduates / Managed support or independent use',
-    cta:'Discuss ongoing support', subject:'Ongoing AI Content Support Inquiry', inquiry:'support'
   }
 ];
 
@@ -66,13 +60,5 @@ const studioPaths = {
     description:'A half-day content workshop for 15 to 30 portfolio founders, with individual social audits. Founders who want hands-on support can continue into 1:1 content coaching, with the option for your firm to sponsor it.',
     category:'VC portfolio workshops', project:'editor',
     question:'How many portfolio founders would take part, what do they need help with, and are you considering a workshop or sponsored coaching?'
-  },
-  support: {
-    pronoun:'I’m', phrase:'a coaching graduate', subject:'Ongoing Content Support Inquiry',
-    ambition:'keep my content system working for me',
-    title:'Keep the momentum. Make the system yours.',
-    description:'After coaching, continue with monthly review and tuning or use your trained AI system independently. We can find the level of support that fits the way you work.',
-    category:'Support after coaching', project:'editor',
-    question:'How is your content system working, and would you like ongoing review and tuning or to run it independently?'
   }
 };

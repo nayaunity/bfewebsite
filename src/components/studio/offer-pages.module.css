@@ -59,6 +59,7 @@
 .workshopPhoto { overflow:hidden; border:1px solid var(--card-border); border-radius:8px; background:var(--card-bg); box-shadow:6px 8px 0 var(--studio-shadow); }
 .workshopPhoto img { display:block; width:100%; height:auto; }
 .workshopPhoto figcaption { padding:16px 20px; font:italic 20px/1.4 Georgia,serif; border-top:1px solid var(--card-border); }
+.workshopBusinessHeading { max-width:1100px; font-size:clamp(36px,4.5vw,62px); margin-bottom:42px; }
 .forward { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start; padding:38px; margin-top:30px; }
 .forward h2 { font-size:31px; margin-bottom:18px; }
 .forward p { line-height:1.75; }

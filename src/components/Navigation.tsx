@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- SiteFrame routes cross-page clicks; contact anchors stay native on the homepage. */
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -40,13 +41,13 @@ function SiteNavigation() {
         <nav className="site-desktop-links" aria-label="Main navigation">
           {primaryLinks.map(link => <Link key={link.href} href={link.href} aria-current={current(link.href) ? "page" : undefined}>{link.label}</Link>)}
         </nav>
-        <Link className="site-nav-contact" href="/#contact">Let’s make something <span aria-hidden="true">↗</span></Link>
+        <a className="site-nav-contact" href="/#brief-form">Start a conversation <span aria-hidden="true">↗</span></a>
         <button ref={menuButton} className="site-menu-toggle" aria-expanded={open} aria-controls="studio-site-menu" onClick={() => setOpen(!open)}>Menu <span aria-hidden="true">{open ? "−" : "+"}</span></button>
       </div>
       <div id="studio-site-menu" className="site-menu-panel" hidden={!open}>
         <nav aria-label="More navigation">
           {menuLinks.map((link, i) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={current(link.href) ? "page" : undefined}><small>0{i + 1}</small>{link.label}<span aria-hidden="true">→</span></Link>)}
-          <Link href="/#contact" onClick={() => setOpen(false)}><small>0{menuLinks.length + 1}</small>Let’s make something<span aria-hidden="true">→</span></Link>
+          <a href="/#brief-form" onClick={() => setOpen(false)}><small>0{menuLinks.length + 1}</small>Start a conversation<span aria-hidden="true">→</span></a>
         </nav>
         <div className="site-menu-utilities"><button onClick={() => { setOpen(false); setSubscribing(true); }}>Subscribe to the notes ↗</button><AuthButton /><DarkModeToggle /></div>
       </div>

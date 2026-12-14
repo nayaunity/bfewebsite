@@ -39,16 +39,20 @@ export default function WorkshopsPage() {
         footer={<div className={styles.heroFooter}><Link className="studio-action" href="/?inquiry=agency#brief-form">Plan a workshop <span aria-hidden="true">↗</span></Link><a className={styles.textLink} href="#agenda">See the agenda ↓</a><p>One brief. Everything your decision-maker needs.</p></div>}>
         <figure className={styles.workshopPhoto}>
           <WindowBar title="inside-the-workshop" detail="In the room" />
-          <Image src="/images/naya-workshop-participants.png" alt="Naya leading an AI workshop as participants raise their hands, with laptops open across the room" width={1179} height={655} sizes="(max-width: 850px) 80vw, (max-width: 1450px) 80vw, 1160px" priority />
+          <Image src="/images/naya-workshop-participants.png" alt="Naya leading an AI workshop as participants raise their hands, with laptops open across the room" width={1179} height={655} unoptimized priority />
           <figcaption>Naya Bere leading a hands-on AI workshop.</figcaption>
         </figure>
       </StudioHero>
 
       <div className={styles.wrap}>
         <nav className={styles.jumpNav} aria-label="Workshop brief sections"><a href="#why">Why it matters</a><a href="#agenda">Agenda</a><a href="#audit">Sample audit</a><a href="#deliverables">Deliverables</a><a href="#planning">Planning details</a><a href="#forward">Forward this brief ↗</a></nav>
-        <section id="why" className={`${styles.section} ${styles.split}`}>
-          <div><p className="studio-eyebrow">THE BUSINESS CASE</p><h2 className={styles.heading}>A title tells people<br /><em>what you do.</em></h2><p className={styles.lead}>A distinct perspective shows them how you think. That matters when customers are deciding whose judgment to trust, which company to consider, and what to share with their buying group.</p><p className="mt-6 leading-8">We work on the gap between what a leader knows and what the market can actually see. AI makes the process repeatable. The expertise stays theirs.</p></div>
-          <aside className={styles.fact}><strong>52%</strong><p>of B2B decision-makers said thought leadership helped their buying group decide which vendor to choose.</p><div className={styles.source}><a href="https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it" target="_blank" rel="noopener noreferrer">Edelman–LinkedIn, 2026. Research with 1,100+ executives. ↗</a></div></aside>
+        <section id="why" className={styles.section}>
+          <p className="studio-eyebrow">THE BUSINESS CASE</p>
+          <h2 className={`${styles.heading} ${styles.workshopBusinessHeading}`}>A title tells people what you do.<br /><em>A distinct perspective shows them how you think.</em></h2>
+          <div className={styles.split}>
+            <div><p className={styles.lead}>That matters when customers are deciding whose judgment to trust, which company to consider, and what to share with their buying group.</p><p className="mt-6 leading-8">We work on the gap between what a leader knows and what the market can actually see. AI makes the process repeatable. The expertise stays theirs.</p></div>
+            <aside className={styles.fact}><strong>52%</strong><p>of B2B decision-makers said thought leadership helped their buying group decide which vendor to choose.</p><div className={styles.source}><a href="https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it" target="_blank" rel="noopener noreferrer">Edelman–LinkedIn, 2026. Research with 1,100+ executives. ↗</a></div></aside>
+          </div>
         </section>
       </div>
 
