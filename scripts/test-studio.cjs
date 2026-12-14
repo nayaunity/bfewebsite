@@ -20,6 +20,7 @@ function setup(search = '') {
   const document = {
     querySelector: element,
     querySelectorAll: selector => selector === '[data-offer]' ? offers : [],
+    addEventListener(name, fn) { element('root').handlers[name] = fn; },
   };
   const window = { location: { search, href: '' } };
   vm.runInNewContext(`${source}\ninitializeStudio(document);`, { document, window, URLSearchParams });
@@ -59,9 +60,28 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   ['brand', 'agency', 'founder', 'support'].forEach((path, i) => {
     offers[i].handlers.click();
     assert.match(element('#experience-dialog-content').innerHTML, new RegExp(`data-inquiry="${path}"`));
-    element('#experience-dialog-content').handlers.click({ target: { closest: () => ({ dataset: { inquiry: path } }) } });
+    element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry: path } }) } });
     assert.equal(element('#experience-dialog').open, false);
     assert.equal(element('#brief-type').value, path);
+    assert.ok(element('#brief-type').focused);
   });
 }
-console.log('Studio enquiries passed: six paths, both selectors, four offer links, encoded drafts, and empty-input protection. No emails sent.');
+{
+  const { html } = JSON.parse(fs.readFileSync('src/components/studio/generated/markup.json', 'utf8'));
+  assert.doesNotMatch(html, /data-offer=/, 'Homepage offers must lead directly to the composer, without a repeated sales modal.');
+  const inquiries = [...html.matchAll(/<a[^>]*href="#brief-form"[^>]*data-inquiry="([^"]+)"[^>]*>/g)].map(match => match[1]);
+  assert.deepEqual(inquiries, ['brand', 'brand', 'founder', 'agency', 'agency', 'founder', 'support']);
+  const { element } = setup();
+  for (const inquiry of inquiries) {
+    element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry } }) } });
+    assert.equal(element('#brief-type').value, inquiry);
+    assert.ok(!element('#experience-dialog').open, 'Inquiring must not open a dialog.');
+  }
+  assert.deepEqual([...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]), ['editor', 'editor'], 'Only playable video previews should add a modal step.');
+  assert.match(html, /class="os-thinking-frame" href="\/resources\/content-engineering-blueprint"/);
+  assert.match(html, /class="text-link invitation-work-link" href="\/work-with-naya#brand"/);
+  element('#visitor-type').value = 'vc';
+  element('#visitor-type').handlers.change();
+  assert.equal(element('.invitation-work-link').href, '/ai-video-editor-workshop');
+}
+console.log('Studio flows passed: six enquiry paths, seven direct homepage CTAs, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');
