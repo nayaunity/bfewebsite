@@ -1,205 +1,30 @@
-import { StudioHero } from "@/components/studio/StudioChrome";
 import Link from "next/link";
-import Image from "next/image";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import { StudioHero, StudioWindow } from "@/components/studio/StudioChrome";
+import ToolPortrait from "@/components/studio/ToolPortrait";
 
+const title = "Meet Naya | The Black Female Engineer";
+const description = "Engineer, creator, and founder. Meet the person behind a community of 350K+ and the content, ideas, and AI systems in this studio.";
 export const metadata = {
-  title: "About | The Black Female Engineer",
-  description: "Helping 350K+ people build skills, wealth, and freedom with AI.",
-  openGraph: {
-    title: "About | The Black Female Engineer",
-    description: "Helping 350K+ people build skills, wealth, and freedom with AI.",
-    url: "/about",
-    type: "website",
-    images: [{ url: "/images/bfeimage2.png", alt: "The Black Female Engineer" }],
-  },
-  twitter: {
-    card: "summary_large_image" as const,
-    title: "About | The Black Female Engineer",
-    description: "Helping 350K+ people build skills, wealth, and freedom with AI.",
-    images: ["/images/bfeimage2.png"],
-  },
+  title, description,
+  openGraph: { title, description, url: "/about", type: "website", images: [{ url: "/studio/assets/naya-stairs.jpg", alt: "Naya on a sunlit staircase" }] },
+  twitter: { card: "summary_large_image" as const, title, description, images: ["/studio/assets/naya-stairs.jpg"] },
 };
 
 export default function AboutPage() {
-  const values = [
-    {
-      title: "Accessibility",
-      description: "Making AI and technology understandable and actionable for everyone.",
-    },
-    {
-      title: "Authenticity",
-      description: "Blending genuine storytelling with strategic, valuable insights.",
-    },
-    {
-      title: "Empowerment",
-      description: "Equipping people with tools and strategies to build wealth and freedom.",
-    },
-    {
-      title: "Freedom",
-      description: "Helping you build a life on your own terms through skills and income.",
-    },
-  ];
-
-  const timeline = [
-    { year: "2020", event: "Pivoted to software engineering after earning my degree in Finance" },
-    { year: "2021", event: "Started creating content to make tech accessible during the pandemic" },
-    { year: "2022", event: "Expanded to TikTok and Instagram with career and coding content, reaching 50,000+ members across socials" },
-    // { year: "2023", event: "Grew community to 100K+ tech enthusiasts" },
-    // { year: "2024", event: "Partnered with major tech companies and brands to teach new and emerging technologies and how to adopt them" },
-    { year: "2025", event: "Reached 250K+ followers helping people build skills, wealth, and freedom with AI" },
-    { year: "2026", event: "Enabled thousands of people to grow their skills, earn more, and build momentum through a centralized platform" },
-  ];
-
-  return (
-    <>
-      <Navigation />
-      <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
-        {/* Hero */}
-        <StudioHero file="about-naya.txt" eyebrow="ENGINEER. CREATOR. FOUNDER." title={<>An engineer’s brain.<br />A creator’s <em>eye.</em></>} description="I’m Naya. I make technology worth paying attention to, and help people turn what they know into work the world can see.">
-          <figure className="studio-portrait-window"><Image src="/studio/assets/naya-on-set.jpg" width={1179} height={960} alt="Naya on set behind the camera" priority /><figcaption>On both sides of the lens.</figcaption></figure>
-        </StudioHero>
-
-        {/* Mission */}
-        <section className="bg-[var(--dark-section-bg)] py-16 md:py-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white">
-              My Mission
-            </h2>
-            <div className="w-px h-12 bg-[var(--cta-bg)] mx-auto my-8"></div>
-            <p className="text-xl md:text-2xl text-white/80 font-serif italic">
-              To equip you with the tools and strategies to build skills, grow your income, and create freedom with AI.
-            </p>
-          </div>
-        </section>
-
-        {/* What I Believe */}
-        <section className="bg-[var(--background)] py-16 md:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-              <div>
-                <h2 className="font-serif text-3xl md:text-4xl">
-                  <span className="italic">what I</span> BELIEVE IN
-                </h2>
-                <p className="mt-6 text-[var(--gray-600)] text-lg leading-relaxed">
-                  People everywhere are ready to use AI to change their careers, grow their income, and take control of their time. They need clear, practical guidance on how to actually do it.
-                </p>
-                <p className="mt-4 text-[var(--gray-600)] text-lg leading-relaxed">
-                  I believe in inspiring, educating, and entertaining through relatable storytelling, valuable resources, and real strategies. I believe in empowering underrepresented communities and helping the next generation build on their own terms.
-                </p>
-              </div>
-              <div className="relative rounded-3xl aspect-square overflow-hidden">
-                <Image
-                  src="/images/nyaradzo.jpg"
-                  alt="Nyaradzo"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Values */}
-        <section className="bg-[var(--gray-50)] py-16 md:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="font-serif text-3xl md:text-4xl">
-                <span className="italic">my</span> VALUES
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {values.map((value, index) => (
-                <div key={index} className="bg-[var(--card-bg)] p-8 rounded-2xl">
-                  <div className="w-12 h-12 rounded-full bg-[var(--cta-bg)] flex items-center justify-center mb-6">
-                    <span className="font-serif font-bold text-lg text-black">{index + 1}</span>
-                  </div>
-                  <h3 className="font-serif text-xl mb-3">{value.title}</h3>
-                  <p className="text-[var(--gray-600)]">{value.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Timeline */}
-        <section className="bg-[var(--background)] py-16 md:py-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="font-serif text-3xl md:text-4xl">
-                <span className="italic">my</span> JOURNEY
-              </h2>
-            </div>
-
-            <div className="space-y-8">
-              {timeline.map((item, index) => (
-                <div key={index} className="flex gap-6 items-start">
-                  <div className="w-20 flex-shrink-0">
-                    <span className="font-serif text-2xl text-[var(--accent)]">{item.year}</span>
-                  </div>
-                  <div className="flex-1 pb-8 border-l-2 border-[var(--card-border)] pl-6 relative">
-                    <div className="absolute left-[-5px] top-2 w-2 h-2 rounded-full bg-[var(--cta-bg)]"></div>
-                    <p className="text-[var(--gray-600)]">{item.event}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Partners */}
-        <section className="bg-[var(--gray-50)] py-16 md:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <p className="text-sm tracking-widest mb-8">I&apos;VE PARTNERED WITH</p>
-              <div className="flex flex-wrap justify-center items-center gap-x-8 md:gap-x-16 gap-y-4 font-serif text-2xl md:text-4xl text-[var(--gray-400)]">
-                <span>AMAZON</span>
-                <span className="text-[var(--accent)]">MICROSOFT</span>
-                <span>ADOBE</span>
-                <span className="text-[var(--accent)]">LINKEDIN</span>
-                <span>HP</span>
-                <span className="text-[var(--accent)]">ANTHROPIC</span>
-              </div>
-            </div>
-            <p className="text-center text-sm">
-              WANT TO PARTNER?{" "}
-              <Link href="/contact" className="underline hover:text-[var(--accent)]">
-                LET ME KNOW
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="bg-[var(--cta-bg)] py-16 md:py-24 border-t border-[var(--card-border)]">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl mb-4 text-[var(--cta-text)]">
-              Join the community
-            </h2>
-            <p className="text-[var(--cta-text-muted)] mb-8 text-lg">
-              Get the tools and strategies to build your edge with AI.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="/community"
-                className="bg-[var(--cta-bg)] text-white px-8 py-4 rounded-full font-medium hover:bg-[var(--accent-hover)] transition-colors"
-              >
-                Join the Community
-              </Link>
-              <Link
-                href="/resources"
-                className="bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--card-border)] px-8 py-4 rounded-full font-medium hover:border-[var(--accent)] transition-colors"
-              >
-                Explore Resources
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
+  return <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
+    <div className="studio-about-hero">
+      <StudioHero file="get-to-know-naya" eyebrow="ENGINEER. CREATOR. FOUNDER." title={<>A few tabs open.<br />A mind of<br /><em>my own.</em></>} description="I’m Nyaradzo, but you can call me Naya. I make technology worth paying attention to, and help people turn what they know into work the world can see.">
+        <ToolPortrait />
+      </StudioHero>
+    </div>
+    <div className="studio-editorial-grid">
+      <StudioWindow title="the-person-behind-the-work.txt" detail="01 / My story" className="studio-story-window">
+        <div className="studio-editorial-content"><p className="studio-eyebrow">BUILT IN MY OWN BUSINESS</p><h2>Curiosity became<br /><em>a company.</em></h2><p>I started in finance, moved into software engineering, and began creating content to bring more people into the conversation around technology.</p><p>The Black Female Engineer grew into a community of 350K+ people. Along the way, I’ve partnered with Microsoft, Amazon, OpenAI, LinkedIn, and Anthropic to make technology feel useful, relevant, and worth exploring.</p><p>Today, I work on both sides of the idea: the storytelling that makes people care, and the systems that help good work happen consistently.</p><Link className="studio-action" href="/work-with-naya">See what we could make <span aria-hidden="true">↗</span></Link></div>
+      </StudioWindow>
+      <StudioWindow title="how-I-think.txt" detail="02 / A point of view">
+        <div className="studio-editorial-content"><p className="studio-eyebrow">THE TOOLS ARE PART OF THE PROCESS</p><h2>Your voice.<br /><em>Still yours.</em></h2><p>ChatGPT, Claude, Grok Bot, Notion, and Canva are part of my everyday work. I use them to move from a thought to something people can see, use, and respond to.</p><p>The decisions are still mine. The point of view, the taste, the final “yes, that sounds like me.” That is what I help founders and executives develop through content coaching, with AI as the system to scale it.</p><Link className="studio-action" href="/resources">Open my resource folder <span aria-hidden="true">↗</span></Link></div>
+      </StudioWindow>
+    </div>
+    <section className="studio-next-step"><p className="studio-eyebrow">NOW, ABOUT YOU</p><h2>You have something<br /><em>worth putting out there.</em></h2><p>A product with a story. A founder with a point of view. A leadership team ready to show up.</p><Link className="studio-action" href="/#your-next">Find your starting point <span aria-hidden="true">↗</span></Link></section>
+  </main>;
 }

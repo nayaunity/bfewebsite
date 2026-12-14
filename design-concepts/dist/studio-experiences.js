@@ -68,7 +68,7 @@ function initStudioExperiences() {
   document.querySelectorAll('[data-offer]').forEach(button=>button.addEventListener('click',()=>{
     const offer=(concept==='world' ? studioOffers : executiveOffers)[Number(button.dataset.offer)];
     dialog.dataset.view='offer';
-    content.innerHTML=`<p class="eyebrow">${offer.label}</p><h2 id="experience-dialog-title">${offer.title}</h2><p class="dialog-description">${offer.copy}</p><p class="dialog-formats">${offer.formats}</p><a class="button" href="${email(offer.subject)}">${offer.cta}</a>`;
+    content.innerHTML=`<p class="eyebrow">${offer.label}</p><h2 id="experience-dialog-title">${offer.title}</h2><p class="dialog-description">${offer.copy}</p><p class="dialog-formats">${offer.formats}</p><a class="button" ${offer.inquiry ? `href="#contact" data-inquiry="${offer.inquiry}"` : `href="${email(offer.subject)}"`}>${offer.cta}</a>`;
     dialog.showModal();
   }));
   document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
@@ -114,6 +114,15 @@ function initStudioExperiences() {
     };
     select.addEventListener('change',()=>updatePath(select.value));
     briefSelect.addEventListener('change',()=>updatePath(briefSelect.value));
+    content.addEventListener('click',event=>{
+      const link=event.target.closest('[data-inquiry]');
+      if(!link || !Object.hasOwn(paths,link.dataset.inquiry)) return;
+      updatePath(link.dataset.inquiry);
+      dialog.close();
+    });
+    updatePath('brand');
+    const initialInquiry=new URLSearchParams(window.location.search).get('inquiry');
+    if(initialInquiry && Object.hasOwn(paths,initialInquiry)) updatePath(initialInquiry);
     document.querySelector('#brief-form').addEventListener('submit',event=>{
       event.preventDefault();
       const path=paths[briefSelect.value];

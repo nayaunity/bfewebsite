@@ -2,11 +2,11 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { PagePresenceTracker } from "@/components/PagePresenceTracker";
-import { prisma } from "@/lib/prisma";
+import { StudioHero } from "@/components/studio/StudioChrome";
 import { socialLinks } from "@/data/links";
 import { LinkCard } from "./LinkCard";
 
-export const dynamic = "force-dynamic";
+
 
 export const metadata = {
   title: "Links | The Black Female Engineer",
@@ -58,10 +58,15 @@ function SocialIcon({ icon }: { icon: string }) {
 }
 
 export default async function LinksPage() {
-  const links = await prisma.link.findMany({
-    where: { isActive: true },
-    orderBy: { order: "asc" },
-  });
+  // Curated alongside the homepage. Legacy database promotions are not public offers.
+  const links = [
+    { id: "studio-work", title: "Work with Naya", description: "Brand partnerships, content workshops, and 1:1 coaching", url: "/work-with-naya", image: null, featured: true },
+    { id: "studio-about", title: "Get to know me", description: "The engineer, creator, and founder behind the work", url: "/about", image: null, featured: false },
+    { id: "studio-blueprint", title: "The Content Engineering Blueprint", description: "The thinking and systems behind my content", url: "/resources/content-engineering-blueprint", image: null, featured: false },
+    { id: "studio-editor", title: "Inside my AI editing workflow", description: "A working project from my own business", url: "/ai-video-editor-workshop", image: null, featured: false },
+    { id: "studio-notes", title: "The notes", description: "Ideas, experiments, and things worth sharing", url: "/blog", image: null, featured: false },
+    { id: "studio-contact", title: "Let’s make something", description: "Tell me a little about your company or project", url: "/#contact", image: null, featured: false },
+  ];
 
   const featuredLinks = links.filter((link) => link.featured);
   const otherLinks = links.filter((link) => !link.featured);
@@ -71,17 +76,7 @@ export default async function LinksPage() {
       <PagePresenceTracker page="links" />
       <Navigation />
       <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
-        {/* Hero */}
-        <section className="pb-12 md:pb-16">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight mb-4">
-              All <span className="italic text-[var(--accent)]">links</span>
-            </h1>
-            <p className="text-lg text-[var(--gray-600)]">
-              Everything mentioned in my posts, all in one place.
-            </p>
-          </div>
-        </section>
+        <StudioHero file="a-few-open-tabs" eyebrow="THE BLACK FEMALE ENGINEER" title={<>All the good<br /><em>starting points.</em></>} description="The work, the ideas, and the person behind them. Find what brought you here." />
 
         {/* Social Links */}
         <section className="pb-8">
@@ -154,7 +149,7 @@ export default async function LinksPage() {
               Want more resources?
             </h2>
             <p className="text-[var(--cta-text-muted)] mb-8 text-lg">
-              Explore the full resource hub for guides, templates, and learning paths.
+              Open the guides, experiments, and working systems behind the content.
             </p>
             <Link
               href="/resources"

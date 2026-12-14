@@ -21,7 +21,7 @@ const ORIGIN_THUMBS = [
 
 export const SLIDE_COUNT = 10;
 
-const SKOOL_URL = "https://www.skool.com/disgustingly-paid/about";
+const WORK_URL = "/work-with-naya";
 
 /* Shared type styles. Headings are heavy sans to match the reference deck. */
 const H = "font-black tracking-tight leading-[0.95]";
@@ -310,16 +310,14 @@ export default function Deck() {
               <li className="sm:col-span-2 border-l-[3px] border-[var(--deck-rose)] pl-4">
                 <p className="font-semibold">
                   <a
-                    href={SKOOL_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={WORK_URL}
                     className="text-[var(--deck-rose)] underline underline-offset-4 decoration-[var(--deck-rose)]/50 hover:decoration-[var(--deck-rose)]"
                   >
-                    Disgustingly Paid
+                    Work with Naya
                   </a>
                 </p>
                 <p className="opacity-85 leading-snug">
-                  My Skool community, where I teach these exact workflows hands on.
+                  Content coaching for founders and executives, with AI systems for scale.
                 </p>
               </li>
             </ul>
@@ -466,7 +464,7 @@ export default function Deck() {
               />
             </div>
             <p className="mt-6 text-sm md:text-base opacity-85">
-              <span className="text-[var(--deck-rose)] font-semibold">Proof it is real:</span> the strategy agent was the first thing I built inside Disgustingly Paid, and it became the most-used tool there.
+              <span className="text-[var(--deck-rose)] font-semibold">Proof it is real:</span> the strategy agent was the first thing I built inside Work with Naya, and it became the most-used tool there.
             </p>
           </div>
           <div className="relative bg-[var(--deck-ink)] hidden md:block">
@@ -562,19 +560,17 @@ export default function Deck() {
             </p>
             <div className="mt-6 border-l-[3px] border-[var(--deck-rose)] pl-4 md:pl-5">
               <p className="text-base md:text-lg font-semibold">
-                Want to build it with me? Join{" "}
+                Want to build it with me? Explore{" "}
                 <a
-                  href={SKOOL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={WORK_URL}
                   className="text-[var(--deck-rose)] underline underline-offset-4 decoration-[var(--deck-rose)]/50 hover:decoration-[var(--deck-rose)]"
                 >
-                  Disgustingly Paid
+                  Work with Naya
                 </a>
                 .
               </p>
               <p className="mt-1 text-sm md:text-base opacity-85">
-                My Skool community, where I teach these workflows hands on.
+                Content coaching, brand partnerships, and workshops for agencies and VC teams.
               </p>
             </div>
             <p className="font-script text-3xl md:text-4xl mt-6 text-[var(--deck-rose)]">Naya</p>
