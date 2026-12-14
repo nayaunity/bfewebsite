@@ -1,3 +1,10 @@
+# Updated hero photograph, December 13, 2026
+
+- Naya supplied `Gemini_Generated_Image_kkt82xkkt82xkkt8.jpeg`, with the revised square-neck top, as the new hero. Its native resolution is 1752 × 2336.
+- Desktop >=1101px uses the full uncompressed-by-the-site upload at `design-concepts/dist/assets/naya-hero-updated.jpg`. The existing crop keeps the background people outside the banner. The site cannot recover detail beyond this source’s native resolution; do not substitute the older outfit/photo for extra pixels.
+- All breakpoints render the supplied original photo, preserving Naya exactly. On mobile/tablet, `naya-hero-updated-clean.png` (1086 × 1448) is a second aligned image, masked to only the distant background at the top. Below that mask the original face, clothing, hands, and body are untouched. Above 1100px the cleanup layer is hidden because the desktop crop excludes the background people.
+- Versioned filenames prevent cached copies of the old photo. Homepage social metadata uses the updated original photo.
+
 # Session Handoff: December 13, 2026 (B2B Open Studio homepage)
 
 - Naya approved the new homepage and explicitly requested commit, push to main, and deployment.

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title, description, url: "/", type: "website",
-    images: [{ url: "/studio/assets/naya-hero-clean.png", width: 1086, height: 1448, alt: "Naya Bere, The Black Female Engineer" }],
+    images: [{ url: "/studio/assets/naya-hero-updated.jpg", width: 1752, height: 2336, alt: "Naya Bere, The Black Female Engineer" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/studio/assets/naya-hero-clean.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/studio/assets/naya-hero-updated.jpg"] },
   icons: { icon: "/studio/assets/favicon.svg" },
 };
 
