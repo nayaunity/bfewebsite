@@ -8,11 +8,11 @@ import DownloadButton from "./DownloadButton";
 export const metadata = {
   title: "The Content Engineering Blueprint | The Black Female Engineer",
   description:
-    "How I'm using AI, automation, and engineering principles to build a $1M/year media company. Six bots, three systems, and the exact prompts to build your own.",
+    "How I've used AI, automation, and engineering principles to build a $1M/year media company. Six bots, three systems, and the exact prompts to build your own.",
   openGraph: {
     title: "The Content Engineering Blueprint | The Black Female Engineer",
     description:
-      "How I'm using AI, automation, and engineering principles to build a $1M/year media company. Six bots, three systems, and the exact prompts to build your own.",
+      "How I've used AI, automation, and engineering principles to build a $1M/year media company. Six bots, three systems, and the exact prompts to build your own.",
     url: "/resources/content-engineering-blueprint",
     type: "website",
     images: [
@@ -23,7 +23,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "The Content Engineering Blueprint | The Black Female Engineer",
     description:
-      "How I'm using AI, automation, and engineering principles to build a $1M/year media company. Six bots, three systems, and the exact prompts to build your own.",
+      "How I've used AI, automation, and engineering principles to build a $1M/year media company. Six bots, three systems, and the exact prompts to build your own.",
     images: ["/images/bfeimage2.png"],
   },
 };
@@ -123,7 +123,7 @@ export default function ContentEngineeringBlueprintPage() {
                   Blueprint
                 </h1>
                 <p className="mt-4 text-lg text-[var(--gray-600)] leading-relaxed">
-                  How I&apos;m using AI, automation, and engineering principles
+                  How I&apos;ve used AI, automation, and engineering principles
                   to build a $1M/year media company. Six bots. One content
                   team. A finished draft waiting every morning.
                 </p>
@@ -199,7 +199,7 @@ export default function ContentEngineeringBlueprintPage() {
                 </h2>
                 <div className="border-b-2 border-white/30 w-12 mb-6"></div>
                 <p className="text-white/60 text-sm">
-                  How I&apos;m using AI, automation, and engineering
+                  How I&apos;ve used AI, automation, and engineering
                   principles to build a $1M/year media company.
                 </p>
                 <div className="border-b border-white/20 w-full mt-8 mb-4"></div>

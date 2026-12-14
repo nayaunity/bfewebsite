@@ -4,7 +4,7 @@ import { PagePresenceTracker } from "@/components/PagePresenceTracker";
 import markup from "@/components/studio/generated/markup.json";
 
 const title = "Naya Bere | Content Coaching, Brand Partnerships & AI Systems";
-const description = "Show up. Sound like you. Brand partnerships, content coaching for founders and executives, and workshops for agencies and VC teams. Built with Naya Bere, The Black Female Engineer, and a community of 350K+.";
+const description = "Content that earns consideration. Brand partnerships, executive content coaching, and AI systems with Naya Bere. An engineer, creator, and founder with a community of 350K+.";
 
 export const metadata: Metadata = {
   title,
