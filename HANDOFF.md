@@ -1,3 +1,9 @@
+# Microsoft share-count comparison, December 14, 2026
+
+- After further research requested by Naya, `/brand-partnerships` now pairs the retained 25.8% save/share proportion with **3.2× the median share count for organic brand Reels**. Microsoft's 16 shares divided by Socialinsider's published median of 5 yields 3.2×.
+- The source link, October 2025–March 2026 comparison period, raw counts, organic brand-Reel population, and lack of adjustment for audience size/paid distribution appear directly below the metrics. This is a separate count comparison, not an uplift claim for the 25.8% rate or a sponsored-campaign average. Evidence and limits are recorded in `docs/b2b-page-evidence-2026-12-14.md`.
+- Validation: production build, changed-page lint, and diff checks passed. Desktop and 393px browser checks confirmed both metrics, source URL and disclosure, no 2.1% figure, and no horizontal overflow.
+
 # Microsoft campaign metric, December 14, 2026
 
 - Removed the Microsoft campaign's 2.1% engagement-by-views figure from `/brand-partnerships`; retained 25.8% saves/shares as a proportion of total interactions and its dated source. Granola and Grok figures are unchanged.
