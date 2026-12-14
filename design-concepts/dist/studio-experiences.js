@@ -49,8 +49,9 @@ function invitationSection(embedded = false) {
   return `<section class="invitation-hero${embedded ? ' os-invitation' : ''}" id="your-next" aria-labelledby="${embedded ? 'invitation-title' : 'hero-title'}"><div class="invitation-margin"><span>A NOTE TO YOUR NEXT CHAPTER</span><div class="invitation-avatar">${headshot('',true)}<span>From Naya</span></div><p>Engineer.<br>Creator.<br>Founder.<br><em>In your corner.</em></p></div><div class="invitation-paper">${embedded ? desktopBar('Your starting point', 'Made together') : ''}<div class="paper-meta"><span>Good work starts here.</span><span>Made together.</span></div><${embedded ? 'h2' : 'h1'} class="invitation-title" id="${embedded ? 'invitation-title' : 'hero-title'}">Let’s make this<br><em>about you.</em></${embedded ? 'h2' : 'h1'}><div class="invitation-sentence"><label for="visitor-type" id="visitor-pronoun">${firstPath.pronoun || 'We’re'}</label><div class="invitation-select"><select id="visitor-type">${Object.entries(paths).map(([key,path])=>`<option value="${key}">${path.phrase}</option>`).join('')}</select><span aria-hidden="true">⌄</span></div><p>ready to <span id="visitor-ambition">${firstPath.ambition}.</span></p></div><div class="invitation-response" aria-live="polite" aria-atomic="true"><span class="response-label">My first thought</span><h2 id="invitation-response-title">${firstPath.title}</h2><p id="invitation-response-copy">${firstPath.description}</p></div><div class="invitation-next"><a class="button" href="#contact">${embedded ? 'Start the conversation' : 'Shape the brief'}</a><button class="text-link invitation-work-link" data-project="shoot">${embedded ? 'See the approach' : 'A look at my world'}</button></div><span class="paper-signature">Naya</span></div><div class="invitation-peek" aria-hidden="true"><div class="peek-tab">THE POSSIBILITIES</div><span>CONTENT<br>AI<br>COMPANY.</span></div></section>`;
 }
 function invitationBrief(embedded = false) {
-  const question = embedded ? studioPaths.brand.question : invitationPaths.brand.question;
-  return `<section class="brief-section" id="contact"><div class="brief-intro"><p class="eyebrow">Our starting point</p><h2>Tell me<br><em>a little more.</em></h2><p>${embedded ? 'A campaign to launch. Leaders to support. Expertise to share. Tell me what you have in mind.' : 'This becomes an email draft to me. Add what’s useful, then review it in your email app.'}</p></div><form class="brief-form${embedded ? ' desktop-compose' : ''}" id="brief-form">${embedded ? desktopBar('New message', 'Draft') + '<div class="compose-to"><span>To</span><a href="mailto:naya@bfepartnerships.com">naya@bfepartnerships.com</a></div>' : ''}<p class="brief-route" id="brief-route">Brand partnerships</p><label for="brief-company">Your company or project</label><input id="brief-company" name="company" autocomplete="organization" placeholder="The name behind the idea" maxlength="150"><label for="brief-context" id="brief-context-label">${question}</label><textarea id="brief-context" name="context" rows="4" placeholder="A few sentences is a great start." maxlength="3000" required></textarea><label for="brief-timing">Timing, if you know it</label><input id="brief-timing" name="timing" placeholder="Next quarter, a launch date, or still exploring" maxlength="200"><button class="button" type="submit">Open my email draft</button>${embedded ? '<p class="brief-email-note">Review your message in your email app before sending.</p>' : ''}<p class="brief-status" id="brief-status" role="status"></p></form></section>`;
+  const paths = embedded ? studioPaths : invitationPaths;
+  const question = paths.brand.question;
+  return `<section class="brief-section" id="contact"><div class="brief-intro"><p class="eyebrow">Our starting point</p><h2>Tell me<br><em>a little more.</em></h2><p>${embedded ? 'A campaign to launch. Leaders to support. Expertise to share. Tell me what you have in mind.' : 'This becomes an email draft to me. Add what’s useful, then review it in your email app.'}</p></div><form class="brief-form${embedded ? ' desktop-compose' : ''}" id="brief-form">${embedded ? desktopBar('New message', 'Draft') + '<div class="compose-to"><span>To</span><a href="mailto:naya@bfepartnerships.com">naya@bfepartnerships.com</a></div>' : ''}<div class="brief-route"><label for="brief-type">About</label><select id="brief-type" name="enquiry">${Object.entries(paths).map(([key,path])=>`<option value="${key}">${path.category}</option>`).join('')}</select></div><label for="brief-company">Your company or project</label><input id="brief-company" name="company" autocomplete="organization" placeholder="The name behind the idea" maxlength="150"><label for="brief-context" id="brief-context-label">${question}</label><textarea id="brief-context" name="context" rows="4" placeholder="A few sentences is a great start." maxlength="3000" required></textarea><label for="brief-timing">Timing, if you know it</label><input id="brief-timing" name="timing" placeholder="Next quarter, a launch date, or still exploring" maxlength="200"><button class="button" type="submit">Open my email draft</button>${embedded ? '<p class="brief-email-note">Review your message in your email app before sending.</p>' : ''}<p class="brief-status" id="brief-status" role="status"></p></form></section>`;
 }
 function invitation() {
   return `${experienceNav()}<main id="main">${invitationSection()}
@@ -97,21 +98,25 @@ function initStudioExperiences() {
   if(document.querySelector('#visitor-type')){
     const select=document.querySelector('#visitor-type');
     const paths=concept==='world' ? studioPaths : invitationPaths;
-    select.addEventListener('change',()=>{
-      const path=paths[select.value];
+    const briefSelect=document.querySelector('#brief-type');
+    const updatePath=value=>{
+      const path=paths[value];
+      select.value=value;
+      briefSelect.value=value;
       document.querySelector('#visitor-pronoun').textContent=path.pronoun || 'We’re';
       document.querySelector('#visitor-ambition').textContent=`${path.ambition}.`;
       document.querySelector('#invitation-response-title').textContent=path.title;
       document.querySelector('#invitation-response-copy').textContent=path.description;
       document.querySelector('.invitation-work-link').dataset.project=path.project;
       if(concept==='world') document.querySelector('.invitation-work-link').textContent=path.project==='shoot' ? 'See the approach' : 'See a working AI system';
-      document.querySelector('#brief-route').textContent=path.category;
       document.querySelector('#brief-context-label').textContent=path.question;
       document.querySelector('#brief-status').textContent='';
-    });
+    };
+    select.addEventListener('change',()=>updatePath(select.value));
+    briefSelect.addEventListener('change',()=>updatePath(briefSelect.value));
     document.querySelector('#brief-form').addEventListener('submit',event=>{
       event.preventDefault();
-      const path=paths[select.value];
+      const path=paths[briefSelect.value];
       const company=document.querySelector('#brief-company').value.trim();
       const context=document.querySelector('#brief-context').value.trim();
       const timing=document.querySelector('#brief-timing').value.trim();

@@ -126,7 +126,10 @@ body[data-concept=world] {
 .compose-to>span { color:#6d7381; }
 .compose-to>a { color:var(--studio-blue); }
 .desktop-compose .brief-route { font-size:.75rem; border-bottom:1px solid var(--desktop-border); padding:17px 0; margin-bottom:20px; }
-.desktop-compose .brief-route:before { content:'About'; color:#6d7381; margin-right:17px; font-weight:400; }
+.brief-route { display:flex; align-items:center; gap:17px; }
+.brief-route label { margin:0; color:var(--studio-ink); font-weight:400; flex:none; }
+.brief-route select { flex:1; min-width:0; width:100%; min-height:44px; padding:10px 30px 10px 10px; border:1px solid var(--desktop-border); border-radius:5px; background:var(--desktop-chrome); color:var(--studio-blue); font:inherit; font-size:1rem; cursor:pointer; }
+.brief-route select:focus-visible { outline:2px solid var(--studio-blue); outline-offset:3px; }
 .desktop-compose label { font-size:.8rem; }
 .desktop-compose input,.desktop-compose textarea { border-color:var(--desktop-border); border-radius:5px; font-size:.875rem; padding:12px; margin-bottom:20px; background:var(--desktop-chrome); }
 .desktop-compose .button { background:var(--butter); color:var(--studio-ink); font-size:.8125rem; padding:12px 20px; }

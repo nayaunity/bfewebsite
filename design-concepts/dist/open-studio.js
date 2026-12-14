@@ -26,7 +26,7 @@ function coachingDesktop() {
 function openStudioPage() {
   return `${experienceNav()}<main class="open-studio" id="main">
     <section class="collage-hero" aria-labelledby="hero-title">
-      <img class="collage-photo" src="assets/naya-hero-clean.png" alt="Naya seated on wooden steps, looking up and holding her braids" width="1086" height="1448" fetchpriority="high">
+      <picture class="collage-photo-sources"><source media="(min-width:1101px)" srcset="assets/naya-hero-photo.jpg"><img class="collage-photo" src="assets/naya-hero-clean.png" alt="Naya seated on wooden steps, looking up and holding her braids" width="1086" height="1448" fetchpriority="high"></picture>
       <div class="collage-heading">
         <p class="collage-eyebrow">NAYA BERE / ENGINEER. CREATOR. FOUNDER.</p>
         <h1 id="hero-title"><span class="collage-greeting">SHOW UP.</span><span class="collage-selection"><em>Sound<br> like you.</em><i class="select-handle select-tl" aria-hidden="true"></i><i class="select-handle select-tr" aria-hidden="true"></i><i class="select-handle select-bl" aria-hidden="true"></i><i class="select-handle select-br" aria-hidden="true"></i></span></h1>
@@ -45,7 +45,7 @@ function openStudioPage() {
       <p class="os-index"><span>01 / A useful combination</span><span>Good work deserves to be seen.</span></p>
       <h2 id="intro-title">An engineer’s brain.<br> A creator’s <span class="os-eye">eye.<img src="assets/naya-on-set.jpg" alt="Naya behind the scenes on a shoot" width="1179" height="960" loading="lazy"></span><br> <em>A founder’s ambition.</em></h2>
       <p class="os-intro-description">I partner with brands to make technology worth paying attention to. And I coach founders and executives to turn their expertise into content, then build AI systems to help them scale it.</p>
-      <div class="os-company"><div class="os-community"><strong>350K+</strong><span>people in the community<br> behind The Black Female Engineer</span></div><div class="os-brands"><p>A few brands I’ve partnered with</p><div class="partner-names"><span class="amazon">amazon</span><span class="microsoft">Microsoft</span><span class="adobe">Adobe</span><span class="linkedin">LinkedIn</span><span class="anthropic">ANTHROPIC</span></div></div></div>
+      <div class="os-company"><div class="os-community"><strong>350K+</strong><span>people in the community<br> behind The Black Female Engineer</span></div><div class="os-brands"><p>A few brands I’ve partnered with</p><div class="partner-names"><span class="microsoft">Microsoft</span><span class="amazon">amazon</span><span class="openai">OpenAI</span><span class="linkedin">LinkedIn</span><span class="anthropic">ANTHROPIC</span></div></div></div>
     </section>
 
     ${invitationSection(true)}
