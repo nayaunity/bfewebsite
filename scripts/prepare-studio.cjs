@@ -24,7 +24,9 @@ vm.runInContext(production(`${shared}\n${experiences}\n${studio}`), renderContex
 // Keep the standalone prototype's chrome only in the design explorations.
 const html = vm.runInContext('openStudioPage()', renderContext)
   .replace(/<header\b[^>]*>[\s\S]*?<\/header>/, '')
-  .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/, '');
+  .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/, '')
+  // Hide photo layers in the server HTML, before any image request or hydration.
+  .replace(/(<img\b[^>]*class="collage-photo[^"]*")/g, '$1 style="visibility:hidden"');
 fs.writeFileSync(path.join(output, 'markup.json'), JSON.stringify({ html }) + '\n');
 fs.writeFileSync(path.join(output, 'tool-portrait.json'), JSON.stringify({ html: vm.runInContext('toolPortrait()', renderContext) }) + '\n');
 fs.writeFileSync(path.join(output, 'tool-portrait.css'), read('tool-portrait.css'));

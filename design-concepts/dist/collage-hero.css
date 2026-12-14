@@ -18,8 +18,8 @@
 .collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--hero-photo-position); z-index:-2; }
 .collage-outfit-detail {
     pointer-events:none;
-    -webkit-mask-image:url('assets/naya-outfit-mask.svg');
-    mask-image:url('assets/naya-outfit-mask.svg');
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221752%22%20height%3D%222336%22%20viewBox%3D%220%200%201752%202336%22%3E%0A%20%20%3Cdefs%3E%3Cfilter%20id%3D%22edge%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%223%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%22M741%20848%20L782%20852%20C786%20875%20785%20895%20816%20902%20C848%20912%20885%20917%20919%20904%20L925%20875%20L953%20881%20L979%20912%20L979%20965%20L946%201049%20L957%201140%20L943%201178%20L723%201178%20L699%201144%20L698%201058%20L719%20949%20L727%20889%20Z%22%20fill%3D%22white%22%20filter%3D%22url%28%23edge%29%22%2F%3E%0A%3C%2Fsvg%3E%0A");
+    mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221752%22%20height%3D%222336%22%20viewBox%3D%220%200%201752%202336%22%3E%0A%20%20%3Cdefs%3E%3Cfilter%20id%3D%22edge%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%223%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%22M741%20848%20L782%20852%20C786%20875%20785%20895%20816%20902%20C848%20912%20885%20917%20919%20904%20L925%20875%20L953%20881%20L979%20912%20L979%20965%20L946%201049%20L957%201140%20L943%201178%20L723%201178%20L699%201144%20L698%201058%20L719%20949%20L727%20889%20Z%22%20fill%3D%22white%22%20filter%3D%22url%28%23edge%29%22%2F%3E%0A%3C%2Fsvg%3E%0A");
     -webkit-mask-size:cover;
     mask-size:cover;
     -webkit-mask-position:var(--hero-photo-position);
@@ -30,7 +30,7 @@
 .collage-hero:before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#fffef545,transparent 37%,transparent 75%,#fffef515); }
 .collage-heading { position:absolute; top:7%; left:4.5%; z-index:2; width:37%; max-width:480px; }
 .collage-eyebrow { font-size:.6rem; letter-spacing:.08em; font-weight:600; margin-bottom:27px; display:inline-block; padding:8px 10px; background:var(--butter); }
-.collage-heading h1 { font-family:var(--sans); font-size:clamp(4.8rem,7.4vw,7.6rem); line-height:.85; font-weight:800; letter-spacing:-.075em; }
+.collage-heading h1 { font-family:var(--sans); font-size:clamp(3.2rem,5.3vw,5.25rem); line-height:.9; font-weight:800; letter-spacing:-.065em; }
 .collage-selection { display:table; position:relative; border:2px solid var(--collage-line); padding:9px 18px 12px 12px; margin-top:20px; margin-left:-12px; }
 .collage-selection em { font-family:var(--serif); font-size:1.04em; font-weight:400; letter-spacing:-.055em; line-height:.79; display:block; }
 .select-handle { position:absolute; width:10px; height:10px; background:var(--studio-paper); border:1px solid var(--collage-line); }
@@ -41,7 +41,7 @@
 .collage-notification>p:first-child { display:flex; gap:10px; align-items:center; font-size:.68rem; margin-bottom:12px; }
 .notification-icon { display:grid; place-items:center; background:var(--butter); color:var(--studio-blue); width:23px; height:23px; border-radius:6px; font-size:1rem; }
 .collage-notification h2 { font-size:1.1rem; letter-spacing:-.035em; line-height:1.2; font-weight:600; }
-.collage-notification>p:not(:first-child) { font-size:.75rem; line-height:1.55; margin-top:6px; max-width:210px; }
+.collage-notification>p:not(:first-child) { font-size:.75rem; line-height:1.55; margin-top:8px; }
 .collage-notification>a { display:flex; justify-content:center; gap:12px; border-top:1px solid #26334c25; padding:12px 0; margin:15px -21px 0; font-size:.75rem; font-weight:500; }
 .collage-notification>a:hover { background:var(--butter); border-radius:0 0 16px 16px; }
 .collage-folder { position:absolute; top:36%; right:7%; width:185px; padding:0; background:none; border:0; text-align:center; transform:rotate(4deg); color:var(--studio-ink); }
@@ -72,12 +72,12 @@
 .collage-dock>a:not(.collage-dock-service) { font-size:1.4rem; padding:8px 16px; }
 .collage-selected-note { position:absolute; right:5%; bottom:4.6%; font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--studio-ink); background:var(--butter); padding:4px 8px; transform:rotate(-3deg); }
 .collage-hero :focus-visible { outline:3px solid var(--studio-blue); outline-offset:5px; }
-@media(min-width:1101px) { .collage-greeting { white-space:nowrap; font-size:.92em; } }
+@media(min-width:1101px) { .collage-greeting { white-space:nowrap; } }
 @media(min-width:1600px) { .collage-hero { --hero-photo-position:50% 32%; }.collage-heading { top:9%; }.collage-content-window { left:7%; width:270px; }.collage-content-window>img { height:200px; }.collage-notification { width:320px; }.collage-ai-window { width:310px; }.collage-ai-window>img { height:185px; } }
 @media(max-width:1100px) {
   .collage-hero { height:750px; --hero-photo-position:50% 42%; }
   .collage-heading { top:8%; left:4%; width:40%; }
-  .collage-heading h1 { font-size:6.8vw; }
+  .collage-heading h1 { font-size:5.2vw; }
   .collage-eyebrow { font-size:.5rem; padding:7px 8px; margin-bottom:24px; }
   .collage-selection { margin-top:15px; }
   .collage-cursor { right:10%; }
@@ -104,7 +104,7 @@
   .collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
   .collage-heading { position:relative; inset:auto; width:auto; max-width:none; padding:36px 26px 70px; }
   .collage-eyebrow { font-size:.55rem; letter-spacing:.04em; line-height:1.5; margin-bottom:24px; padding:7px 8px; }
-  .collage-heading h1 { font-size:clamp(3.3rem,14vw,7rem); }
+  .collage-heading h1 { font-size:clamp(2.8rem,11.6vw,6rem); }
   .collage-greeting { white-space:nowrap; }
   .collage-selection { padding:9px 12px 12px 7px; margin:18px 0 0; }
   .collage-selection em br { display:none; }
@@ -137,7 +137,7 @@
 @media(max-width:360px) {
   .collage-heading { padding-inline:20px; }
   .collage-eyebrow { font-size:.45rem; }
-  .collage-heading h1 { font-size:14vw; }
+  .collage-heading h1 { font-size:11.6vw; }
   .collage-window-bar { font-size:.4rem; }
   .collage-dock>button,.collage-dock>.collage-dock-service { font-size:.65rem; padding-inline:10px; }
 }

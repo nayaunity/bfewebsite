@@ -68,9 +68,12 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
 }
 {
   const { html } = JSON.parse(fs.readFileSync('src/components/studio/generated/markup.json', 'utf8'));
+  const photoLayers = [...html.matchAll(/<img[^>]*class="collage-photo[^"]*"[^>]*>/g)].map(match => match[0]);
+  assert.equal(photoLayers.length, 3);
+  photoLayers.forEach(layer => assert.match(layer, /style="visibility:hidden"/, 'The server HTML must never expose an incomplete portrait.'));
   assert.doesNotMatch(html, /data-offer=/, 'Homepage offers must lead directly to the composer, without a repeated sales modal.');
   const inquiries = [...html.matchAll(/<a[^>]*href="#brief-form"[^>]*data-inquiry="([^"]+)"[^>]*>/g)].map(match => match[1]);
-  assert.deepEqual(inquiries, ['brand', 'brand', 'founder', 'agency', 'agency', 'support']);
+  assert.deepEqual(inquiries, ['agency', 'support']);
   assert.match(html, /href="\/content-coaching">Explore the 90-day engagement/);
   const { element } = setup();
   for (const inquiry of inquiries) {
@@ -80,9 +83,13 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   }
   assert.deepEqual([...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]), ['editor', 'editor'], 'Only playable video previews should add a modal step.');
   assert.match(html, /class="os-thinking-frame" href="\/resources\/content-engineering-blueprint"/);
-  assert.match(html, /class="text-link invitation-work-link" href="\/work-with-naya#brand"/);
+  assert.match(html, /class="text-link invitation-work-link" href="\/brand-partnerships"/);
   element('#visitor-type').value = 'vc';
   element('#visitor-type').handlers.change();
-  assert.equal(element('.invitation-work-link').href, '/ai-video-editor-workshop');
+  assert.equal(element('.invitation-work-link').href, '/workshops');
+  for (const [inquiry, destination] of Object.entries({brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/content-coaching',executive:'/content-coaching',support:'/work-with-naya#support'})) {
+    const context = setup(`?inquiry=${inquiry}`);
+    assert.equal(context.element('.invitation-work-link').href, destination);
+  }
 }
-console.log('Studio flows passed: six enquiry paths, six direct homepage CTAs, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');
+console.log('Studio flows passed: six enquiry paths, direct workshop/support CTAs and dedicated offer destinations, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');

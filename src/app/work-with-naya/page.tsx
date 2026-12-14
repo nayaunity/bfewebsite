@@ -22,7 +22,7 @@ export default function WorkWithNayaPage() {
       </StudioHero>
       <div className="studio-offers">
         {offers.map((offer, index) => <StudioWindow key={offer.label} id={offer.inquiry} title={offer.label} detail={`0${index + 1}`}>
-          <div className="studio-offer-content"><p className="studio-eyebrow">{offer.label}</p><h2>{offer.title}</h2><p>{offer.copy}</p><ul>{offer.formats.split(' / ').map(point => <li key={point}>{point}</li>)}</ul><Link className="studio-action" href={offer.inquiry === "founder" ? "/content-coaching" : `/?inquiry=${offer.inquiry}#brief-form`}>{offer.cta}<span aria-hidden="true">↗</span></Link></div>
+          <div className="studio-offer-content"><p className="studio-eyebrow">{offer.label}</p><h2>{offer.title}</h2><p>{offer.copy}</p><ul>{offer.formats.split(' / ').map(point => <li key={point}>{point}</li>)}</ul><Link className="studio-action" href={offer.inquiry === "founder" ? "/content-coaching" : offer.inquiry === "brand" ? "/brand-partnerships" : offer.inquiry === "agency" ? "/workshops" : `/?inquiry=${offer.inquiry}#brief-form`}>{offer.inquiry === "agency" ? "Explore the workshop" : offer.inquiry === "brand" ? "Explore brand partnerships" : offer.cta}<span aria-hidden="true">↗</span></Link></div>
         </StudioWindow>)}
       </div>
       <section className="studio-next-step"><p className="studio-eyebrow">A LOOK INSIDE MY OWN BUSINESS</p><h2>See the thinking<br /><em>in action.</em></h2><p>A working AI editing team, built around my footage, my references, and my creative judgment.</p><Link className="studio-action" href="/ai-video-editor-workshop">Inside the AI editing workflow <span aria-hidden="true">↗</span></Link></section>

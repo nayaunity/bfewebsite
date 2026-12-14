@@ -1,0 +1,70 @@
+# B2B page evidence, December 14, 2026
+
+Operator notes. Do not present internal planning as client results.
+
+## Source boundaries
+
+- Naya explicitly rejected the old Canva campaign reports/media kit as out of date. No 2024 media-kit demographics are used.
+- The 350K+ community size is Naya's supplied total across channels. It is not represented as deduplicated reach.
+- No approved brand-partner testimonials were found or supplied. No testimonial section or invented quotes are published.
+- Campaign creative objectives are summaries inferred from the published creative, not verbatim client briefs. No sales, trial, revenue, or purchasing-power claims are made.
+
+## Fohr profile, accessed December 14, 2026
+
+Authenticated profile: https://app.fohr.co/profile
+Public profile: https://app.fohr.co/creators/theblackfemaleengineer
+Content: https://app.fohr.co/card/theblackfemaleengineer/content
+
+- Instagram audience estimates: 71% female, 29% male; age 25–34 52%; US 43%, Nigeria 19%, India 8%.
+- TikTok audience estimates: 69% female, 31% male; age 25–34 62%; US 68%, Canada 4%, South Africa 4%.
+- These are platform-specific estimates shown in Fohr on the access date. No data refresh date was displayed. Do not call them full-community demographics.
+- Microsoft November 23 reel: 14.3K views.
+- Grok October 29 org-chart reel: 18.4K views, 325 comments.
+- Grok November 4 media-library reel: 3K views, 101 comments. Third most recent Instagram reel explicitly tagged #grokpartner among November 25, November 9, November 4, November 2, and October 29. Unpaid Grok mentions also exist, so do not label this ordinal publicly.
+- Fohr showed no testimonials. Public connection cannot retrieve private saves/shares. Zero likes in its detail views were not used as reliable metrics.
+
+## Granola
+
+https://www.instagram.com/reel/DV_QwbADfbq/ (March 17, 2026)
+Drive report folder: https://drive.google.com/drive/folders/1apu7JCv8AGIqd-C9oexY1_pMAP-MqmtB
+Overview screenshot: 1IWEoTYqzwH_AKshqiEfo3r5gEcw54Dgz
+Reach screenshot: 1AsVWOLLrrm_9q4MX2o2jHS6GrLx837NF
+
+June 30, 2026 Instagram Insights snapshot: 12,112,429 views; 5,355,569 accounts reached; approximately 10K saves (rounded display). Insights explicitly include ads created or deleted via Instagram/Facebook tools. Published figures say paid distribution included and identify the historical snapshot. Do not characterize as organic performance or a forecast.
+
+## Microsoft
+
+https://www.instagram.com/reel/DgGMzMbvrEm/ (November 23, 2026)
+Campaign report: https://docs.google.com/spreadsheets/d/1rFHbpxZAU8D6mK5IA_DCXayoEdatbmcObTqse4ZONuk/edit
+
+November 30 Instagram snapshot: 89.7% of views from non-followers. This dated share is shown separately from Fohr's later view count. Public caption confirms speaking at AfroTech with Microsoft and the Copilot guide CTA. This supports the speaking entry. No private email praise is published.
+
+## Grok
+
+https://www.instagram.com/reel/DfFjaqXBBBN/ (October 29, 2026)
+Report: https://docs.google.com/spreadsheets/d/1EdGFqVTbTBfv1fjPQBqdfu8GTI1ti1jE0NyRDhAAAc0/edit
+November 6 snapshot: 457 saves. Later views/comments from Fohr are separately dated.
+
+https://www.instagram.com/reel/DfVk9BKhqih/ (November 4, 2026)
+Fohr supplied the verified permalink, publication date and public metrics. No private metrics claimed.
+
+## Workshop scope and speaking
+
+Naya's 2027 plan: https://docs.google.com/document/d/1NHsdelWKv4g__Uh-jBjNQTw44yW1i_A4_Yrs4YTdQVI/edit
+
+The plan describes the December 10 conversation with Clare Brown of Method Communications, the obstacle of executive time, half-day workshops, individual social audits, and VC cohorts of 15–30. The new page proposes a clearly labeled sample four-hour agenda and concrete participant assets around that scope. It protects the agency relationship, supports approved tools and human review, and separates the workshop from the 90-day team build. Internal pricing, referral economics, and unconfirmed client outcomes are not published. Neither Clare nor Method is named as a client or testimonial.
+
+Content to Company is an existing keynote resource at /talks/content-to-company. Naya's October public captions also describe it as a keynote. The page links directly to the existing talk.
+
+Business case: https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it
+2026 Edelman–LinkedIn survey, 1,100+ executives: 52% of B2B decision-makers said thought leadership helped their buying group decide which vendor to choose. This is buyer research, not a promised workshop outcome.
+
+## Validation
+
+- Shared menu, work page, homepage folders/dock and personalized approach links route to the new pages.
+- Workshop planning CTAs go directly to the homepage composer with agency/VC selected, without a redundant modal.
+- Copy-link and copy-introduction controls tested in the browser. They copy only, never send.
+- Official Instagram iframe playback tested; all embeds retain visible Instagram fallback links.
+- Desktop and 393px/320px layouts checked without horizontal overflow.
+- Both pages have presence and page-view tracking, dedicated admin visitor/view/country panels, blog exclusion, sitemap and social metadata.
+- No email, booking, or purchase submitted.
