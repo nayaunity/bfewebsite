@@ -3,6 +3,7 @@
   --collage-purple:#a28be0;
   --collage-line:#ac9bde;
   --collage-shadow:#18202f30;
+  --hero-photo-position:50% 40%;
   position:relative;
   isolation:isolate;
   width:100%;
@@ -11,10 +12,21 @@
   background:var(--studio-sky);
   color:var(--studio-ink);
 }
-/* Always render the full-resolution chosen photo. On smaller screens, a
-   masked cleanup layer covers only the distant background above Naya. */
+/* Preserve the original camera detail at every size. Only the revised
+   top comes from the newer export, aligned in the same photo coordinates. */
 .collage-scene,.collage-photo-sources { display:contents; }
-.collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; z-index:-2; }
+.collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--hero-photo-position); z-index:-2; }
+.collage-outfit-detail {
+    pointer-events:none;
+    -webkit-mask-image:url('assets/naya-outfit-mask.svg');
+    mask-image:url('assets/naya-outfit-mask.svg');
+    -webkit-mask-size:cover;
+    mask-size:cover;
+    -webkit-mask-position:var(--hero-photo-position);
+    mask-position:var(--hero-photo-position);
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+}
 .collage-hero:before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#fffef545,transparent 37%,transparent 75%,#fffef515); }
 .collage-heading { position:absolute; top:7%; left:4.5%; z-index:2; width:37%; max-width:480px; }
 .collage-eyebrow { font-size:.6rem; letter-spacing:.08em; font-weight:600; margin-bottom:27px; display:inline-block; padding:8px 10px; background:var(--butter); }
@@ -61,10 +73,9 @@
 .collage-selected-note { position:absolute; right:5%; bottom:4.6%; font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--studio-ink); background:var(--butter); padding:4px 8px; transform:rotate(-3deg); }
 .collage-hero :focus-visible { outline:3px solid var(--studio-blue); outline-offset:5px; }
 @media(min-width:1101px) { .collage-greeting { white-space:nowrap; font-size:.92em; } }
-@media(min-width:1600px) { .collage-photo { object-position:50% 32%; }.collage-heading { top:9%; }.collage-content-window { left:7%; width:270px; }.collage-content-window>img { height:200px; }.collage-notification { width:320px; }.collage-ai-window { width:310px; }.collage-ai-window>img { height:185px; } }
+@media(min-width:1600px) { .collage-hero { --hero-photo-position:50% 32%; }.collage-heading { top:9%; }.collage-content-window { left:7%; width:270px; }.collage-content-window>img { height:200px; }.collage-notification { width:320px; }.collage-ai-window { width:310px; }.collage-ai-window>img { height:185px; } }
 @media(max-width:1100px) {
-  .collage-hero { height:750px; }
-  .collage-photo { object-position:50% 42%; }
+  .collage-hero { height:750px; --hero-photo-position:50% 42%; }
   .collage-heading { top:8%; left:4%; width:40%; }
   .collage-heading h1 { font-size:6.8vw; }
   .collage-eyebrow { font-size:.5rem; padding:7px 8px; margin-bottom:24px; }
@@ -87,10 +98,10 @@
 /* Preserve the photo-led collage on mobile. The headline lives after the
    scene, and the floating windows stay above or below the face. */
 @media(max-width:800px) {
-  .collage-hero { height:auto; background:var(--desktop-bg,var(--studio-paper)); }
+  .collage-hero { height:auto; --hero-photo-position:51% 47%; background:var(--desktop-bg,var(--studio-paper)); }
   .collage-hero:before { display:none; }
   .collage-scene { display:block; position:relative; isolation:isolate; height:clamp(660px,170vw,900px); overflow:hidden; }
-  .collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:51% 47%; z-index:-2; }
+  .collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
   .collage-heading { position:relative; inset:auto; width:auto; max-width:none; padding:36px 26px 70px; }
   .collage-eyebrow { font-size:.55rem; letter-spacing:.04em; line-height:1.5; margin-bottom:24px; padding:7px 8px; }
   .collage-heading h1 { font-size:clamp(3.3rem,14vw,7rem); }
