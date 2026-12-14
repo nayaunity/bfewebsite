@@ -1,3 +1,11 @@
+# Prospect inquiry cleanup and workshop refinements, December 14, 2026
+
+- Removed the coaching-graduate path from both public selectors and the standalone ongoing-support offer from Explore the work. Public inquiries now cover brands, agencies, founders, executives, and VC firms. The homepage's post-engagement note now links to the ownership section of `/content-coaching`, rather than asking existing clients to use a sales inquiry form. Old `?inquiry=support` URLs fall back to the default valid inquiry.
+- Workshop photography now serves the original PNG directly, removing the extra lossy image-optimizer conversion. The supplied 1179 × 655 photo is unchanged; a full-resolution original is needed for more actual detail.
+- Promoted “A distinct perspective shows them how you think.” into the workshop business-case heading. Both sentences share one full-width heading above the explanatory copy and research statistic.
+- Reproduced the navigation CTA changing the URL to `/#contact` without scrolling after leaving another page. Desktop/mobile navigation now says “Start a conversation” and targets `/#brief-form`. The persistent site shell explicitly scrolls/focuses cross-page anchors after the destination mounts, including streamed page content; same-page anchors remain native.
+- Validation: changed-file lint, four shared-navigation tests, all five inquiry-flow tests, and a production build passed. Browser checks confirmed cross-page contact scrolling/focus, repeat homepage clicks, mobile menu closure, five inquiry options, three public offers, the promoted heading at desktop/393px, and the original PNG loading without image-optimizer conversion. Shared header scroll padding now overrides the old homepage prototype offset so anchor targets clear the fixed header.
+
 # Workshop photography, December 14, 2026
 
 - Replaced the decorative workshop brief card with Naya's supplied photo of participants raising their hands. The hero now gives the photo a full-width studio window, preserves the complete image, and uses responsive Next image delivery. The workshop share preview uses the same photo. Source: `Downloads/View recent photos 19.png`; site asset: `public/images/naya-workshop-participants.png`.
