@@ -11,8 +11,8 @@
   background:var(--studio-sky);
   color:var(--studio-ink);
 }
-/* The desktop crop excludes the upper row of seats, so it can use the
-   untouched 4284px original. Smaller layouts use the cleaned portrait. */
+/* Always render the full-resolution chosen photo. On smaller screens, a
+   masked cleanup layer covers only the distant background above Naya. */
 .collage-scene,.collage-photo-sources { display:contents; }
 .collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; z-index:-2; }
 .collage-hero:before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#fffef545,transparent 37%,transparent 75%,#fffef515); }
@@ -129,4 +129,14 @@
   .collage-heading h1 { font-size:14vw; }
   .collage-window-bar { font-size:.4rem; }
   .collage-dock>button { font-size:.65rem; padding-inline:10px; }
+}
+
+/* The original photo remains visible everywhere below the top seating row.
+   Match the photo positioning exactly; never mask the foreground subject. */
+.collage-background-cleanup { display:none; pointer-events:none; }
+@media(min-width:801px) and (max-width:1100px) {
+  .collage-background-cleanup { display:block; mask-image:linear-gradient(to bottom,#000 7.2%,transparent 8%); }
+}
+@media(max-width:800px) {
+  .collage-background-cleanup { display:block; mask-image:linear-gradient(to bottom,#000 20%,transparent 22%); }
 }
