@@ -1,3 +1,10 @@
+# Staircase collage refinement, December 13, 2026
+
+- Naya asked to appear larger, with the logos and windows floating around her instead of grouped above, and requested no logo labels.
+- The shared collage now crops the original photo at 155% within a 4:5 frame. Two windows sit at opposite heights on the left and right; the five icons are distributed around the portrait. The underlying original photo is unchanged, with the face clear. Visible logo labels and the yellow in-photo caption are removed; accessible image names remain.
+- A homepage-specific selector prevents the scoped homepage image reset from clamping the enlarged photo to 100%. Both homepage and About use the same crop and markup.
+- Browser checks: desktop and 393px / 320px phone layouts, no horizontal overflow, no visible logo labels, all images loaded, and original photo at 155% in both placements.
+
 # One studio, current offers, and the tool portrait, December 13, 2026
 
 - Naya requested one continuous site experience and an everyday-AI-tools collage on the staircase portrait. Root `SiteFrame` now owns the persistent shared Navigation and Footer; legacy page copies defer through `SiteChromeContext`. Production preparation strips the prototype chrome. Internal links, including canonical-domain article links, use same-tab client navigation. Explicit page clicks reset to the top; Back restores the previous section. Contact always goes to the homepage composer.
