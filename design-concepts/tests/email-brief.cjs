@@ -22,6 +22,7 @@ const closeButton = element();
 nodes['#experience-dialog'].querySelector = () => closeButton;
 const sandbox = {
   concept:'world',
+  live:'', URLSearchParams,
   document:{querySelector:selector=>nodes[selector] || null,querySelectorAll:()=>[],addEventListener:()=>{}},
   window:{location:{href:''}},
   email:subject=>'mailto:naya@bfepartnerships.com?subject=' + encodeURIComponent(subject)

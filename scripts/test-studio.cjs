@@ -71,7 +71,7 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   assert.doesNotMatch(html, /data-offer=/, 'Homepage offers must lead directly to the composer, without a repeated sales modal.');
   const inquiries = [...html.matchAll(/<a[^>]*href="#brief-form"[^>]*data-inquiry="([^"]+)"[^>]*>/g)].map(match => match[1]);
   assert.deepEqual(inquiries, ['brand', 'brand', 'founder', 'agency', 'agency', 'support']);
-  assert.match(html, /href="\/content-coaching">Explore coaching/);
+  assert.match(html, /href="\/content-coaching">Explore the 90-day engagement/);
   const { element } = setup();
   for (const inquiry of inquiries) {
     element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry } }) } });
