@@ -1,3 +1,15 @@
+# Session Handoff: December 13, 2026 (B2B Open Studio homepage)
+
+- Naya approved the new homepage and explicitly requested commit, push to main, and deployment.
+- `design-concepts/dist/` is the source of the selected Open Studio design, including the real portrait with background people removed, butter yellow #FEFFA8, reference-style blue folders, and the B2B copy.
+- The third section is the personalized “Let’s make this about you” invitation. The core offer is content coaching, with AI as the system for scale. Community size is 350K+ per Naya.
+- `scripts/prepare-studio.cjs` adapts the approved HTML/CSS/JS to the Next homepage at build time. `npm run dev` and `npm run build` both run it. Generated assets and modules are ignored by Git. CSS is scoped to the homepage, and design exploration controls are omitted from production.
+- `src/components/studio/StudioHome.tsx` renders the generated markup with scoped interactions. Existing homepage presence tracking and other routes are preserved. Homepage metadata reflects the B2B positioning.
+- Enquiry buttons and the brief form open email drafts to naya@bfepartnerships.com; they do not send messages or submit leads to a server.
+- Validation: production build and TypeScript passed; changed React files lint clean; browser checked desktop/mobile, all seven offer controls, five audience paths, project previews/video, filters, mobile menu, empty brief validation, and no broken images or console errors. The production email-handler test verifies recipient, subjects, Unicode/multiline encoding, and whitespace guards without sending email.
+
+---
+
 # Session Handoff — October 10, 2026 (AI Video Editor Workshop registration page, $147)
 
 ## What Was Done Oct 10

@@ -31,21 +31,21 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.theblackfemaleengineer.com"),
   title: "The Black Female Engineer | Build Skills, Wealth & Freedom with AI",
   description:
-    "Join 250K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
+    "Join 350K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "The Black Female Engineer",
     title: "The Black Female Engineer | Build Skills, Wealth & Freedom with AI",
     description:
-      "Join 250K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
+      "Join 350K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
     images: [{ url: "/images/bfeimage2.png", alt: "The Black Female Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "The Black Female Engineer | Build Skills, Wealth & Freedom with AI",
     description:
-      "Join 250K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
+      "Join 350K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
     images: ["/images/bfeimage2.png"],
   },
 };
@@ -69,10 +69,10 @@ export default function RootLayout({
                 url: "https://www.theblackfemaleengineer.com",
                 logo: "https://www.theblackfemaleengineer.com/images/bfeimage2.png",
                 description:
-                  "Join 250K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
+                  "Join 350K+ people building skills, earning more, and creating freedom with AI. Free resources, tools, and a community to help you level up.",
                 sameAs: [
                   "https://www.instagram.com/theblackfemaleengineer",
-                  "https://www.linkedin.com/company/theblackfemaleengineer",
+                  "https://www.linkedin.com/in/theblackfemaleengineer",
                   "https://www.youtube.com/@theblackfemaleengineer",
                   "https://www.tiktok.com/@theblackfemaleengineer",
                 ],

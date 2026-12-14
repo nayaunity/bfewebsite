@@ -1,0 +1,155 @@
+/* A real photograph with a working desktop collage layered over it. */
+.collage-hero {
+  --collage-purple:#a28be0;
+  --collage-line:#ac9bde;
+  --collage-shadow:#18202f30;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:clamp(760px,62vw,920px);
+  overflow:hidden;
+  background:var(--studio-sky);
+  color:var(--studio-ink);
+}
+.collage-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; z-index:-2; }
+.collage-hero:before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#fffef545,transparent 37%,transparent 75%,#fffef515); }
+.collage-heading { position:absolute; top:7%; left:4.5%; z-index:2; width:37%; max-width:480px; }
+.collage-eyebrow { font-size:.6rem; letter-spacing:.08em; font-weight:600; margin-bottom:27px; display:inline-block; padding:8px 10px; background:var(--butter); }
+.collage-heading h1 { font-family:var(--sans); font-size:clamp(4.8rem,7.4vw,7.6rem); line-height:.85; font-weight:800; letter-spacing:-.075em; }
+.collage-selection { display:table; position:relative; border:2px solid var(--collage-line); padding:9px 18px 12px 12px; margin-top:20px; margin-left:-12px; }
+.collage-selection em { font-family:var(--serif); font-size:1.04em; font-weight:400; letter-spacing:-.055em; line-height:.79; display:block; }
+.select-handle { position:absolute; width:10px; height:10px; background:var(--studio-paper); border:1px solid var(--collage-line); }
+.select-tl { top:-6px; left:-6px; }.select-tr { top:-6px; right:-6px; }.select-bl { bottom:-6px; left:-6px; }.select-br { bottom:-6px; right:-6px; }
+.collage-cursor { position:absolute; right:13%; bottom:-49px; color:var(--collage-purple); display:flex; align-items:end; gap:0; pointer-events:none; transform:rotate(-5deg); }
+.collage-cursor>span { background:var(--collage-purple); color:var(--studio-paper); padding:7px 16px; font-size:1rem; margin-left:2px; transform:translateY(16px); box-shadow:0 2px 5px var(--collage-shadow); }
+.collage-notification { position:absolute; top:7%; right:4.5%; width:290px; background:#fffef5d9; backdrop-filter:blur(18px); border:1px solid #fffef5dd; border-radius:16px; box-shadow:0 12px 32px var(--collage-shadow); padding:18px 21px 0; }
+.collage-notification>p:first-child { display:flex; gap:10px; align-items:center; font-size:.68rem; margin-bottom:12px; }
+.notification-icon { display:grid; place-items:center; background:var(--butter); color:var(--studio-blue); width:23px; height:23px; border-radius:6px; font-size:1rem; }
+.collage-notification h2 { font-size:1.1rem; letter-spacing:-.035em; line-height:1.2; font-weight:600; }
+.collage-notification>p:not(:first-child) { font-size:.75rem; line-height:1.55; margin-top:6px; max-width:210px; }
+.collage-notification>a { display:flex; justify-content:center; gap:12px; border-top:1px solid #26334c25; padding:12px 0; margin:15px -21px 0; font-size:.75rem; font-weight:500; }
+.collage-notification>a:hover { background:var(--butter); border-radius:0 0 16px 16px; }
+.collage-folder { position:absolute; top:36%; right:7%; width:185px; padding:0; background:none; border:0; text-align:center; transform:rotate(4deg); color:var(--studio-ink); }
+.folder-graphic { display:block; position:relative; margin:0 auto 13px; width:145px; height:94px; border-radius:6px 9px 9px 9px; background:#d5ce71; box-shadow:0 7px 12px #3b351535; }
+.folder-graphic:before { content:''; position:absolute; width:55px; height:14px; top:-10px; left:0; background:#d5ce71; clip-path:polygon(0 0,70% 0,91% 72%,100% 100%,0 100%); border-radius:7px 0 0 0; }
+.folder-graphic:after { content:''; position:absolute; inset:9px -1px -1px; background:linear-gradient(180deg,#feffa8 5%,#f4ee91 90%); border-radius:8px; border-top:2px solid #fffdd5; box-shadow:inset 0 -4px 3px #c8c06d35; }
+.folder-graphic>i { position:absolute; inset:5px 6px; background:var(--studio-paper); border-radius:3px; }
+.collage-folder>span:last-child { display:inline; font-size:.8rem; font-weight:500; background:#fffef5b8; box-shadow:4px 0 0 #fffef5b8,-4px 0 0 #fffef5b8; padding-block:3px; }
+.collage-window { position:absolute; border:1px solid #fffef5e6; border-radius:8px; padding:0; background:var(--studio-paper); box-shadow:0 12px 30px #19233342; overflow:hidden; text-align:left; }
+.collage-window-bar { display:flex; align-items:center; justify-content:space-between; padding:9px 11px; gap:10px; font-size:.6rem; line-height:1; background:var(--studio-paper); color:var(--studio-ink); }
+.window-dots { display:flex; gap:4px; }
+.window-dots>i { width:6px; height:6px; border-radius:50%; background:#ed8175; }
+.window-dots>i:nth-child(2) { background:#e7c75d; }.window-dots>i:nth-child(3) { background:#97b78e; }
+.collage-content-window { width:240px; left:5%; bottom:14%; transform:rotate(-5deg); }
+.collage-content-window>img { width:100%; height:178px; object-fit:cover; object-position:center; }
+.collage-window-caption { display:block; padding:10px 12px; font-family:var(--serif); font-style:italic; font-size:1rem; color:var(--studio-ink); }
+.collage-ai-window { width:270px; right:4.5%; bottom:15%; transform:rotate(5deg); }
+.collage-ai-window>img { width:100%; height:165px; object-fit:cover; object-position:top; }
+.collage-play { display:flex; justify-content:center; gap:9px; align-items:center; padding:11px 14px; font-size:.7rem; background:var(--butter); color:var(--studio-ink); }
+.collage-play>span { font-size:.7rem; }
+.collage-window:hover { box-shadow:0 18px 36px #19233360; }
+.collage-folder:hover .folder-graphic { transform:translateY(-5px); }
+.collage-caption { position:absolute; bottom:4%; left:4.5%; font-size:.75rem; line-height:1.55; color:var(--studio-paper); background:#26334cd9; border-radius:8px; padding:10px 16px; }
+.collage-dock { position:absolute; bottom:4%; left:50%; transform:translateX(-50%); display:flex; align-items:stretch; background:#fffef5e8; border:1px solid #fffef5f2; box-shadow:0 10px 30px var(--collage-shadow); backdrop-filter:blur(15px); border-radius:12px; padding:4px; }
+.collage-dock>button,.collage-dock>a { display:flex; align-items:center; justify-content:center; border:0; border-radius:8px; background:none; font-size:.8rem; padding:12px 17px; white-space:nowrap; color:var(--studio-ink); }
+.collage-dock>button+button,.collage-dock>a { border-left:1px solid #26334c20; border-radius:0; }
+.collage-dock>button:hover,.collage-dock>a:hover { background:var(--butter); border-radius:7px; }
+.collage-dock>a { font-size:1.4rem; padding:8px 16px; }
+.collage-selected-note { position:absolute; right:5%; bottom:4.6%; font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--studio-ink); background:var(--butter); padding:4px 8px; transform:rotate(-3deg); }
+.collage-hero :focus-visible { outline:3px solid var(--studio-blue); outline-offset:5px; }
+@media(min-width:1101px) { .collage-greeting { white-space:nowrap; font-size:.92em; } }
+@media(min-width:1600px) { .collage-photo { object-position:50% 40%; }.collage-heading { top:9%; }.collage-content-window { left:7%; width:270px; }.collage-content-window>img { height:200px; }.collage-notification { width:320px; }.collage-ai-window { width:310px; }.collage-ai-window>img { height:185px; } }
+@media(max-width:1100px) {
+  .collage-hero { height:750px; }
+  .collage-photo { object-position:50% 42%; }
+  .collage-heading { top:8%; left:4%; width:40%; }
+  .collage-heading h1 { font-size:6.8vw; }
+  .collage-eyebrow { font-size:.5rem; padding:7px 8px; margin-bottom:24px; }
+  .collage-selection { margin-top:15px; }
+  .collage-cursor { right:10%; }
+  .collage-notification { width:240px; right:4%; top:7%; padding:15px 17px 0; }
+  .collage-notification>a { margin-inline:-17px; }
+  .collage-folder { top:36%; right:4%; width:160px; }
+  .folder-graphic { width:125px; height:80px; }
+  .collage-content-window { width:200px; left:4%; bottom:17%; }
+  .collage-content-window>img { height:145px; }
+  .collage-ai-window { width:220px; right:4%; bottom:17%; }
+  .collage-ai-window>img { height:140px; }
+  .collage-window-bar { font-size:.5rem; gap:8px; }
+  .collage-caption { bottom:4.5%; left:4%; font-size:.65rem; padding:9px 12px; }
+  .collage-dock { left:auto; right:4%; transform:none; bottom:4.5%; }
+  .collage-dock>button { font-size:.7rem; padding:12px 14px; }
+  .collage-selected-note { display:none; }
+}
+@media(max-width:800px) {
+  .collage-hero { height:800px; }
+  .collage-photo { object-position:50% 46%; }
+  .collage-heading { width:45%; top:6%; }
+  .collage-heading h1 { font-size:4.3rem; }
+  .collage-selection { padding-inline:10px; margin-left:-5px; }
+  .collage-eyebrow { max-width:230px; line-height:1.5; margin-bottom:20px; }
+  .collage-cursor { right:5%; bottom:-40px; }
+  .collage-cursor>span { font-size:.8rem; padding:5px 12px; }
+  .collage-notification { width:210px; top:6%; }
+  .collage-notification h2 { font-size:1rem; }
+  .collage-notification>p:not(:first-child) { font-size:.7rem; }
+  .collage-notification>a { font-size:.7rem; padding-block:10px; }
+  .collage-folder { top:34%; right:3%; width:150px; }
+  .collage-folder>span:last-child { font-size:.7rem; }
+  .collage-content-window { bottom:18%; width:180px; }
+  .collage-content-window>img { height:135px; }
+  .collage-window-caption { font-size:.9rem; }
+  .collage-ai-window { width:185px; bottom:17%; }
+  .collage-ai-window>img { height:130px; }
+  .collage-play { font-size:.65rem; }
+  .collage-caption { display:none; }
+  .collage-dock { left:50%; right:auto; transform:translateX(-50%); bottom:5%; }
+  .collage-dock>button { font-size:.8rem; padding:13px 20px; }
+}
+@media(max-width:560px) {
+  .collage-hero { height:870px; }
+  .collage-photo { object-position:51% 47%; }
+  .collage-hero:before { background:linear-gradient(180deg,#fffef540,transparent 35%,transparent 85%,#26334c25); }
+  .collage-heading { top:27px; left:25px; width:62%; }
+  .collage-eyebrow { font-size:.45rem; letter-spacing:.045em; padding:7px 8px; margin-bottom:22px; max-width:none; }
+  .collage-heading h1 { font-size:3.75rem; }
+  .collage-selection { margin-top:14px; padding:8px 12px 10px 7px; }
+  .collage-selection em { font-size:1.06em; }
+  .collage-cursor { right:0; bottom:-33px; }
+  .collage-cursor>svg { width:26px; height:31px; }
+  .collage-cursor>span { font-size:.75rem; padding:5px 10px; transform:translateY(13px); }
+  .collage-notification { top:328px; right:16px; width:158px; padding:12px 12px 0; border-radius:11px; }
+  .collage-notification>p:first-child { font-size:.56rem; gap:6px; margin-bottom:7px; }
+  .notification-icon { width:19px; height:19px; font-size:.8rem; border-radius:4px; }
+  .collage-notification h2 { font-size:.9rem; }
+  .collage-notification>p:not(:first-child) { display:none; }
+  .collage-notification>a { margin:12px -12px 0; font-size:.62rem; padding:10px 5px; gap:5px; }
+  .collage-folder { top:80px; right:12px; width:114px; transform:rotate(6deg); }
+  .folder-graphic { width:91px; height:60px; margin-bottom:10px; border-radius:5px; }
+  .folder-graphic:before { width:40px; height:12px; top:-8px; }
+  .folder-graphic:after { inset:7px -1px -1px; border-radius:5px; }
+  .collage-folder>span:last-child { font-size:.6rem; }
+  .collage-content-window { width:143px; left:19px; bottom:170px; transform:rotate(-5deg); }
+  .collage-content-window>img { height:110px; }
+  .collage-window-bar { padding:7px 7px; font-size:.45rem; gap:4px; }
+  .window-dots { gap:3px; }.window-dots>i { width:4px; height:4px; }
+  .collage-window-caption { font-size:.8rem; padding:8px; }
+  .collage-ai-window { width:163px; right:18px; bottom:125px; transform:rotate(4deg); }
+  .collage-ai-window>img { height:106px; }
+  .collage-play { font-size:.6rem; padding:9px 10px; }
+  .collage-dock { bottom:29px; padding:3px; width:max-content; max-width:calc(100% - 30px); }
+  .collage-dock>button { font-size:.7rem; padding:12px 15px; }
+  .collage-dock>a { font-size:1.2rem; padding:7px 13px; }
+}
+@media(max-width:390px) {
+  .collage-heading { left:20px; }
+  .collage-heading h1 { font-size:3.2rem; }
+  .collage-eyebrow { font-size:.4rem; padding-inline:6px; }
+  .collage-folder { right:8px; top:83px; width:100px; }
+  .folder-graphic { width:80px; height:54px; }
+  .collage-folder>span:last-child { font-size:.52rem; }
+  .collage-notification { top:290px; width:145px; }
+  .collage-content-window { left:14px; width:133px; }
+  .collage-ai-window { right:14px; width:148px; }
+  .collage-dock>button { font-size:.65rem; padding-inline:12px; }
+}

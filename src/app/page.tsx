@@ -1,27 +1,28 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Resources from "@/components/Resources";
-import Blogs from "@/components/Blogs";
-import Community from "@/components/Community";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+import StudioHome from "@/components/studio/StudioHome";
 import { PagePresenceTracker } from "@/components/PagePresenceTracker";
+import markup from "@/components/studio/generated/markup.json";
 
-export const revalidate = 300;
+const title = "Naya Bere | Content Coaching, Brand Partnerships & AI Systems";
+const description = "Show up. Sound like you. Brand partnerships, content coaching for founders and executives, and workshops for agencies and VC teams. Built with Naya Bere, The Black Female Engineer, and a community of 350K+.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title, description, url: "/", type: "website",
+    images: [{ url: "/studio/assets/naya-hero-clean.png", width: 1086, height: 1448, alt: "Naya Bere, The Black Female Engineer" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/studio/assets/naya-hero-clean.png"] },
+  icons: { icon: "/studio/assets/favicon.svg" },
+};
 
 export default function Home() {
   return (
     <>
       <PagePresenceTracker page="home" />
-      <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <Resources />
-        <Blogs />
-        <Community />
-      </main>
-      <Footer />
+      <StudioHome html={markup.html} />
     </>
   );
 }

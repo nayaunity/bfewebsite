@@ -1,0 +1,91 @@
+function desktopBar(label, detail = '') {
+  return `<div class="desktop-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${label}</span><span class="desktop-window-detail">${detail}</span></div>`;
+}
+
+function coachingDesktop() {
+  const wave = [10,18,29,15,36,50,31,20,44,64,47,28,14,30,52,66,39,23,47,58,34,17,27,43,30,12];
+  return `<aside class="coaching-desktop" aria-labelledby="coaching-title">
+    <p class="coaching-label">1:1 CONTENT COACHING <span>3 MONTHS</span></p>
+    <h3 id="coaching-title">Less blank page.<br><em>More you.</em></h3>
+    <div class="coaching-canvas" role="img" aria-label="Your ideas become a voice guide and an AI-assisted content draft, built together with Naya.">
+      <div class="coaching-voice" aria-hidden="true">${desktopBar('your-ideas.m4a', '01')}
+        <div class="voice-wave">${wave.map(height=>`<i style="height:${height}%"></i>`).join('')}</div>
+        <p>The way <em>you</em> see it.</p>
+      </div>
+      <div class="coaching-guide" aria-hidden="true"><div class="guide-file"><span>voice-guide.txt</span><span>↗</span></div><strong>Your words.<br>Your rhythm.<br><em>Your point of view.</em></strong><span class="guide-underline"></span></div>
+      <div class="coaching-draft" aria-hidden="true">${desktopBar('a-draft-that-sounds-like-you.doc', '03')}
+        <div class="draft-copy"><span>YOUR IDEAS, TAKING SHAPE</span><strong>Sounds like <em>you.<i></i><i></i><i></i><i></i></em></strong><div class="draft-lines"><i></i><i></i></div></div>
+        <span class="draft-cursor"><svg viewBox="0 0 34 40" width="25" height="29"><path d="M3 2 29 24 17 26 11 37Z" fill="currentColor" stroke="var(--studio-paper)" stroke-width="2.5"/></svg><span>Your AI team</span></span>
+      </div>
+      <div class="coaching-presence" aria-hidden="true">${headshot('',true)}<span>Built<br><em>together.</em></span></div>
+    </div>
+    <div class="coaching-footer"><p>For founders & executives.<br>Content coaching. AI systems for scale.</p><button class="text-link" data-offer="2">Explore coaching <span aria-hidden="true">↗</span></button></div>
+  </aside>`;
+}
+
+function openStudioPage() {
+  return `${experienceNav()}<main class="open-studio" id="main">
+    <section class="collage-hero" aria-labelledby="hero-title">
+      <img class="collage-photo" src="assets/naya-hero-clean.png" alt="Naya seated on wooden steps, looking up and holding her braids" width="1086" height="1448" fetchpriority="high">
+      <div class="collage-heading">
+        <p class="collage-eyebrow">NAYA BERE / ENGINEER. CREATOR. FOUNDER.</p>
+        <h1 id="hero-title"><span class="collage-greeting">SHOW UP.</span><span class="collage-selection"><em>Sound<br> like you.</em><i class="select-handle select-tl" aria-hidden="true"></i><i class="select-handle select-tr" aria-hidden="true"></i><i class="select-handle select-bl" aria-hidden="true"></i><i class="select-handle select-br" aria-hidden="true"></i></span></h1>
+        <span class="collage-cursor" aria-hidden="true"><svg viewBox="0 0 34 40" width="34" height="40"><path d="M3 2 29 24 17 26 11 37Z" fill="currentColor" stroke="#fffef5" stroke-width="2.5"/></svg><span>Naya</span></span>
+      </div>
+      <aside class="collage-notification" aria-label="A new possibility"><p><span class="notification-icon" aria-hidden="true">↗</span> A new possibility</p><h2>Too little time?</h2><p>Content coaching, with AI to help you scale.</p><a href="#your-next">Find your starting point <span aria-hidden="true">↗</span></a></aside>
+      <button class="collage-folder" data-offer="0" aria-label="Open brand partnerships"><span class="folder-graphic" aria-hidden="true"><i></i></span><span>brand partnerships</span></button>
+      <button class="collage-window collage-content-window" data-project="shoot" aria-label="Open the behind-the-scenes project"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Behind the scenes</span><span aria-hidden="true">↗</span></span><img src="assets/naya-on-set.jpg" alt="Naya on set behind a camera" width="1179" height="960"><span class="collage-window-caption">The story is the work.</span></button>
+      <button class="collage-window collage-ai-window" data-project="editor" aria-label="Watch the AI editing team demo"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI editing team</span><span aria-hidden="true">↗</span></span><img src="assets/editor-poster.jpg" alt="Preview of Naya’s AI editing workflow"><span class="collage-play"><span aria-hidden="true">▶</span> Watch the build</span></button>
+      <div class="collage-caption"><span>Brand partnerships.<br> Content coaching for leaders.</span></div>
+      <div class="collage-dock" role="group" aria-label="Explore ways to work together"><button data-offer="0">Brands</button><button data-offer="2">Coaching</button><button data-offer="1">Workshops</button><a href="#studio-intro" aria-label="Explore the rest of the studio"><span aria-hidden="true">↘</span></a></div>
+      <span class="collage-selected-note" aria-hidden="true">your expertise. out in the world.</span>
+    </section>
+
+    <section class="os-intro desktop-window" id="studio-intro" aria-labelledby="intro-title">${desktopBar('About this studio', 'Naya Bere')}
+      <p class="os-index"><span>01 / A useful combination</span><span>Good work deserves to be seen.</span></p>
+      <h2 id="intro-title">An engineer’s brain.<br> A creator’s <span class="os-eye">eye.<img src="assets/naya-on-set.jpg" alt="Naya behind the scenes on a shoot" width="1179" height="960" loading="lazy"></span><br> <em>A founder’s ambition.</em></h2>
+      <p class="os-intro-description">I partner with brands to make technology worth paying attention to. And I coach founders and executives to turn their expertise into content, then build AI systems to help them scale it.</p>
+      <div class="os-company"><div class="os-community"><strong>350K+</strong><span>people in the community<br> behind The Black Female Engineer</span></div><div class="os-brands"><p>A few brands I’ve partnered with</p><div class="partner-names"><span class="amazon">amazon</span><span class="microsoft">Microsoft</span><span class="adobe">Adobe</span><span class="linkedin">LinkedIn</span><span class="anthropic">ANTHROPIC</span></div></div></div>
+    </section>
+
+    ${invitationSection(true)}
+
+    <section class="os-work desktop-window" id="work" aria-labelledby="work-title">${desktopBar('My work', '3 collections')}
+      <div class="os-work-top"><p class="os-index">02 / Inside the work</p><span>Open a project. Follow the idea.</span></div>
+      <div class="os-work-layout">
+        <div class="os-work-copy"><h2 id="work-title">The idea<br> is just<br> <em>the start.</em></h2><p>I create the content and build the systems behind it. Here’s a look at the storytelling, AI workflows, and creative thinking I bring to the work.</p><div class="os-work-controls" role="group" aria-label="Explore a type of work"><button type="button" data-exhibit="content" aria-pressed="true" aria-controls="exhibit-content"><span>01</span> The content <b aria-hidden="true">↗</b></button><button type="button" data-exhibit="systems" aria-pressed="false" aria-controls="exhibit-systems"><span>02</span> The systems <b aria-hidden="true">↗</b></button><button type="button" data-exhibit="thinking" aria-pressed="false" aria-controls="exhibit-thinking"><span>03</span> The thinking <b aria-hidden="true">↗</b></button></div></div>
+        <div class="os-exhibits">
+          <article class="os-exhibit" id="exhibit-content"><button class="os-content-frame" data-project="shoot" aria-label="Explore Naya’s content and brand partnerships"><img src="assets/naya-on-set.jpg" alt="Naya in front of the camera on a creator shoot" width="1179" height="960" loading="lazy"><span class="os-frame-label"><i aria-hidden="true"></i> ON BOTH SIDES OF THE LENS</span><span class="os-round-link" aria-hidden="true">↗</span></button><div class="os-exhibit-caption"><h3>A good story makes<br> <em>the technology matter.</em></h3><span>CONTENT & BRAND PARTNERSHIPS</span></div></article>
+          <article class="os-exhibit" id="exhibit-systems" hidden><button class="os-system-frame" data-project="editor" aria-label="Watch Naya’s AI editing workflow"><span class="os-browser-bar"><i aria-hidden="true">● ● ●</i> FROM FOOTAGE TO FIRST CUT</span><img src="assets/editor-poster.jpg" alt="Naya’s working AI video editing system" loading="lazy"><span class="os-demo-button"><span aria-hidden="true">▶</span> Watch the walkthrough</span></button><div class="os-exhibit-caption"><h3>Built for the way<br> <em>I actually work.</em></h3><span>AI VIDEO EDITING TEAM</span></div></article>
+          <article class="os-exhibit" id="exhibit-thinking" hidden><button class="os-thinking-frame" data-project="blueprint" aria-label="Explore the Content Engineering Blueprint"><span class="os-thinking-note">The thinking<br> behind the output.</span>${projectBook()}<span class="os-round-link" aria-hidden="true">↗</span></button><div class="os-exhibit-caption"><h3>Creative instincts.<br> <em>Repeatable systems.</em></h3><span>THE CONTENT ENGINEERING BLUEPRINT</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="os-speaking" aria-labelledby="speaking-title">
+      <div class="os-speaking-heading"><p class="os-index">03 / In the room</p><h2 id="speaking-title">The expertise is there.<br> <em>Let’s make it visible.</em></h2></div>
+      <div class="os-stage"><div class="os-stage-copy"><p>FOR AGENCIES & VC TEAMS</p><h3>Your leaders.<br> Their <em>voices.</em></h3><p>Your clients and portfolio founders have plenty to say. A half-day content workshop, with individual social audits and a practical look at where AI can help, gives them a place to start.</p><button class="button" data-offer="1">Plan a workshop <span aria-hidden="true">↗</span></button></div>${coachingDesktop()}</div>
+    </section>
+
+    <section class="os-founder" id="about" aria-labelledby="founder-title">
+      <div class="os-founder-heading"><p class="os-index">04 / The person behind it</p><span>Software engineer. Creator. Business owner.</span></div>
+      <div class="os-founder-layout"><figure class="os-founder-photo">${desktopBar('Naya.jpg', 'Preview')}${stairs('')}<figcaption>Nyaradzo, but you can call me Naya.</figcaption></figure><div class="os-founder-copy">${desktopBar('A little about me', 'Read me')}<h2 id="founder-title">I do this<br> in my own<br> <em>business.</em></h2><p>I started The Black Female Engineer to bring more people into the conversation around technology. It’s grown into a community of 350K+ and a business I’m building every day.</p><p>I know the work on both sides: the creative judgment that makes content worth watching, and the engineering that makes it possible to keep showing up. That’s the combination I bring to your brand or leadership team.</p><a class="text-link" href="${live}/about">A little more about me <span aria-hidden="true">↗</span></a><div class="os-founder-note"><span class="small-folder" aria-hidden="true"></span><span>After the three months</span><h3>A system you<br> <em>keep using.</em></h3><p>Continue with monthly review and tuning, or use your trained AI system independently.</p><button class="text-link" data-offer="3">Explore ongoing support <span aria-hidden="true">↗</span></button></div></div></div>
+      <div class="os-founder-signature" aria-hidden="true">Naya.</div>
+    </section>
+
+    <section class="os-notes" aria-labelledby="resources-title"><div class="os-notes-heading"><p class="os-index">05 / Take an idea with you</p><h2 id="resources-title">A few things<br> <em>worth opening.</em></h2><a class="text-link" href="${live}/resources">See how I think <span aria-hidden="true">↗</span></a></div><a class="os-note-book" href="${live}/resources/content-engineering-blueprint"><div class="resource-folder"><div class="folder-graphic"><div class="resource-document">${projectBook()}</div></div></div><span>The systems behind the content <b aria-hidden="true">↗</b></span></a><a class="os-note-image" href="${live}/blog/create-a-gpt-of-your-future-self"><div class="resource-folder"><div class="folder-graphic"><div class="resource-image-print"><img src="assets/future-self.png" alt="Future GPT guide with blue sunglasses" width="1280" height="720" loading="lazy"></div></div></div><span>A GPT of your future self <b aria-hidden="true">↗</b></span></a></section>
+
+    ${invitationBrief(true)}
+    <div class="os-farewell"><p>You have something to say.<br> <em>Let’s make room for it.</em></p><a href="mailto:naya@bfepartnerships.com">naya@bfepartnerships.com <span aria-hidden="true">↗</span></a></div>
+  </main>${footer()}${experienceDialogs()}`;
+}
+
+function initOpenStudio() {
+  if (concept !== 'world') return;
+  document.querySelectorAll('[data-exhibit]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-exhibit]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll('.os-exhibit').forEach(panel => { panel.hidden = panel.id !== `exhibit-${button.dataset.exhibit}`; });
+    });
+  });
+}
