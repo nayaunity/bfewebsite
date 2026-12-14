@@ -52,14 +52,13 @@
 .closing { padding:65px 7%; background:var(--butter); color:var(--studio-ink); margin:25px auto 90px; border:1px solid var(--studio-border); border-radius:9px; }
 .closing p:not(:first-child) { max-width:650px; line-height:1.75; margin-bottom:25px; }
 .closing a { background:var(--studio-paper); }
-.briefStack { position:relative; padding:22px 0; }
-.briefBack { position:absolute; inset:5px 5px 20px; transform:rotate(-7deg); background:var(--butter); border:1px solid var(--studio-border); border-radius:6px; }
-.briefCard { position:relative; background:var(--card-bg); border:1px solid var(--card-border); box-shadow:7px 8px 0 var(--studio-shadow); transform:rotate(3deg); border-radius:8px; }
-.briefCard>div:last-child { padding:30px; }
-.briefCard strong { display:block; font-size:clamp(40px,5.2vw,66px); letter-spacing:-.07em; line-height:1; }
-.briefCard em { font:italic 32px/1.1 Georgia,serif; }
-.briefCard p { font-size:13px; line-height:1.7; margin-top:20px; }
-.briefMeta { display:flex; justify-content:space-between; gap:18px; padding:20px 0; margin-top:20px; border-top:1px solid var(--card-border); font-size:12px; color:var(--accent); }
+.workshopPage :global(.studio-page-hero-content) { grid-template-columns:minmax(0,1fr); gap:38px; }
+.workshopPage :global(.studio-page-hero-content)>div:first-child { display:grid; grid-template-columns:1.05fr 1fr; gap:24px 45px; align-items:end; }
+.workshopPage :global(.studio-page-hero-content .studio-eyebrow) { grid-column:1/-1; margin-bottom:0; }
+.workshopPage :global(.studio-hero-description) { margin-top:0; }
+.workshopPhoto { overflow:hidden; border:1px solid var(--card-border); border-radius:8px; background:var(--card-bg); box-shadow:6px 8px 0 var(--studio-shadow); }
+.workshopPhoto img { display:block; width:100%; height:auto; }
+.workshopPhoto figcaption { padding:16px 20px; font:italic 20px/1.4 Georgia,serif; border-top:1px solid var(--card-border); }
 .forward { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start; padding:38px; margin-top:30px; }
 .forward h2 { font-size:31px; margin-bottom:18px; }
 .forward p { line-height:1.75; }
@@ -111,13 +110,16 @@
   .plan>div:nth-child(odd) { padding-left:0; }
   .plan>div:nth-child(even) { border-right:0; }
   .plan>div:nth-last-child(-n+2) { border-bottom:0; }
-  .briefStack { max-width:330px; margin:auto; }
   .forward,.auditBody { padding:25px; }
   .fact { transform:none; }
   .agendaRow { grid-template-columns:85px minmax(0,1fr); gap:18px; }
   .agendaAsset { grid-column:2; transform:none; }
   .auditPriorities,.deliverables { grid-template-columns:1fr; gap:20px; }
   .closing { padding:35px 6%; margin-bottom:50px; }
+}
+@media(max-width:850px) {
+  .workshopPage :global(.studio-page-hero-content)>div:first-child { grid-template-columns:1fr; gap:26px; }
+  .workshopPhoto figcaption { padding:13px 16px; font-size:17px; }
 }
 @media(max-width:380px) {
   .heroNote { position:relative; left:auto; bottom:auto; margin-top:-10px; }

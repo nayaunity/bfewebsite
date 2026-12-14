@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { PagePresenceTracker } from "@/components/PagePresenceTracker";
 import { StudioHero, StudioWindow, WindowBar } from "@/components/studio/StudioChrome";
 import ShareBrief from "@/components/studio/ShareBrief";
@@ -9,8 +10,8 @@ const title = "Executive Content Workshops for Agencies & VC Firms | Naya Bere";
 const description = "A half-day workshop for 15–30 executives or portfolio founders. Individual social audits, sharper positioning, AI-supported content workflows, and a practical 30-day plan. Agenda and deliverables inside.";
 export const metadata = {
   title, description, alternates: { canonical: "/workshops" },
-  openGraph: { title, description, url: "/workshops", type: "website", images: [{ url: "/studio/assets/naya-on-set.jpg", alt: "Naya Bere, engineer, creator and workshop facilitator" }] },
-  twitter: { card: "summary_large_image" as const, title, description, images: ["/studio/assets/naya-on-set.jpg"] },
+  openGraph: { title, description, url: "/workshops", type: "website", images: [{ url: "/images/naya-workshop-participants.png", width: 1179, height: 655, alt: "Naya Bere leading an AI workshop with participants raising their hands" }] },
+  twitter: { card: "summary_large_image" as const, title, description, images: ["/images/naya-workshop-participants.png"] },
 };
 
 const agenda = [
@@ -33,10 +34,14 @@ const deliverables = [
 export default function WorkshopsPage() {
   return <>
     <PagePresenceTracker page="workshops" /><PageViewTracker />
-    <main className={styles.page}>
+    <main className={`${styles.page} ${styles.workshopPage}`}>
       <StudioHero file="the-workshop-brief" eyebrow="FOR AGENCIES & VC PLATFORM TEAMS" title={<>Their expertise.<br /><em>Out in the world.</em></>} description="Your executives and founders have ideas that could shape how buyers see their business. Too often, those ideas stay inside meetings. This half-day workshop turns invisible expertise into a clear public point of view, with AI supporting the work of getting it out consistently."
         footer={<div className={styles.heroFooter}><Link className="studio-action" href="/?inquiry=agency#brief-form">Plan a workshop <span aria-hidden="true">↗</span></Link><a className={styles.textLink} href="#agenda">See the agenda ↓</a><p>One brief. Everything your decision-maker needs.</p></div>}>
-        <div className={styles.briefStack}><div className={styles.briefBack} aria-hidden="true" /><div className={styles.briefCard}><WindowBar title="your-team.workshop" detail="Half a day" /><div><strong>Expertise.</strong><em>Meet execution.</em><p>Positioning. Voice. AI workflows.<br />A plan that leaves the room with you.</p><div className={styles.briefMeta}><span>15–30 leaders</span><span>Individual audits</span></div></div></div></div>
+        <figure className={styles.workshopPhoto}>
+          <WindowBar title="inside-the-workshop" detail="In the room" />
+          <Image src="/images/naya-workshop-participants.png" alt="Naya leading an AI workshop as participants raise their hands, with laptops open across the room" width={1179} height={655} sizes="(max-width: 850px) 80vw, (max-width: 1450px) 80vw, 1160px" priority />
+          <figcaption>Naya Bere leading a hands-on AI workshop.</figcaption>
+        </figure>
       </StudioHero>
 
       <div className={styles.wrap}>

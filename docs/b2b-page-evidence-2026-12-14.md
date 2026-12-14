@@ -68,3 +68,16 @@ Business case: https://www.edelman.com/insights/thought-leadership-isnt-just-wha
 - Desktop and 393px/320px layouts checked without horizontal overflow.
 - Both pages have presence and page-view tracking, dedicated admin visitor/view/country panels, blog exclusion, sitemap and social metadata.
 - No email, booking, or purchase submitted.
+
+## Follow-up: engagement presentation
+
+Naya requested removing the fourth Grok example, replacing Microsoft/Grok view counts with engagement percentages, and removing “rounded” from public labels. The November 4 Grok reel is no longer published on the page; its historical research above is retained for traceability.
+
+The published Microsoft and Grok rates use only each campaign's same-date Instagram Insights totals, not Fohr's later views or incomplete public engagement data:
+
+| Campaign | Snapshot | Interactions | Views | Engagement by views | Saves + shares | Share of interactions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Microsoft | Nov 30, 2026 | 240 | 11,391 | 2.1% | 46 + 16 = 62 | 25.8% |
+| Grok org chart | Nov 6, 2026 | 1,271 | 15,402 | 8.3% | 457 + 148 = 605 | 47.6% |
+
+Formula: reported interactions / views × 100. Save/share share: (saves + shares) / reported interactions × 100. Rates are displayed to one decimal place, with the denominator defined on the page. The report's total interactions are used as reported (they need not equal the sum of the four listed action types). Granola retains its standard abbreviated “10K saves” value and its paid-distribution disclosure.
