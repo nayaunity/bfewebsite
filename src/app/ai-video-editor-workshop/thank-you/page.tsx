@@ -2,10 +2,8 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { PagePresenceTracker } from "@/components/PagePresenceTracker";
-import { Suspense } from "react";
 import RegisteredTracker from "./RegisteredTracker";
 import { THANK_YOU_SLUGS, type ThankYouOffer } from "./slugs";
-import CommunityUpsell from "./CommunityUpsell";
 
 export const metadata = {
   title: "You're In | AI Video Editing Plugin",
@@ -139,9 +137,6 @@ function PluginThankYou() {
           ))}
         </ol>
       </div>
-      <Suspense fallback={null}>
-        <CommunityUpsell />
-      </Suspense>
     </>
   );
 }
@@ -215,9 +210,6 @@ function WorkshopThankYou() {
           customize it to your content and your style together.
         </p>
       </div>
-      <Suspense fallback={null}>
-        <CommunityUpsell />
-      </Suspense>
       <div className="bg-[var(--card-bg)] border-2 border-[var(--accent)] rounded-2xl p-6 mb-8">
         <p className="text-xs tracking-widest text-[var(--gray-600)] mb-2">
           WE GO LIVE

@@ -9,7 +9,7 @@ export default function PageViewTracker() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         slug: "ai-video-editor-workshop",
-        title: "Build Your AI Video Editing Team: Live Workshop",
+        title: "Inside my AI editing workflow",
       }),
     }).catch(() => {});
   }, []);

@@ -6,10 +6,10 @@ import { PagePresenceTracker } from "@/components/PagePresenceTracker";
 
 export const metadata = {
   title: "Resources | The Black Female Engineer",
-  description: "Free resources on AI, career growth, and building income for people ready to level up.",
+  description: "The content workflows, AI experiments, and practical guides behind Naya’s work.",
   openGraph: {
     title: "Resources | The Black Female Engineer",
-    description: "Free resources on AI, career growth, and building income for people ready to level up.",
+    description: "The content workflows, AI experiments, and practical guides behind Naya’s work.",
     url: "/resources",
     type: "website",
     images: [{ url: "/images/bfeimage2.png", alt: "The Black Female Engineer" }],
@@ -17,7 +17,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image" as const,
     title: "Resources | The Black Female Engineer",
-    description: "Free resources on AI, career growth, and building income for people ready to level up.",
+    description: "The content workflows, AI experiments, and practical guides behind Naya’s work.",
     images: ["/images/bfeimage2.png"],
   },
 };
@@ -25,27 +25,20 @@ export const metadata = {
 export default function ResourcesPage() {
   const resourceCategories = [
     {
-      title: "AI & Skills",
-      description: "Learn to use AI to build, earn, and grow.",
+      title: "Behind the content",
+      description: "A closer look at the thinking and systems I use in my own business.",
       items: [
-        { name: "The Content Engineering Blueprint", description: "The AI workflows, prompts, and systems behind my content", tag: "New", href: "/resources/content-engineering-blueprint" },
-        { name: "The $60K/Month Blueprint", description: "The business model, systems, and AI leverage behind building a $60K/month business", tag: "New", href: "/blog/60-k-business-breakdown" },
-        { name: "The 3-Hour Workday Ebook", description: "A step-by-step guide to using AI to reclaim your time with a 5-phase system", tag: "Featured", href: "/resources/3-hour-workday" },
-        { name: "Claude Code 101", description: "Your beginner's guide to building with AI in the terminal", tag: "Beginner", href: "/resources/claude-code-101" },
-        { name: "Claude Architect Mock Exam", description: "48-question practice exam for Claude Certified Architect certification", tag: "Featured", href: "/resources/claude-architect-exam" },
-        { name: "AI Money Stack Quiz", description: "Find which AI tools + business model fits your skills and goals", tag: "Featured", href: "/resources/ai-money-quiz" },
-        { name: "Founder of Your Life Quiz", description: "Find where you're leaking time and what your first 'hire' should be", tag: "New", href: "/resources/build-your-team" },
+        { name: "The Content Engineering Blueprint", description: "The workflows, prompts, and systems behind my content", tag: "Free guide", href: "/resources/content-engineering-blueprint" },
+        { name: "Inside my AI editing team", description: "From footage and a style reference to a first cut I can review", tag: "Project", href: "/ai-video-editor-workshop" },
+        { name: "A GPT of your future self", description: "An experiment in making a new perspective part of your everyday thinking", tag: "Read", href: "/blog/create-a-gpt-of-your-future-self" },
       ],
     },
     {
-      title: "Career & Income",
-      description: "Actionable advice for earning more and growing your career.",
+      title: "Make room for the work",
+      description: "A few practical starting points for working with more intention.",
       items: [
-        { name: "Resume & LinkedIn", description: "Stand out to recruiters and hiring managers", tag: "Essential", href: "/resources/resume-linkedin" },
-        { name: "Personal Branding", description: "Build your reputation and attract opportunities", tag: "Growth", href: "/resources/personal-branding" },
-        { name: "Salary Negotiation Guide", description: "Get paid what you're worth", tag: "Essential", href: "/resources/salary-negotiation" },
-        { name: "Gaining Experience Without Experience", description: "Build your portfolio through projects, open source, and more", tag: "Beginner", href: "/resources/gaining-experience" },
-        { name: "Non-Negotiable Systems Planner", description: "A printable weekly planner for locking in the systems that drive your money, career, and lifestyle", tag: "New", href: "/resources/non-negotiable-systems-planner" },
+        { name: "The 3-Hour Workday", description: "A five-phase approach to using AI to reclaim time", tag: "Free guide", href: "/resources/3-hour-workday" },
+        { name: "Non-Negotiable Systems Planner", description: "A printable weekly planner for the habits and systems that matter to you", tag: "Free planner", href: "/resources/non-negotiable-systems-planner" },
       ],
     },
   ];
@@ -94,16 +87,16 @@ export default function ResourcesPage() {
         <section className="bg-[var(--dark-section-bg)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
-              Have something to share?
+              Want to put this into practice?
             </h2>
             <p className="text-white/60 mb-8">
-              Help inspire the next generation of innovators with your knowledge.
+              Develop your content and your voice, with an AI system to help you scale the work.
             </p>
             <Link
-              href="/resources/submit"
+              href="/work-with-naya"
               className="inline-block bg-[var(--cta-bg)] text-white px-8 py-4 rounded-full font-medium hover:bg-[var(--accent-hover)] transition-colors"
             >
-              Submit a Resource
+              Explore working together
             </Link>
           </div>
         </section>

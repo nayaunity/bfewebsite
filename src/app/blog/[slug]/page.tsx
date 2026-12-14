@@ -1,3 +1,5 @@
+import { editorialLink, isRetiredOfferLink } from "@/components/studio/navigation";
+import NewsletterButton from "@/components/studio/NewsletterButton";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -89,12 +91,10 @@ function parseInlineMarkdown(text: string, keyPrefix: string): React.ReactNode {
       parts.push(
         <a
           key={`${keyPrefix}-a-${partIndex++}`}
-          href={linkMatch[2]}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...editorialLink(linkMatch[2])}
           className="text-[var(--accent)] underline"
         >
-          {linkMatch[1]}
+          {isRetiredOfferLink(linkMatch[2]) ? "Explore current ways to work with Naya" : linkMatch[1]}
         </a>
       );
       remaining = remaining.slice(earliest.index + linkMatch[0].length);
@@ -102,12 +102,10 @@ function parseInlineMarkdown(text: string, keyPrefix: string): React.ReactNode {
       parts.push(
         <a
           key={`${keyPrefix}-u-${partIndex++}`}
-          href={urlMatch[0]}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...editorialLink(urlMatch[0])}
           className="text-[var(--accent)] underline break-all"
         >
-          {urlMatch[0]}
+          {isRetiredOfferLink(urlMatch[0]) ? "Explore current ways to work with Naya" : urlMatch[0]}
         </a>
       );
       remaining = remaining.slice(earliest.index + urlMatch[0].length);
@@ -177,12 +175,10 @@ function renderContent(content: string) {
       elements.push(
         <a
           key={keyIndex++}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="my-8 flex items-center justify-between gap-4 bg-[var(--cta-bg)] text-white px-8 py-5 rounded-2xl font-medium text-lg hover:bg-[#d94a24] transition-colors"
+          {...editorialLink(url)}
+          className="my-8 flex items-center justify-between gap-4 bg-[var(--cta-bg)] text-white px-8 py-5 rounded-2xl font-medium text-lg hover:bg-[var(--accent-hover)] transition-colors"
         >
-          <span>{label}</span>
+          <span>{isRetiredOfferLink(url) ? "Explore current ways to work with Naya" : label}</span>
           <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
@@ -488,12 +484,7 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="text-[var(--cta-text-muted)] mb-8 text-lg">
               Subscribe to get new posts delivered straight to your inbox.
             </p>
-            <Link
-              href="#newsletter"
-              className="inline-block bg-[var(--cta-bg)] text-white px-8 py-4 rounded-full font-medium hover:bg-[var(--accent-hover)] transition-colors"
-            >
-              Subscribe to Newsletter
-            </Link>
+            <NewsletterButton />
           </div>
         </section>
       </main>

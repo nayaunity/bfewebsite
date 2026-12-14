@@ -5,7 +5,6 @@ import { getCourse } from "@/lib/courses";
 import { notFound } from "next/navigation";
 import CourseProgress from "./_components/CourseProgress";
 import ModuleLessons from "./_components/ModuleLessons";
-import WebinarSection from "./_components/WebinarSection";
 
 export const metadata = {
   title: "Claude Code 101 | The Black Female Engineer",
@@ -107,7 +106,6 @@ export default function ClaudeCode101Page() {
         </section>
 
         {/* Webinar Section */}
-        <WebinarSection />
 
         {/* Course Content */}
         <section className="py-8 md:py-12">

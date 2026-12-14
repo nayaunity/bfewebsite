@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { initializeStudio } from "./generated/runtime";
 import "./generated/studio.css";
+import "./generated/tool-portrait.css";
 
 const initialized = new WeakSet<HTMLElement>();
 
@@ -22,7 +23,6 @@ export default function StudioHome({ html }: { html: string }) {
 
   return (
     <div id="studio-home" data-concept="world" ref={root}>
-      <a className="skip-link" href="#main">Skip to content</a>
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
