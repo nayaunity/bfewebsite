@@ -1,3 +1,11 @@
+# Hero motion and direct inquiry flows, December 13, 2026
+
+- The four homepage hero overlays now float independently with slow, staggered CSS motion. The photo and headline stay still. Motion is smaller on phones, pauses on hover/focus, and has a pause/resume control in the dock. Reduced-motion preferences disable it and hide the control.
+- All seven homepage offer links go straight to `#brief-form` and select the corresponding inquiry. Workshop, coaching, and ongoing-support CTAs no longer repeat their section in a modal. The services-page and AI-project inquiries land on the form itself, including on phones.
+- The content/brand project links go directly to `/work-with-naya#brand`, the Blueprint goes to its resource page, and the personalized approach link goes to the relevant page. Only actual video previews retain a modal. The services windows have stable inquiry IDs for direct links.
+- Fixed an interaction regression exposed by the audit: same-page navigation could reapply the injected HTML and remove runtime event handlers. `StudioHome` is memoized so unchanged markup retains its working controls and form state. Verified the logo-to-home path followed by pause/resume and another inquiry.
+- Checks: generated flow tests cover six inquiry types, seven direct homepage CTAs, real project destinations, and encoded drafts; navigation tests and changed-file lint pass. Browser checks cover all four services-page inquiries, the AI-project inquiry, video preview/close, Blueprint navigation, desktop motion and pause/resume, and 393px / 320px phone layouts with no overflow or overlays across the face. A 48-target link/anchor audit found no broken public destination: the Future GPT article is absent from the separate local DB but verified HTTP 200 on production. No emails or form submissions sent.
+
 # Staircase collage refinement, December 13, 2026
 
 - Naya asked to appear larger, with the logos and windows floating around her instead of grouped above, and requested no logo labels.

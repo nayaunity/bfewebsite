@@ -20,6 +20,6 @@ export function StudioHero({ file, eyebrow, title, description, children }: {
   </section>;
 }
 
-export function StudioWindow({ title, detail, children, className = "" }: { title: string; detail?: string; children: ReactNode; className?: string }) {
-  return <section className={`studio-window ${className}`}><WindowBar title={title} detail={detail} />{children}</section>;
+export function StudioWindow({ title, detail, children, className = "", id }: { title: string; detail?: string; children: ReactNode; className?: string; id?: string }) {
+  return <section id={id} className={`studio-window ${className}`}><WindowBar title={title} detail={detail} />{children}</section>;
 }

@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { initializeStudio } from "./generated/runtime";
 import "./generated/studio.css";
 import "./generated/tool-portrait.css";
 
 const initialized = new WeakSet<HTMLElement>();
 
-export default function StudioHome({ html }: { html: string }) {
+function StudioHome({ html }: { html: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,3 +27,7 @@ export default function StudioHome({ html }: { html: string }) {
     </div>
   );
 }
+
+// The studio runtime owns this static markup after hydration. Reapplying the
+// HTML during same-page navigation would replace its initialized controls.
+export default memo(StudioHome);

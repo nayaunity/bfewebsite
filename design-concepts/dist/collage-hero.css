@@ -67,9 +67,9 @@
 .collage-caption { position:absolute; bottom:4%; left:4.5%; font-size:.75rem; line-height:1.55; color:var(--studio-paper); background:#26334cd9; border-radius:8px; padding:10px 16px; }
 .collage-dock { position:absolute; bottom:4%; left:50%; transform:translateX(-50%); display:flex; align-items:stretch; background:#fffef5e8; border:1px solid #fffef5f2; box-shadow:0 10px 30px var(--collage-shadow); backdrop-filter:blur(15px); border-radius:12px; padding:4px; }
 .collage-dock>button,.collage-dock>a { display:flex; align-items:center; justify-content:center; border:0; border-radius:8px; background:none; font-size:.8rem; padding:12px 17px; white-space:nowrap; color:var(--studio-ink); }
-.collage-dock>button+button,.collage-dock>a { border-left:1px solid #26334c20; border-radius:0; }
+.collage-dock>*+* { border-left:1px solid #26334c20; border-radius:0; }
 .collage-dock>button:hover,.collage-dock>a:hover { background:var(--butter); border-radius:7px; }
-.collage-dock>a { font-size:1.4rem; padding:8px 16px; }
+.collage-dock>a:not(.collage-dock-service) { font-size:1.4rem; padding:8px 16px; }
 .collage-selected-note { position:absolute; right:5%; bottom:4.6%; font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--studio-ink); background:var(--butter); padding:4px 8px; transform:rotate(-3deg); }
 .collage-hero :focus-visible { outline:3px solid var(--studio-blue); outline-offset:5px; }
 @media(min-width:1101px) { .collage-greeting { white-space:nowrap; font-size:.92em; } }
@@ -92,7 +92,7 @@
   .collage-window-bar { font-size:.5rem; gap:8px; }
   .collage-caption { bottom:4.5%; left:4%; font-size:.65rem; padding:9px 12px; }
   .collage-dock { left:auto; right:4%; transform:none; bottom:4.5%; }
-  .collage-dock>button { font-size:.7rem; padding:12px 14px; }
+  .collage-dock>button,.collage-dock>.collage-dock-service { font-size:.7rem; padding:12px 14px; }
   .collage-selected-note { display:none; }
 }
 /* Preserve the photo-led collage on mobile. The headline lives after the
@@ -131,15 +131,15 @@
   .collage-play { font-size:.65rem; padding:10px 7px; gap:6px; }
   .collage-caption,.collage-selected-note { display:none; }
   .collage-dock { bottom:2%; left:50%; right:auto; transform:translateX(-50%); max-width:96%; padding:3px; }
-  .collage-dock>button { font-size:.7rem; padding:11px 12px; }
-  .collage-dock>a { font-size:1.2rem; padding:7px 10px; }
+  .collage-dock>button,.collage-dock>.collage-dock-service { font-size:.7rem; padding:11px 12px; }
+  .collage-dock>a:not(.collage-dock-service) { font-size:1.2rem; padding:7px 10px; }
 }
 @media(max-width:360px) {
   .collage-heading { padding-inline:20px; }
   .collage-eyebrow { font-size:.45rem; }
   .collage-heading h1 { font-size:14vw; }
   .collage-window-bar { font-size:.4rem; }
-  .collage-dock>button { font-size:.65rem; padding-inline:10px; }
+  .collage-dock>button,.collage-dock>.collage-dock-service { font-size:.65rem; padding-inline:10px; }
 }
 
 /* The original photo remains visible everywhere below the top seating row.
@@ -150,4 +150,33 @@
 }
 @media(max-width:800px) {
   .collage-background-cleanup { display:block; mask-image:linear-gradient(to bottom,#000 20%,transparent 22%); }
+}
+
+/* Independent, slow drift. Individual transform properties preserve the
+   original collage angles and never move the photograph or headline. */
+.collage-hero :is(.collage-notification,.collage-folder,.collage-content-window,.collage-ai-window) {
+  animation:studio-hero-float var(--float-duration,9s) ease-in-out var(--float-delay,0s) infinite;
+}
+.collage-notification { --float-x:2px; --float-y:-8px; --float-turn:-.45deg; --float-duration:9.5s; --float-delay:-2.3s; }
+.collage-folder { --float-x:-4px; --float-y:-12px; --float-turn:1deg; --float-duration:7.8s; --float-delay:-4.4s; }
+.collage-content-window { --float-x:3px; --float-y:-10px; --float-turn:.65deg; --float-duration:10.6s; --float-delay:-6.2s; }
+.collage-ai-window { --float-x:-3px; --float-y:-11px; --float-turn:-.7deg; --float-duration:8.7s; --float-delay:-1.1s; }
+@keyframes studio-hero-float {
+  0%,100% { translate:0 0; rotate:0deg; }
+  50% { translate:var(--float-x) var(--float-y); rotate:var(--float-turn); }
+}
+.collage-hero :is(.collage-notification,.collage-folder,.collage-content-window,.collage-ai-window):is(:hover,:focus-within),
+.collage-hero[data-motion=paused] :is(.collage-notification,.collage-folder,.collage-content-window,.collage-ai-window) { animation-play-state:paused; }
+.collage-dock>.collage-motion-toggle { width:36px; padding:8px; flex-shrink:0; }
+.collage-motion-toggle svg { width:14px; height:14px; }
+.collage-motion-play { display:none; }
+.collage-hero[data-motion=paused] .collage-motion-pause { display:none; }
+.collage-hero[data-motion=paused] .collage-motion-play { display:block; }
+@media(max-width:800px) {
+  .collage-hero :is(.collage-notification,.collage-folder,.collage-content-window,.collage-ai-window) { --float-x:0px; --float-y:-5px; --float-turn:.4deg; }
+  .collage-dock>.collage-motion-toggle { width:30px; padding:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .collage-hero :is(.collage-notification,.collage-folder,.collage-content-window,.collage-ai-window) { animation:none; }
+  .collage-dock>.collage-motion-toggle { display:none; }
 }

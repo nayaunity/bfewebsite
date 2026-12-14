@@ -46,7 +46,7 @@ const invitationPaths = {
 function invitationSection(embedded = false) {
   const paths = embedded ? studioPaths : invitationPaths;
   const firstPath = paths.brand;
-  return `<section class="invitation-hero${embedded ? ' os-invitation' : ''}" id="your-next" aria-labelledby="${embedded ? 'invitation-title' : 'hero-title'}"><div class="invitation-margin"><span>A NOTE TO YOUR NEXT CHAPTER</span><div class="invitation-avatar">${headshot('',true)}<span>From Naya</span></div><p>Engineer.<br>Creator.<br>Founder.<br><em>In your corner.</em></p></div><div class="invitation-paper">${embedded ? desktopBar('Your starting point', 'Made together') : ''}<div class="paper-meta"><span>Good work starts here.</span><span>Made together.</span></div><${embedded ? 'h2' : 'h1'} class="invitation-title" id="${embedded ? 'invitation-title' : 'hero-title'}">Let’s make this<br><em>about you.</em></${embedded ? 'h2' : 'h1'}><div class="invitation-sentence"><label for="visitor-type" id="visitor-pronoun">${firstPath.pronoun || 'We’re'}</label><div class="invitation-select"><select id="visitor-type">${Object.entries(paths).map(([key,path])=>`<option value="${key}">${path.phrase}</option>`).join('')}</select><span aria-hidden="true">⌄</span></div><p>ready to <span id="visitor-ambition">${firstPath.ambition}.</span></p></div><div class="invitation-response" aria-live="polite" aria-atomic="true"><span class="response-label">My first thought</span><h2 id="invitation-response-title">${firstPath.title}</h2><p id="invitation-response-copy">${firstPath.description}</p></div><div class="invitation-next"><a class="button" href="#contact">${embedded ? 'Start the conversation' : 'Shape the brief'}</a><button class="text-link invitation-work-link" data-project="shoot">${embedded ? 'See the approach' : 'A look at my world'}</button></div><span class="paper-signature">Naya</span></div><div class="invitation-peek" aria-hidden="true"><div class="peek-tab">THE POSSIBILITIES</div><span>CONTENT<br>AI<br>COMPANY.</span></div></section>`;
+  return `<section class="invitation-hero${embedded ? ' os-invitation' : ''}" id="your-next" aria-labelledby="${embedded ? 'invitation-title' : 'hero-title'}"><div class="invitation-margin"><span>A NOTE TO YOUR NEXT CHAPTER</span><div class="invitation-avatar">${headshot('',true)}<span>From Naya</span></div><p>Engineer.<br>Creator.<br>Founder.<br><em>In your corner.</em></p></div><div class="invitation-paper">${embedded ? desktopBar('Your starting point', 'Made together') : ''}<div class="paper-meta"><span>Good work starts here.</span><span>Made together.</span></div><${embedded ? 'h2' : 'h1'} class="invitation-title" id="${embedded ? 'invitation-title' : 'hero-title'}">Let’s make this<br><em>about you.</em></${embedded ? 'h2' : 'h1'}><div class="invitation-sentence"><label for="visitor-type" id="visitor-pronoun">${firstPath.pronoun || 'We’re'}</label><div class="invitation-select"><select id="visitor-type">${Object.entries(paths).map(([key,path])=>`<option value="${key}">${path.phrase}</option>`).join('')}</select><span aria-hidden="true">⌄</span></div><p>ready to <span id="visitor-ambition">${firstPath.ambition}.</span></p></div><div class="invitation-response" aria-live="polite" aria-atomic="true"><span class="response-label">My first thought</span><h2 id="invitation-response-title">${firstPath.title}</h2><p id="invitation-response-copy">${firstPath.description}</p></div><div class="invitation-next"><a class="button" href="${embedded ? '#brief-form' : '#contact'}">${embedded ? 'Start the conversation' : 'Shape the brief'}</a><${embedded ? 'a' : 'button'} class="text-link invitation-work-link" ${embedded ? `href="${live}/work-with-naya#brand"` : 'data-project="shoot"'}>${embedded ? 'See the approach' : 'A look at my world'}</${embedded ? 'a' : 'button'}></div><span class="paper-signature">Naya</span></div><div class="invitation-peek" aria-hidden="true"><div class="peek-tab">THE POSSIBILITIES</div><span>CONTENT<br>AI<br>COMPANY.</span></div></section>`;
 }
 function invitationBrief(embedded = false) {
   const paths = embedded ? studioPaths : invitationPaths;
@@ -107,18 +107,23 @@ function initStudioExperiences() {
       document.querySelector('#visitor-ambition').textContent=`${path.ambition}.`;
       document.querySelector('#invitation-response-title').textContent=path.title;
       document.querySelector('#invitation-response-copy').textContent=path.description;
-      document.querySelector('.invitation-work-link').dataset.project=path.project;
-      if(concept==='world') document.querySelector('.invitation-work-link').textContent=path.project==='shoot' ? 'See the approach' : 'See a working AI system';
+      const workLink=document.querySelector('.invitation-work-link');
+      if(concept!=='world') workLink.dataset.project=path.project;
+      if(concept==='world') {
+        workLink.href=path.project==='shoot' ? `${live}/work-with-naya#brand` : `${live}/ai-video-editor-workshop`;
+        workLink.textContent=path.project==='shoot' ? 'See the approach' : 'See a working AI system';
+      }
       document.querySelector('#brief-context-label').textContent=path.question;
       document.querySelector('#brief-status').textContent='';
     };
     select.addEventListener('change',()=>updatePath(select.value));
     briefSelect.addEventListener('change',()=>updatePath(briefSelect.value));
-    content.addEventListener('click',event=>{
+    document.addEventListener('click',event=>{
       const link=event.target.closest('[data-inquiry]');
       if(!link || !Object.hasOwn(paths,link.dataset.inquiry)) return;
       updatePath(link.dataset.inquiry);
-      dialog.close();
+      if(dialog.open) dialog.close();
+      briefSelect.focus({preventScroll:true});
     });
     updatePath('brand');
     const initialInquiry=new URLSearchParams(window.location.search).get('inquiry');
