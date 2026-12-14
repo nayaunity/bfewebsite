@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { editorialLink, internalPageHref, isRetiredOfferLink } from "./navigation.ts";
+import { editorialLink, internalPageHref, isRetiredOfferLink, hasSharedNavigation } from "./navigation.ts";
 
 const preview = "http://localhost:4319/about";
 test("same-site links keep paths, queries and anchors on the current deployment", () => {
@@ -22,4 +22,8 @@ test("editorial links keep BFE pages in the same tab and retire old purchase des
   }
   assert.equal(isRetiredOfferLink("/building-a-tech-audience/thank-you"), false);
   assert.deepEqual(editorialLink("https://www.canva.com/"), { href: "https://www.canva.com/", target: "_blank", rel: "noopener noreferrer" });
+});
+
+test("dedicated B2B pages retain the shared site navigation", () => {
+  for (const path of ["/brand-partnerships", "/workshops", "/content-coaching"]) assert.equal(hasSharedNavigation(path), true);
 });

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireFullAdmin } from "@/lib/admin";
+import StudioOfferAnalytics from "./StudioOfferAnalytics";
 import ContentCoachingAnalytics from "./ContentCoachingAnalytics";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,8 @@ function getCountryName(code: string): string {
 // numbers reflect actual blog content.
 const NON_BLOG_SLUGS = [
   "content-coaching",
+  "brand-partnerships",
+  "workshops",
   "claudecode",
   "auto-apply",
   "onboarding-review",
@@ -917,6 +920,8 @@ export default async function AnalyticsPage() {
       </div>
 
       <ContentCoachingAnalytics todayStart={getTodayStartDenver()} />
+      <StudioOfferAnalytics todayStart={getTodayStartDenver()} slug="brand-partnerships" title="Brand Partnerships" />
+      <StudioOfferAnalytics todayStart={getTodayStartDenver()} slug="workshops" title="Agency & VC Workshops" />
 
       {/* Site Visitors Overview */}
       <div className="mb-8">

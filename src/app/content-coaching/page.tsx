@@ -7,7 +7,7 @@ import DiscoveryApplication from "./DiscoveryApplication";
 import styles from "./engagement.module.css";
 
 const title = "90-Day Content Coaching for Executives | Naya Bere";
-const description = "Build a public voice that earns trust in your expertise. A 90-day engagement for founders and executives, with content coaching and an AI team built around your brand.";
+const description = "Turn invisible expertise into a public voice buyers recognize and trust. A 90-day engagement for founders and executives, with content coaching and your own AI team.";
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: "/content-coaching" },
@@ -31,7 +31,7 @@ export default function ContentCoachingPage() {
   return <>
     <PagePresenceTracker page="content-coaching" /><PageViewTracker />
     <main className={`${styles.engagement} pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]`}>
-      <StudioHero file="90-days-to-sound-like-you" eyebrow="01 / THE PROBLEM · FOR FOUNDERS & EXECUTIVES" title={<>Lead the business.<br /><em>Shape the conversation.</em></>} description="Your expertise shapes the business. But when it stays inside meetings, the people choosing their next partner may never see it. You need a consistent public voice that shows your judgment and earns trust. Finding the time is difficult. Delegating it can dilute the very perspective that makes you valuable."
+      <StudioHero file="90-days-to-be-known" eyebrow="01 / THE PROBLEM · FOR FOUNDERS & EXECUTIVES" title={<>Invisible expertise.<br /><em>Visible opportunity.</em></>} description="Your expertise shapes the business. But when it stays inside meetings, the people choosing their next partner may never see it. That is invisible expertise: years of judgment, missing from the conversation that decides who gets considered. We turn it into a consistent public voice, with an AI content team that protects your perspective while you lead."
         footer={<div className={styles.businessCase}>
           <div className={styles.businessIntro}><p className="studio-eyebrow">WHY YOUR VOICE BELONGS OUT THERE</p><h2>Give the right people<br /><em>a reason to choose you.</em></h2><p>Sharing how you think gives buyers a way to judge your expertise before a conversation. Your perspective can travel into the meetings and work chats where your company is being considered.</p></div>
           <div className={styles.evidence}><ol>
@@ -39,7 +39,7 @@ export default function ContentCoachingPage() {
             <li><strong>52%</strong><div><h3>Be part of the buying decision.</h3><p>Said it helped their buying group decide which vendor to choose.</p></div></li>
             <li><strong>44%</strong><div><h3>Give buyers something to evaluate.</h3><p>Said poor or absent thought leadership contributed to a vendor being removed from consideration.</p></div></li>
           </ol><p className={styles.researchSource}>Buyer-reported findings from the <a href="https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it" target="_blank" rel="noopener noreferrer">2026 Edelman–LinkedIn study ↗</a>, surveying 1,100+ executives across seven countries.</p></div>
-          <p className={styles.businessClose}>Our work turns your expertise into a recognizable public voice, with an AI team that keeps it consistent while you lead the business.</p>
+          <p className={styles.businessClose}>The cost of invisible expertise is being absent from decisions you could help shape. Our work gives your perspective a recognizable public voice, with an AI team that keeps it consistent.</p>
         </div>}>
         <div className={`${styles.draft} relative`}>
           <WindowBar title="your-point-of-view.doc" detail="Beyond the meeting room" />

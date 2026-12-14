@@ -6,7 +6,7 @@ const BASE_URL = "https://www.theblackfemaleengineer.com";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The public studio and free resources. Retired sales pages are excluded.
   const staticPages = [
-    "", "/blog", "/resources", "/about", "/work-with-naya", "/content-coaching", "/ai-video-editor-workshop",
+    "", "/blog", "/resources", "/about", "/work-with-naya", "/content-coaching", "/brand-partnerships", "/workshops", "/ai-video-editor-workshop",
     "/resources/content-engineering-blueprint", "/resources/3-hour-workday",
     "/resources/non-negotiable-systems-planner", "/links", "/privacy", "/terms",
   ].map(path => ({

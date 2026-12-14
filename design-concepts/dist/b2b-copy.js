@@ -13,7 +13,7 @@ const studioOffers = [
     cta:'Plan a workshop', subject:'Content Workshop Inquiry', inquiry:'agency'
   },
   {
-    label:'1:1 content coaching', title:'Make your expertise a reason to choose you.',
+    label:'1:1 content coaching', title:'Turn invisible expertise into a reason to choose you.',
     copy:'A 90-day engagement for founders and executives whose expertise should carry more weight in the market. We sharpen your point of view, connect it to the decisions your buyers face, and build an AI content team around your brand. Build the team in month one, hone what works in month two, and establish sustainable autonomous operations in month three.',
     formats:'Weekly 1:1 content coaching / Executive positioning & voice guide / Your AI content team / Shared support channel / Monthly results report',
     cta:'Discuss 1:1 coaching', subject:'Executive Content Coaching Inquiry', inquiry:'founder'
