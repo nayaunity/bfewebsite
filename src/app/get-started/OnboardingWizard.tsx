@@ -598,7 +598,7 @@ export default function OnboardingWizard() {
           <div className="text-center py-12">
             <div className="inline-flex items-center gap-3 bg-[var(--gray-50)] rounded-2xl px-8 py-5 border border-[var(--card-border)] mb-10">
               <div className="font-serif text-xl font-bold">
-                the<span className="text-[var(--accent)]">BFE</span>
+                <span className="site-wordmark"><span>naya</span></span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[var(--cta-bg)] rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
@@ -824,7 +824,7 @@ export default function OnboardingWizard() {
     <div className="min-h-screen bg-[var(--background)] flex flex-col">
       <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--card-border)]">
         <Link href="/" className="font-serif text-xl font-bold">
-          the<span className="text-[var(--accent)]">BFE</span>
+          <span className="site-wordmark"><span>naya</span></span>
         </Link>
         <Link href="/auth/signin" className="text-sm text-[var(--gray-600)] hover:text-[var(--foreground)] transition-colors">
           Log in

@@ -255,3 +255,7 @@ body[data-concept=world] {
   .desktop-compose input,.desktop-compose textarea { font-size:1rem; }
   [data-concept=world] .experience-dialog { padding:55px 25px 30px; }
 }
+
+/* Keep the compact header usable at the narrowest phone width. */
+.menu-toggle { white-space:nowrap; flex-shrink:0; }
+@media(max-width:360px) { .experience-header { gap:12px; }.menu-toggle { padding-inline:14px; } }

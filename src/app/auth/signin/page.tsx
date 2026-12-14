@@ -221,7 +221,7 @@ function AuthForm() {
     <>
       <div className="text-center mb-6">
         <Link href="/" className="font-serif text-2xl font-bold">
-          the<span className="text-[var(--accent)]">BFE</span>
+          <span className="site-wordmark"><span>naya</span><small>the black female<br />engineer</small></span>
         </Link>
         <p className="text-sm text-[var(--gray-600)] mt-2">
           {step === "email" && "Enter your email to get started"}

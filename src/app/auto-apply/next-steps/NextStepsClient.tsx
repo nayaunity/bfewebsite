@@ -110,7 +110,7 @@ export default function NextStepsClient({
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--card-border)]">
         <Link href="/" className="font-serif text-xl font-bold">
-          the<span className="text-[var(--accent)]">BFE</span>
+          <span className="site-wordmark"><span>naya</span></span>
         </Link>
         <Link
           href="/"

@@ -6,7 +6,7 @@ import OfferButton from "./OfferButton";
 /**
  * Floating plugin purchase pill. Appears once the hero scrolls out, hides
  * while the three-option comparison is on screen (it has its own buttons),
- * and sits above the mobile bottom nav.
+ * and sits inside the mobile safe area.
  */
 export default function StickyBar() {
   const [visible, setVisible] = useState(false);
@@ -31,10 +31,11 @@ export default function StickyBar() {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-20 md:bottom-6 z-[9998] flex justify-center px-4 pointer-events-none transition-all duration-300 ${
+      className={`fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 pointer-events-none transition-all duration-300 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
       }`}
       aria-hidden={!visible}
+      inert={!visible}
     >
       <div className="pointer-events-auto flex items-center gap-3 sm:gap-5 bg-[var(--card-bg)] border border-[var(--card-border)] shadow-[0_12px_40px_rgba(42,38,37,0.18)] rounded-full pl-5 pr-2 py-2 max-w-full">
         <div className="min-w-0">

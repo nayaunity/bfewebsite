@@ -2,9 +2,9 @@ import { COMPANIES } from "../companyData";
 
 export default function CompanyMarquee() {
   return (
-    <section id="companies" className="py-10 border-t border-b border-[#f0e6d6] bg-white">
+    <section id="companies" className="py-10 border-t border-b border-[var(--card-border)] bg-white">
       <div className="text-center mb-5">
-        <span className="text-xs text-[#9a3412] tracking-[1.5px] font-bold">APPLYING FOR YOU AT</span>
+        <span className="text-xs text-[var(--accent)] tracking-[1.5px] font-bold">APPLYING FOR YOU AT</span>
       </div>
       <div className="overflow-hidden marquee-mask">
         <div className="flex gap-14 animate-marquee-editorial w-max">

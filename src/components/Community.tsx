@@ -164,7 +164,7 @@ export default function Community() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
             <div className="bg-[var(--surface-warm)] rounded-2xl p-6 md:p-8">
-              <div className="font-serif text-4xl md:text-5xl text-[var(--accent)]">250K+</div>
+              <div className="font-serif text-4xl md:text-5xl text-[var(--accent)]">350K+</div>
               <div className="mt-2 text-sm text-[var(--gray-600)]">Community Members</div>
             </div>
             <div className="bg-[var(--surface-warm)] rounded-2xl p-6 md:p-8">

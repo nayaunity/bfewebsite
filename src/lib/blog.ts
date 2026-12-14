@@ -123,9 +123,10 @@ export async function getAllPosts(options?: { limit?: number; offset?: number })
 /**
  * Get all blog post metadata (without content, for listing pages)
  */
-export async function getAllPostsMeta(options?: { limit?: number; offset?: number }): Promise<BlogPostMeta[]> {
-  const { limit = 50, offset = 0 } = options || {};
+export async function getAllPostsMeta(options?: { limit?: number; offset?: number; category?: string }): Promise<BlogPostMeta[]> {
+  const { limit = 50, offset = 0, category } = options || {};
   const posts = await prisma.blogPost.findMany({
+    where: category && category !== "All" ? { category } : undefined,
     orderBy: { publishedAt: "desc" },
     take: limit,
     skip: offset,
@@ -141,8 +142,8 @@ export async function getAllPostsMeta(options?: { limit?: number; offset?: numbe
 /**
  * Total count of published blog posts, for pagination
  */
-export async function getPostsCount(): Promise<number> {
-  return prisma.blogPost.count();
+export async function getPostsCount(category?: string): Promise<number> {
+  return prisma.blogPost.count({ where: category && category !== "All" ? { category } : undefined });
 }
 
 /**

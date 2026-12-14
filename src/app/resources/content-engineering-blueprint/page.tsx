@@ -1,3 +1,4 @@
+import { WindowBar } from "@/components/studio/StudioChrome";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -184,7 +185,8 @@ export default function ContentEngineeringBlueprintPage() {
               </div>
 
               {/* Preview card */}
-              <div className="bg-[var(--cta-bg)] rounded-2xl p-8 md:p-12 text-white">
+              <div className="studio-blueprint-cover bg-[var(--cta-bg)] rounded-2xl p-8 md:p-12 text-white">
+                <WindowBar title="content-engineering.pdf" detail="12 pages" />
                 <p className="text-xs tracking-[0.2em] text-white/50 mb-8">
                   A FREE PLAYBOOK FROM NAYA
                 </p>

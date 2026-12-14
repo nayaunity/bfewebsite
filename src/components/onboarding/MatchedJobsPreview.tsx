@@ -144,7 +144,7 @@ export default function MatchedJobsPreview({ onApply }: Props) {
         <button
           type="button"
           onClick={onApply}
-          className="rounded-full bg-[var(--cta-bg)] px-10 py-4 text-lg font-semibold text-white shadow-lg shadow-[var(--cta-bg)]/30 transition hover:bg-[#d84a21] hover:shadow-xl"
+          className="rounded-full bg-[var(--cta-bg)] px-10 py-4 text-lg font-semibold text-white shadow-lg shadow-[var(--cta-bg)]/30 transition hover:bg-[var(--accent-hover)] hover:shadow-xl"
         >
           Start 7-day free trial
         </button>

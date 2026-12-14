@@ -11,12 +11,8 @@ import { MICRO_WIN_PROMPTS, formatRelativeTime } from "@/lib/micro-wins";
 
 // Sticky note colors for variety - consistent colors that work in both light/dark modes
 const STICKY_COLORS = [
-  { bg: "bg-yellow-100", border: "border-yellow-300", text: "text-gray-800", subtext: "text-gray-700", muted: "text-gray-600" },
-  { bg: "bg-pink-100", border: "border-pink-300", text: "text-gray-800", subtext: "text-gray-700", muted: "text-gray-600" },
-  { bg: "bg-blue-100", border: "border-blue-300", text: "text-gray-800", subtext: "text-gray-700", muted: "text-gray-600" },
-  { bg: "bg-green-100", border: "border-green-300", text: "text-gray-800", subtext: "text-gray-700", muted: "text-gray-600" },
-  { bg: "bg-purple-100", border: "border-purple-300", text: "text-gray-800", subtext: "text-gray-700", muted: "text-gray-600" },
-  { bg: "bg-orange-100", border: "border-orange-300", text: "text-gray-800", subtext: "text-gray-700", muted: "text-gray-600" },
+  { bg: "bg-[var(--butter)]", border: "border-[var(--studio-border)]", text: "text-[var(--studio-ink)]", subtext: "text-[var(--studio-ink)]", muted: "text-[var(--studio-ink)]" },
+  { bg: "bg-[var(--studio-paper)]", border: "border-[var(--studio-border)]", text: "text-[var(--studio-ink)]", subtext: "text-[var(--studio-ink)]", muted: "text-[var(--studio-blue)]" },
 ];
 
 function getStickyColor(index: number) {

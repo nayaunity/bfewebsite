@@ -1,35 +1,36 @@
 @import "tailwindcss";
+@import "./studio-site.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root,
 html[data-theme="light"] {
-  --background: #fdfaf6;
-  --foreground: #2a2828;
-  --yellow: #4d1b27;
-  --orange: #4d1b27;
-  --accent: #4d1b27;
-  --gray-50: #f5f0eb;
-  --gray-100: #ede8e2;
-  --gray-200: #e0d8d0;
-  --gray-300: #d4ccc4;
-  --gray-400: #b5aba3;
-  --gray-500: #968c84;
-  --gray-600: #7a706a;
-  --gray-700: #564e48;
-  --gray-800: #3d3533;
-  --card-bg: #ffffff;
-  --card-border: #e8e0d8;
-  --cta-bg: #4d1b27;
-  --cta-text: #f3f3f1;
-  --cta-text-muted: #897075;
-  --accent-hover: #3d1520;
-  --surface-warm: #faf5ef;
-  --border-warm: #f0e6d6;
-  --dark-section-bg: #2a2625;
-  --dark-card-bg: #332f2d;
-  --dark-card-hover: #3d3937;
+  --background: #f2f0e9;
+  --foreground: #292923;
+  --yellow: #feffa8;
+  --orange: #feffa8;
+  --accent: #1478aa;
+  --gray-50: #eeebe3;
+  --gray-100: #e8e5db;
+  --gray-200: #dedacf;
+  --gray-300: #d1cec3;
+  --gray-400: #aaa79d;
+  --gray-500: #858379;
+  --gray-600: #66665c;
+  --gray-700: #4c4c44;
+  --gray-800: #36362f;
+  --card-bg: #fffef5;
+  --card-border: #d1cec3;
+  --cta-bg: #feffa8;
+  --cta-text: #292923;
+  --cta-text-muted: #62624f;
+  --accent-hover: #eef08e;
+  --surface-warm: #faf9f3;
+  --border-warm: #dcd9cf;
+  --dark-section-bg: #292923;
+  --dark-card-bg: #33332d;
+  --dark-card-hover: #3c3c34;
   /* Color accents for badges and highlights */
   --accent-blue-bg: #dbeafe;
   --accent-blue-text: #1e40af;
@@ -42,46 +43,46 @@ html[data-theme="light"] {
   --accent-purple-bg: #f3e8ff;
   --accent-purple-text: #6b21a8;
   /* Blockquote styling */
-  --blockquote-bg: #fff7ed;
-  --blockquote-text: #9a3412;
+  --blockquote-bg: #feffa8;
+  --blockquote-text: #292923;
   /* Hero gradient */
-  --hero-gradient-from: #fdf8f0;
+  --hero-gradient-from: #feffa8;
   /* Keynote deck palette: fixed in both themes so slides render like a PDF */
-  --deck-primary: #4d1b27;
-  --deck-primary-deep: #3d1520;
-  --deck-ink: #2a2628;
-  --deck-cream: #fdfaf6;
-  --deck-rose: #e9a3a9;
-  --deck-rose-soft: #f3c9cc;
+  --deck-primary: #292923;
+  --deck-primary-deep: #20201c;
+  --deck-ink: #292923;
+  --deck-cream: #f2f0e9;
+  --deck-rose: #feffa8;
+  --deck-rose-soft: #eeebe3;
   --deck-text: #f3f3f1;
-  --deck-muted: #7a706a;
-  --deck-backdrop: #141114;
+  --deck-muted: #66665c;
+  --deck-backdrop: #20201c;
 }
 
 html[data-theme="dark"] {
-  --background: #2a2625;
+  --background: #292923;
   --foreground: #f3f3f1;
-  --gray-50: #332f2d;
-  --gray-100: #3d3937;
-  --gray-200: #4d3f3a;
+  --gray-50: #33332d;
+  --gray-100: #3c3c34;
+  --gray-200: #4b4b41;
   --gray-300: #5a524c;
   --gray-400: #6b6259;
   --gray-500: #8a7f77;
   --gray-600: #d0c5c7;
   --gray-700: #c4bab2;
   --gray-800: #f3f3f1;
-  --card-bg: #332f2d;
-  --card-border: #4d3f3a;
-  --accent: #c4686e;
-  --cta-bg: #4d1b27;
-  --cta-text: #f3f3f1;
-  --cta-text-muted: #897075;
-  --accent-hover: #3d1520;
-  --surface-warm: #332f2d;
-  --border-warm: #4d3f3a;
-  --dark-section-bg: #2a2625;
-  --dark-card-bg: #332f2d;
-  --dark-card-hover: #3d3937;
+  --card-bg: #33332d;
+  --card-border: #4b4b41;
+  --accent: #71c7ed;
+  --cta-bg: #feffa8;
+  --cta-text: #292923;
+  --cta-text-muted: #62624f;
+  --accent-hover: #eef08e;
+  --surface-warm: #33332d;
+  --border-warm: #4b4b41;
+  --dark-section-bg: #292923;
+  --dark-card-bg: #33332d;
+  --dark-card-hover: #3c3c34;
   /* Color accents for badges and highlights - dark mode */
   --accent-blue-bg: #1e3a5f;
   --accent-blue-text: #93c5fd;
@@ -101,7 +102,7 @@ html[data-theme="dark"] {
   --blockquote-bg: #292524;
   --blockquote-text: #fdba74;
   /* Hero gradient - dark mode */
-  --hero-gradient-from: #2a2828;
+  --hero-gradient-from: #292923;
 }
 
 * {
@@ -153,12 +154,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Add bottom padding on mobile for fixed bottom nav */
-@media (max-width: 767px) {
-  main {
-    padding-bottom: 5rem;
-  }
-}
 
 /* Mission Log dashboard animations */
 @keyframes marquee {

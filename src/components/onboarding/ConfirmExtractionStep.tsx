@@ -220,7 +220,7 @@ export default function ConfirmExtractionStep({ extraction, tempId, onConfirmed 
           type="button"
           onClick={submit}
           disabled={submitting}
-          className="rounded-full bg-[var(--cta-bg)] px-6 py-3 text-sm font-semibold text-white hover:bg-[#d84a21] disabled:opacity-60"
+          className="rounded-full bg-[var(--cta-bg)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60"
         >
           {submitting ? "Finding matches..." : "Show my matches"}
         </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { WindowBar } from "@/components/studio/StudioChrome";
 import { useSubscribe } from "@/hooks/useSubscribe";
 
 interface SubscribeModalProps {
@@ -50,11 +51,13 @@ export default function SubscribeModal({ isOpen, onClose }: SubscribeModalProps)
       />
 
       {/* Modal */}
-      <div className="relative bg-[var(--dark-section-bg)] rounded-2xl p-8 md:p-10 max-w-md w-full mx-4 shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="subscribe-title" className="studio-subscribe studio-window relative max-w-md w-full mx-4 shadow-2xl">
+        <WindowBar title="notes-in-your-inbox" detail="" />
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-white/60 hover:text-white transition-colors"
+          aria-label="Close newsletter signup"
+          className="absolute top-2 right-3 text-[var(--gray-600)] hover:text-[var(--foreground)] transition-colors"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -62,34 +65,36 @@ export default function SubscribeModal({ isOpen, onClose }: SubscribeModalProps)
         </button>
 
         {/* Content */}
-        <div className="text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-white mb-3">
+        <div className="p-6 md:p-8 text-center">
+          <h2 id="subscribe-title" className="font-bold tracking-tight text-3xl md:text-4xl text-[var(--foreground)] mb-3">
             Stay in the loop
           </h2>
-          <p className="text-white/60 mb-8">
+          <p className="text-[var(--gray-600)] mb-8">
             Get AI, career, and income insights delivered to your inbox.
           </p>
 
           {isSuccess ? (
-            <div className="p-4 bg-green-500/20 text-green-300 rounded-full text-center">
+            <div className="p-4 bg-[var(--accent-green-bg)] text-[var(--accent-green-text)] rounded-full text-center">
               {message}
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col gap-3">
                 <input
                   type="email"
+                  autoFocus
+                  aria-label="Email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
                   disabled={isLoading}
-                  className="flex-1 px-5 py-4 bg-white/10 border border-white/20 text-white placeholder-white/50 rounded-full focus:outline-none focus:border-white/40 disabled:opacity-50"
+                  className="min-w-0 w-full px-5 py-4 bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)] rounded-md focus:border-[var(--accent)] disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="bg-[var(--cta-bg)] text-white px-8 py-4 rounded-full font-medium hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50 whitespace-nowrap"
+                  className="studio-action justify-center bg-[var(--cta-bg)] text-[var(--cta-text)] px-8 py-4 rounded-md font-medium hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50 whitespace-nowrap"
                 >
                   {isLoading ? "..." : "Subscribe"}
                 </button>
@@ -100,7 +105,7 @@ export default function SubscribeModal({ isOpen, onClose }: SubscribeModalProps)
             </form>
           )}
 
-          <p className="mt-6 text-white/40 text-sm">
+          <p className="mt-6 text-[var(--gray-600)] text-sm">
             No spam. Unsubscribe anytime.
           </p>
         </div>

@@ -25,7 +25,7 @@ export default function ExtractingLoader() {
     <section className="flex min-h-[70vh] flex-col items-center justify-center py-10">
       <div className="mb-8 inline-flex items-center gap-3 rounded-2xl border border-[var(--card-border)] bg-[var(--gray-50)] px-5 py-3">
         <div className="font-serif text-base font-bold">
-          the<span className="text-[var(--accent)]">BFE</span>
+          <span className="site-wordmark"><span>naya</span></span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--cta-bg)]" style={{ animationDelay: "0ms" }} />

@@ -80,7 +80,7 @@ export default function ClaudeCodeWorkshopPage() {
                 </h1>
                 <p className="mt-6 text-xl text-[var(--gray-600)] leading-relaxed">
                   I&apos;m Nyaradzo, engineer, educator, and Anthropic partner.
-                  I&apos;ve spent 5+ years helping 250K+ people build with AI,
+                  I&apos;ve spent 5+ years helping 350K+ people build with AI,
                   and now I teach teams how to ship faster with Claude Code.
                 </p>
               </div>

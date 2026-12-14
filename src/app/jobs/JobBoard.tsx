@@ -289,7 +289,7 @@ export default function JobBoard() {
               {session?.user && (
                 <a
                   href="/profile/referrals"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--cta-bg)] text-white font-medium rounded-full hover:bg-[#d84a21] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--cta-bg)] text-white font-medium rounded-full hover:bg-[var(--accent-hover)] transition-colors"
                 >
                   Get Referrals <span aria-hidden="true">&rarr;</span>
                 </a>
@@ -530,7 +530,7 @@ export default function JobBoard() {
           <div className="flex flex-wrap gap-3">
             <a
               href="/profile/referrals"
-              className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[var(--cta-bg)] text-white font-medium rounded-full hover:bg-[#f0d800] transition-colors"
+              className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[var(--cta-bg)] text-white font-medium rounded-full hover:bg-[var(--accent-hover)] transition-colors"
             >
               Start Referrals <span aria-hidden="true">&rarr;</span>
             </a>
