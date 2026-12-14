@@ -1,3 +1,12 @@
+# 90-day engagement page, December 14, 2026
+
+- Added `/content-coaching` in the existing studio design, with exactly six main sections: executive content problem, Naya's credibility and 350K+ audience, the existing AI editing-team demo, the three 30-day phases, client ownership afterward, and a discovery-call CTA. Uses the existing on-set photo and 50.8-second walkthrough. No hero/photo changes or new generated assets.
+- Positioning remains content coaching with AI as the system for scale. Weekly 1:1s, the voice guide, trained team, shared support, and monthly reports follow the supplied business plan. Internal engagement pricing is deliberately absent from the public page, metadata, and structured data. Continued system access and managed support are scoped separately.
+- The discovery CTA goes straight to `https://calendly.com/naya-bfepartnerships/15-minute-chat`, verified as Naya's available 15-minute calendar. No meeting was booked. A nonblocking keepalive request records calendar opens as `content-coaching-discovery`.
+- The homepage's Explore coaching link, the coaching card on Work with Naya, and the shared menu lead to the new page. Other direct inquiry shortcuts remain intact. The page is included in the sitemap and shared navigation.
+- Added presence/page-view tracking and an admin analytics panel for visitors, views, discovery-call clicks, and country counts. Booking clicks are explicitly not reported as confirmed appointments; the page is excluded from blog metrics.
+- Validation: production build, changed-file lint, existing navigation and generated-flow checks passed. Browser reviewed desktop and 393px/320px layouts, all six sections, no horizontal overflow, loaded photo, real video playback/pause, menu and cross-page links, and direct Calendly navigation. Local booking-click tracking verified. No emails, bookings, or purchases submitted.
+
 # Hero motion and direct inquiry flows, December 13, 2026
 
 - The four homepage hero overlays now float independently with slow, staggered CSS motion. The photo and headline stay still. Motion is smaller on phones, pauses on hover/focus, and has a pause/resume control in the dock. Reduced-motion preferences disable it and hide the control.

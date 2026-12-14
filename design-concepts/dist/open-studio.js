@@ -19,7 +19,7 @@ function coachingDesktop() {
       </div>
       <div class="coaching-presence" aria-hidden="true">${headshot('',true)}<span>Built<br><em>together.</em></span></div>
     </div>
-    <div class="coaching-footer"><p>For founders & executives.<br>Content coaching. AI systems for scale.</p><a class="text-link" href="#brief-form" data-inquiry="founder">Explore coaching <span aria-hidden="true">↗</span></a></div>
+    <div class="coaching-footer"><p>For founders & executives.<br>Content coaching. AI systems for scale.</p><a class="text-link" href="${live}/content-coaching">Explore coaching <span aria-hidden="true">↗</span></a></div>
   </aside>`;
 }
 

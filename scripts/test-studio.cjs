@@ -70,7 +70,8 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   const { html } = JSON.parse(fs.readFileSync('src/components/studio/generated/markup.json', 'utf8'));
   assert.doesNotMatch(html, /data-offer=/, 'Homepage offers must lead directly to the composer, without a repeated sales modal.');
   const inquiries = [...html.matchAll(/<a[^>]*href="#brief-form"[^>]*data-inquiry="([^"]+)"[^>]*>/g)].map(match => match[1]);
-  assert.deepEqual(inquiries, ['brand', 'brand', 'founder', 'agency', 'agency', 'founder', 'support']);
+  assert.deepEqual(inquiries, ['brand', 'brand', 'founder', 'agency', 'agency', 'support']);
+  assert.match(html, /href="\/content-coaching">Explore coaching/);
   const { element } = setup();
   for (const inquiry of inquiries) {
     element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry } }) } });
@@ -84,4 +85,4 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc', 'support'])
   element('#visitor-type').handlers.change();
   assert.equal(element('.invitation-work-link').href, '/ai-video-editor-workshop');
 }
-console.log('Studio flows passed: six enquiry paths, seven direct homepage CTAs, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');
+console.log('Studio flows passed: six enquiry paths, six direct homepage CTAs, direct project links, video previews, encoded drafts, and empty-input protection. No emails sent.');

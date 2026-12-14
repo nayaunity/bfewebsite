@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireFullAdmin } from "@/lib/admin";
+import ContentCoachingAnalytics from "./ContentCoachingAnalytics";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,7 @@ function getCountryName(code: string): string {
 // reuse the BlogView table for analytics. Exclude from blog metrics so the
 // numbers reflect actual blog content.
 const NON_BLOG_SLUGS = [
+  "content-coaching",
   "claudecode",
   "auto-apply",
   "onboarding-review",
@@ -913,6 +915,8 @@ export default async function AnalyticsPage() {
           <span className="ml-2 text-xs bg-[var(--gray-100)] px-2 py-1 rounded-full">Mountain Time</span>
         </p>
       </div>
+
+      <ContentCoachingAnalytics todayStart={getTodayStartDenver()} />
 
       {/* Site Visitors Overview */}
       <div className="mb-8">
