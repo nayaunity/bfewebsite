@@ -34,7 +34,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-8 text-lg text-[var(--gray-600)] max-w-md">
-              Join 250K+ people using AI to level up their careers, income, and lives.
+              Join 350K+ people using AI to level up their careers, income, and lives.
             </p>
 
             {/* Email Signup */}

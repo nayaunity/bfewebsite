@@ -26,12 +26,7 @@ function coachingDesktop() {
 function openStudioPage() {
   return `${experienceNav()}<main class="open-studio" id="main">
     <section class="collage-hero" aria-labelledby="hero-title">
-      <picture class="collage-photo-sources"><source media="(min-width:1101px)" srcset="assets/naya-hero-photo.jpg"><img class="collage-photo" src="assets/naya-hero-clean.png" alt="Naya seated on wooden steps, looking up and holding her braids" width="1086" height="1448" fetchpriority="high"></picture>
-      <div class="collage-heading">
-        <p class="collage-eyebrow">NAYA BERE / ENGINEER. CREATOR. FOUNDER.</p>
-        <h1 id="hero-title"><span class="collage-greeting">SHOW UP.</span><span class="collage-selection"><em>Sound<br> like you.</em><i class="select-handle select-tl" aria-hidden="true"></i><i class="select-handle select-tr" aria-hidden="true"></i><i class="select-handle select-bl" aria-hidden="true"></i><i class="select-handle select-br" aria-hidden="true"></i></span></h1>
-        <span class="collage-cursor" aria-hidden="true"><svg viewBox="0 0 34 40" width="34" height="40"><path d="M3 2 29 24 17 26 11 37Z" fill="currentColor" stroke="#fffef5" stroke-width="2.5"/></svg><span>Naya</span></span>
-      </div>
+      <div class="collage-scene"><picture class="collage-photo-sources"><source media="(min-width:1101px)" srcset="assets/naya-hero-photo.jpg"><img class="collage-photo" src="assets/naya-hero-clean.png" alt="Naya seated on wooden steps, looking up and holding her braids" width="1086" height="1448" fetchpriority="high"></picture>
       <aside class="collage-notification" aria-label="A new possibility"><p><span class="notification-icon" aria-hidden="true">↗</span> A new possibility</p><h2>Too little time?</h2><p>Content coaching, with AI to help you scale.</p><a href="#your-next">Find your starting point <span aria-hidden="true">↗</span></a></aside>
       <button class="collage-folder" data-offer="0" aria-label="Open brand partnerships"><span class="folder-graphic" aria-hidden="true"><i></i></span><span>brand partnerships</span></button>
       <button class="collage-window collage-content-window" data-project="shoot" aria-label="Open the behind-the-scenes project"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Behind the scenes</span><span aria-hidden="true">↗</span></span><img src="assets/naya-on-set.jpg" alt="Naya on set behind a camera" width="1179" height="960"><span class="collage-window-caption">The story is the work.</span></button>
@@ -39,6 +34,13 @@ function openStudioPage() {
       <div class="collage-caption"><span>Brand partnerships.<br> Content coaching for leaders.</span></div>
       <div class="collage-dock" role="group" aria-label="Explore ways to work together"><button data-offer="0">Brands</button><button data-offer="2">Coaching</button><button data-offer="1">Workshops</button><a href="#studio-intro" aria-label="Explore the rest of the studio"><span aria-hidden="true">↘</span></a></div>
       <span class="collage-selected-note" aria-hidden="true">your expertise. out in the world.</span>
+      </div>
+      <div class="collage-heading">
+        <p class="collage-eyebrow">NAYA BERE / ENGINEER. CREATOR. FOUNDER.</p>
+        <h1 id="hero-title"><span class="collage-greeting">SHOW UP.</span><span class="collage-selection"><em>Sound<br> like you.</em><i class="select-handle select-tl" aria-hidden="true"></i><i class="select-handle select-tr" aria-hidden="true"></i><i class="select-handle select-bl" aria-hidden="true"></i><i class="select-handle select-br" aria-hidden="true"></i></span></h1>
+        <span class="collage-cursor" aria-hidden="true"><svg viewBox="0 0 34 40" width="34" height="40"><path d="M3 2 29 24 17 26 11 37Z" fill="currentColor" stroke="#fffef5" stroke-width="2.5"/></svg><span>Naya</span></span>
+      </div>
+
     </section>
 
     <section class="os-intro desktop-window" id="studio-intro" aria-labelledby="intro-title">${desktopBar('About this studio', 'Naya Bere')}

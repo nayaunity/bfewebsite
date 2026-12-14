@@ -5,7 +5,7 @@ import LiveFeedCard from "./LiveFeedCard";
 
 const AVATARS = [
   { bg: "#fb923c", initials: "MK" },
-  { bg: "#fbbf24", initials: "JT" },
+  { bg: "var(--butter)", initials: "JT" },
   { bg: "#a78bfa", initials: "PS" },
   { bg: "#34d399", initials: "AW" },
 ];
@@ -17,7 +17,7 @@ export default function HeroSection() {
         {/* Left column */}
         <div>
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-[7px] bg-white border border-[#f0e6d6] rounded-full text-[13px] text-[#3a3a3a] font-medium mb-7">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-[7px] bg-white border border-[var(--card-border)] rounded-full text-[13px] text-[var(--foreground)] font-medium mb-7">
             <span
               className="w-1.5 h-1.5 rounded-full inline-block"
               style={{ background: "#10b981", boxShadow: "0 0 0 4px rgba(16,185,129,0.18)" }}
@@ -37,7 +37,7 @@ export default function HeroSection() {
           </h1>
 
           {/* Lede */}
-          <p className="text-[19px] leading-relaxed text-[#3a3a3a] mt-7 max-w-[540px]">
+          <p className="text-[19px] leading-relaxed text-[var(--foreground)] mt-7 max-w-[540px]">
             Drop your resume. We find roles that actually fit you, tailor an
             application for each one, and submit them to <b>real careers pages</b> at
             Stripe, Figma, Anthropic, and 200+ more.
@@ -57,7 +57,7 @@ export default function HeroSection() {
                   className="w-8 h-8 rounded-full text-xs text-white font-bold grid place-items-center"
                   style={{
                     background: a.bg,
-                    border: "2px solid #fff7ed",
+                    border: "2px solid var(--surface-warm)",
                     marginLeft: i ? -10 : 0,
                   }}
                 >

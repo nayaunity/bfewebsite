@@ -1,3 +1,4 @@
+import { StudioHero } from "@/components/studio/StudioChrome";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -26,18 +27,7 @@ export default function ContactPage() {
       <Navigation />
       <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
         {/* Hero */}
-        <section className="bg-[var(--background)] pb-16 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-                Get in <span className="italic text-[var(--accent)]">touch</span>
-              </h1>
-              <p className="mt-6 text-xl text-[var(--gray-600)]">
-                Have a question, collaboration idea, or just want to say hello? I&apos;d love to hear from you.
-              </p>
-            </div>
-          </div>
-        </section>
+        <StudioHero file="new-message.eml" eyebrow="MY INBOX IS OPEN" title={<>Something<br />on your <em>mind?</em></>} description="A campaign, a workshop, your next chapter in content. Tell me what you’re thinking and we’ll find a place to start." />
 
         {/* Contact Info */}
         <section className="bg-[var(--gray-50)] py-16 md:py-24">

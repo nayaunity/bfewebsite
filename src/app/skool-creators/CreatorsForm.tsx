@@ -57,35 +57,35 @@ export default function CreatorsForm() {
 
   return (
     <main
-      className="min-h-svh bg-[#f3f3f1] text-[#2a2828]"
+      className="min-h-svh bg-[var(--background)] text-[var(--foreground)]"
       style={{ paddingBottom: 0 }}
     >
       <div className="mx-auto max-w-[580px] px-6 pt-12 pb-8 md:pt-20 md:pb-12">
-        <p className="text-xs tracking-[0.25em] uppercase text-[#897075] mb-8">
+        <p className="text-xs tracking-[0.25em] uppercase text-[var(--gray-600)] mb-8">
           The Black Female Engineer
         </p>
 
-        <h1 className="font-serif text-[2rem] md:text-[2.75rem] leading-[1.15] text-[#4d1b27] mb-6">
+        <h1 className="font-serif text-[2rem] md:text-[2.75rem] leading-[1.15] text-[var(--accent)] mb-6">
           The AI systems
           <br />
           behind the content.
         </h1>
 
-        <p className="text-lg leading-relaxed text-[#4d383b] mb-6">
+        <p className="text-lg leading-relaxed text-[var(--gray-700)] mb-6">
           You already know what to talk about. The hard part is turning that
           into posts that land, products people buy, and pitches that close.
         </p>
 
-        <p className="text-lg leading-relaxed text-[#4d383b] mb-12">
+        <p className="text-lg leading-relaxed text-[var(--gray-700)] mb-12">
           I built AI systems this year that handle the heavy lifting: finding
           what works in your niche, writing hooks that convert, and repurposing
           one idea across platforms. They&apos;re the reason my content grew
           and my income followed.
         </p>
 
-        <hr className="border-[#4d1b27]/15 mb-10" />
+        <hr className="border-[var(--accent)]/15 mb-10" />
 
-        <h2 className="font-serif text-xl text-[#4d1b27] mb-6">
+        <h2 className="font-serif text-xl text-[var(--accent)] mb-6">
           What&apos;s inside
         </h2>
 
@@ -106,9 +106,9 @@ export default function CreatorsForm() {
           ].map((item) => (
             <div
               key={item.label}
-              className="p-5 bg-[#e9e7e4] border-l-[3px] border-[#4d1b27]"
+              className="p-5 bg-[var(--gray-100)] border-l-[3px] border-[var(--accent)]"
             >
-              <p className="text-xs tracking-[0.2em] uppercase font-bold text-[#4d1b27] mb-1.5">
+              <p className="text-xs tracking-[0.2em] uppercase font-bold text-[var(--accent)] mb-1.5">
                 {item.label}
               </p>
               <p className="text-base leading-relaxed">{item.text}</p>
@@ -116,19 +116,19 @@ export default function CreatorsForm() {
           ))}
         </div>
 
-        <hr className="border-[#4d1b27]/15 mb-10" />
+        <hr className="border-[var(--accent)]/15 mb-10" />
 
         <div>
           <p className="font-medium mb-1">Get in before the public launch.</p>
-          <p className="text-sm text-[#897075] mb-6">
+          <p className="text-sm text-[var(--gray-600)] mb-6">
             Founding members get early access and lock their rate for life.
           </p>
 
           {submitted ? (
-            <div className="rounded-xl p-6 bg-[#4d1b27]/[0.06]">
+            <div className="rounded-xl p-6 bg-[var(--cta-bg)]/[0.06]">
               <div className="flex items-start gap-3">
                 <svg
-                  className="w-5 h-5 flex-shrink-0 mt-0.5 text-[#4d1b27]"
+                  className="w-5 h-5 flex-shrink-0 mt-0.5 text-[var(--accent)]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -163,7 +163,7 @@ export default function CreatorsForm() {
                   required
                   disabled={loading}
                   autoComplete="email"
-                  className="w-full px-4 py-3 rounded-lg text-base bg-white border border-[#d4ccc4] text-[#2a2828] placeholder:text-[#897075] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4d1b27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f3f1]"
+                  className="w-full px-4 py-3 rounded-lg text-base bg-white border border-[var(--card-border)] text-[var(--foreground)] placeholder:text-[var(--gray-600)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
                 />
               </div>
               <div className="relative">
@@ -176,8 +176,8 @@ export default function CreatorsForm() {
                   onChange={(e) => setRole(e.target.value)}
                   required
                   disabled={loading}
-                  className={`w-full px-4 py-3 pr-10 rounded-lg text-base bg-white border border-[#d4ccc4] appearance-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4d1b27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f3f1] ${
-                    role ? "text-[#2a2828]" : "text-[#897075]"
+                  className={`w-full px-4 py-3 pr-10 rounded-lg text-base bg-white border border-[var(--card-border)] appearance-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] ${
+                    role ? "text-[var(--foreground)]" : "text-[var(--gray-600)]"
                   }`}
                 >
                   <option value="" disabled>
@@ -190,7 +190,7 @@ export default function CreatorsForm() {
                   ))}
                 </select>
                 <svg
-                  className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none w-5 h-5 text-[#897075]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none w-5 h-5 text-[var(--gray-600)]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -207,7 +207,7 @@ export default function CreatorsForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-lg text-base font-medium bg-[#4d1b27] text-[#f3f3f1] hover:bg-[#3d1520] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4d1b27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f3f1] cursor-pointer"
+                className="w-full py-3.5 rounded-lg text-base font-medium bg-[var(--cta-bg)] text-[var(--background)] hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] cursor-pointer"
               >
                 {loading ? (
                   <svg
@@ -239,12 +239,12 @@ export default function CreatorsForm() {
           )}
         </div>
 
-        <footer className="mt-16 pt-6 border-t border-[#d4ccc4]">
-          <p className="text-xs text-[#808080]">
+        <footer className="mt-16 pt-6 border-t border-[var(--card-border)]">
+          <p className="text-xs text-[var(--gray-500)]">
             The Black Female Engineer ·{" "}
             <a
               href="/privacy"
-              className="underline hover:no-underline text-[#808080]"
+              className="underline hover:no-underline text-[var(--gray-500)]"
             >
               Privacy Policy
             </a>

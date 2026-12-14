@@ -1,3 +1,5 @@
+import { StudioHero } from "@/components/studio/StudioChrome";
+import NewsletterButton from "@/components/studio/NewsletterButton";
 import Link from "next/link";
 import Image from "next/image";
 import Navigation from "@/components/Navigation";
@@ -30,16 +32,18 @@ export const metadata = {
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; category?: string }>;
 }) {
-  const { page: pageParam } = await searchParams;
+  const { page: pageParam, category: categoryParam } = await searchParams;
+  const selectedCategory = categoryParam || "All";
+  const categoryQuery = selectedCategory === "All" ? "" : `&category=${encodeURIComponent(selectedCategory)}`;
   const currentPage = Math.max(1, parseInt(pageParam || "1", 10) || 1);
 
   const [recentPosts, featuredPosts, blogCategories, totalPosts] = await Promise.all([
-    getAllPostsMeta({ limit: POSTS_PER_PAGE, offset: (currentPage - 1) * POSTS_PER_PAGE }),
+    getAllPostsMeta({ limit: POSTS_PER_PAGE, offset: (currentPage - 1) * POSTS_PER_PAGE, category: selectedCategory }),
     getFeaturedPosts(),
     getAllCategories(),
-    getPostsCount(),
+    getPostsCount(selectedCategory),
   ]);
   const totalPages = Math.max(1, Math.ceil(totalPosts / POSTS_PER_PAGE));
 
@@ -49,37 +53,29 @@ export default async function BlogPage({
       <Navigation />
       <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
         {/* Hero */}
-        <section className="bg-[var(--background)] pb-16 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-                The <span className="italic text-[var(--accent)]">blog</span>
-              </h1>
-              <p className="mt-6 text-xl text-[var(--gray-600)]">
-                Thoughts on AI, career growth, and building the life you want.
-              </p>
-            </div>
-
+        <StudioHero file="notes-from-the-studio" eyebrow="THINKING OUT LOUD. BUILDING IN PUBLIC." title={<>From my tabs<br />to <em>yours.</em></>} description="Notes on AI, content, career growth, and the systems behind the work. The ideas I’m testing, the things I’m learning, and what you can take with you." />
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
             {/* Category filters */}
             <div className="mt-8 flex flex-wrap gap-3">
               {blogCategories.map((category) => (
-                <button
+                <Link
+                  href={category === "All" ? "/blog" : `/blog?category=${encodeURIComponent(category)}`}
+                  aria-current={category === selectedCategory ? "page" : undefined}
                   key={category}
                   className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
-                    category === "All"
+                    category === selectedCategory
                       ? "bg-[var(--cta-bg)] text-white"
                       : "bg-[var(--gray-100)] text-[var(--gray-600)] hover:bg-[var(--gray-200)]"
                   }`}
                 >
                   {category}
-                </button>
+                </Link>
               ))}
             </div>
-          </div>
         </section>
 
         {/* Featured Posts */}
-        {featuredPosts.length > 0 && currentPage === 1 && (
+        {featuredPosts.length > 0 && currentPage === 1 && selectedCategory === "All" && (
           <section className="bg-[var(--gray-50)] py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <h2 className="font-serif text-2xl md:text-3xl mb-8">Featured</h2>
@@ -197,7 +193,7 @@ export default async function BlogPage({
             {totalPages > 1 && (
               <div className="mt-12 flex items-center justify-center gap-4">
                 <Link
-                  href={currentPage > 1 ? `/blog?page=${currentPage - 1}` : "#"}
+                  href={currentPage > 1 ? `/blog?page=${currentPage - 1}${categoryQuery}` : "#"}
                   aria-disabled={currentPage <= 1}
                   className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                     currentPage <= 1
@@ -211,7 +207,7 @@ export default async function BlogPage({
                   Page {currentPage} of {totalPages}
                 </span>
                 <Link
-                  href={currentPage < totalPages ? `/blog?page=${currentPage + 1}` : "#"}
+                  href={currentPage < totalPages ? `/blog?page=${currentPage + 1}${categoryQuery}` : "#"}
                   aria-disabled={currentPage >= totalPages}
                   className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                     currentPage >= totalPages
@@ -235,12 +231,7 @@ export default async function BlogPage({
             <p className="text-white/60 mb-8">
               Get the latest posts on AI, career growth, and income delivered to your inbox.
             </p>
-            <Link
-              href="#newsletter"
-              className="inline-block bg-[var(--cta-bg)] text-white px-8 py-4 rounded-full font-medium hover:bg-[var(--accent-hover)] transition-colors"
-            >
-              Subscribe to Newsletter
-            </Link>
+            <NewsletterButton />
           </div>
         </section>
       </main>

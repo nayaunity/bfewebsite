@@ -3,6 +3,7 @@ import { Playfair_Display, Inter, Dancing_Script, Poppins } from "next/font/goog
 import { SessionProvider } from "@/providers/SessionProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import JsonLd from "@/components/JsonLd";
+import SiteFrame from "@/components/studio/SiteFrame";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -90,7 +91,7 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
-          <SessionProvider>{children}</SessionProvider>
+          <SessionProvider><SiteFrame>{children}</SiteFrame></SessionProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 
 interface PinkFolderProps {
   size?: number;
@@ -22,14 +21,7 @@ export default function PinkFolder({
       }}
       aria-hidden="true"
     >
-      <Image
-        src="/images/brand/pink-folder.png"
-        alt=""
-        width={200}
-        height={166}
-        style={{ width: "100%", height: "100%", objectFit: "contain" }}
-        draggable={false}
-      />
+      <span className="brand-blue-folder"><i /></span>
     </div>
   );
 }

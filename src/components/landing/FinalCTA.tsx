@@ -33,7 +33,7 @@ export default function FinalCTA() {
 
         <Link
           href="/auto-apply/get-started"
-          className="inline-flex items-center gap-2 mt-10 bg-[var(--cta-bg)] text-white px-10 py-4 rounded-full text-lg font-medium hover:bg-[#f0d800] transition-colors"
+          className="inline-flex items-center gap-2 mt-10 bg-[var(--cta-bg)] text-white px-10 py-4 rounded-full text-lg font-medium hover:bg-[var(--accent-hover)] transition-colors"
         >
           Get Started
         </Link>

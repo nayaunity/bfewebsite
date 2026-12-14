@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function LandingPage() {
   return (
-    <div className="editorial-landing bg-[#fdfaf6] text-[var(--foreground)]" style={{ colorScheme: "light" }}>
+    <div className="editorial-landing bg-[var(--background)] text-[var(--foreground)]" style={{ colorScheme: "light" }}>
       <PagePresenceTracker page="landing" />
       <LandingNav />
       <main>

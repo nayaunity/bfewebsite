@@ -15,6 +15,17 @@
 - Desktop hero uses the untouched 4284px original at widths >=1101px. The existing crop excludes the background people; wider screens use 32% vertical positioning for headroom. Smaller views use the background-cleaned photo.
 - Partner order is Microsoft, Amazon, OpenAI, LinkedIn, Anthropic, as requested.
 
+### Cohesive site follow-up, December 13
+
+- Naya requested the original collage banner on phones, with “Show up. Sound like you.” below the image. The hero now uses a scene wrapper: floating folder/notification above the face, project windows below it, and the headline/cursor in normal flow after the scene. Desktop composition and high-resolution original source remain intact.
+- `src/app/studio-site.css` and `src/components/studio/SiteFrame.tsx` extend the approved butter-yellow / restrained blue / warm paper theme to all BFE-owned routes. Member-authored portfolio pages and admin layouts do not receive the public page styling. Shared color tokens include dark mode, and yellow CTA text is explicitly dark for contrast.
+- Shared Navigation/Footer now use the Naya wordmark, butter header, an accessible expandable menu, account access, newsletter signup, and matching footer. The old fixed mobile bottom bar is removed; the workshop sticky CTA has been adjusted accordingly.
+- StudioHero/StudioWindow/WindowBar are reusable page components. About, contact, resources, blog, partnership offers, the blueprint, and the AI editing workshop have tailored window/folder treatments. Other guides, tools, account and onboarding pages inherit the shared system. Former hardcoded burgundy/amber styles and pink folder graphics have been replaced.
+- `/work-with-naya` now matches the approved homepage B2B offers: brands, content coaching with AI systems for scale, agency/VC workshops, and support after coaching. It no longer presents the old Creator CEO package.
+- Blog category controls now filter via `?category=`, preserve category through pagination, and the formerly dead newsletter link opens the existing signup dialog. Signup was tested without submitting an email.
+- The Future GPT article is absent in the local development database but the live URL returns HTTP 200; the shared article template was checked with a locally available article.
+- Validation: production build passed (332 routes), TypeScript passed, changed-file ESLint has no errors (three existing unused-variable warnings). Browser checks covered 320/393/430px mobile layouts, desktop resource/offer/article/workshop views, menu/Escape, light/dark mode, newsletter dialog, blog category filtering, and offer mailto destinations. The five-path email regression test passes. No email or paid checkout was submitted.
+
 ---
 
 # Session Handoff — October 10, 2026 (AI Video Editor Workshop registration page, $147)

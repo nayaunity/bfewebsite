@@ -100,7 +100,7 @@ export default function SubmitJobPage() {
               Post a <span className="italic text-[var(--accent)]">featured job</span>
             </h1>
             <p className="mt-4 text-[var(--gray-600)] text-lg">
-              Get your open roles in front of 250K+ engaged professionals. Fill out this form and I&apos;ll follow up to discuss featured placement options.
+              Get your open roles in front of 350K+ engaged professionals. Fill out this form and I&apos;ll follow up to discuss featured placement options.
             </p>
           </div>
 

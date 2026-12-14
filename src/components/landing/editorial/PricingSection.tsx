@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="py-20 md:py-[110px] px-4 sm:px-8 bg-[#fff7ed]">
+    <section id="pricing" className="py-20 md:py-[110px] px-4 sm:px-8 bg-[var(--surface-warm)]">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-16 md:mb-[70px]">
-          <div className="text-[13px] text-[#9a3412] tracking-[1.8px] font-bold mb-4">PRICING</div>
+          <div className="text-[13px] text-[var(--accent)] tracking-[1.8px] font-bold mb-4">PRICING</div>
           <h2
             className="font-serif font-medium leading-none tracking-[-1.5px] m-0"
             style={{ fontSize: "clamp(40px, 5.2vw, 72px)" }}
@@ -21,7 +21,7 @@ export default function PricingSection() {
             <div className="absolute top-5 right-6 bg-[var(--cta-bg)] text-white text-[11px] font-bold px-3 py-[5px] rounded-full tracking-[0.8px]">
               MOST POPULAR
             </div>
-            <div className="text-[13px] text-[#fbbf24] tracking-[1px] font-semibold">STARTER</div>
+            <div className="text-[13px] text-[var(--butter)] tracking-[1px] font-semibold">STARTER</div>
             <div className="font-serif text-[56px] mt-2 leading-none text-white">
               $29<span className="text-xl text-[#a8a29e]">/mo</span>
             </div>
@@ -35,19 +35,19 @@ export default function PricingSection() {
             </ul>
             <Link
               href="/auto-apply/get-started"
-              className="block text-center bg-[var(--cta-bg)] text-white py-3.5 px-6 rounded-full font-bold text-[15px] hover:bg-[#f0d800] transition-colors"
+              className="block text-center bg-[var(--cta-bg)] text-white py-3.5 px-6 rounded-full font-bold text-[15px] hover:bg-[var(--accent-hover)] transition-colors"
             >
               Start 7-day free trial
             </Link>
           </div>
 
           {/* Pro */}
-          <div className="bg-white border border-[#f0e6d6] rounded-[22px] p-9 flex flex-col relative">
-            <div className="text-[13px] text-[#78716c] tracking-[1px] font-semibold">PRO</div>
+          <div className="bg-white border border-[var(--card-border)] rounded-[22px] p-9 flex flex-col relative">
+            <div className="text-[13px] text-[var(--gray-600)] tracking-[1px] font-semibold">PRO</div>
             <div className="font-serif text-[56px] mt-2 leading-none">
               $59<span className="text-xl text-[#a8a29e]">/mo</span>
             </div>
-            <div className="text-[#78716c] text-sm mt-1.5">300 tailored applications / month</div>
+            <div className="text-[var(--gray-600)] text-sm mt-1.5">300 tailored applications / month</div>
             <ul className="list-none p-0 my-6 flex-1 text-sm leading-8">
               <li><b>300</b> auto-applies per month</li>
               <li>Unlimited tailored resumes</li>

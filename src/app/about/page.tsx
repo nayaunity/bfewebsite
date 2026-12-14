@@ -1,3 +1,4 @@
+import { StudioHero } from "@/components/studio/StudioChrome";
 import Link from "next/link";
 import Image from "next/image";
 import Navigation from "@/components/Navigation";
@@ -5,10 +6,10 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "About | The Black Female Engineer",
-  description: "Helping 250K+ people build skills, wealth, and freedom with AI.",
+  description: "Helping 350K+ people build skills, wealth, and freedom with AI.",
   openGraph: {
     title: "About | The Black Female Engineer",
-    description: "Helping 250K+ people build skills, wealth, and freedom with AI.",
+    description: "Helping 350K+ people build skills, wealth, and freedom with AI.",
     url: "/about",
     type: "website",
     images: [{ url: "/images/bfeimage2.png", alt: "The Black Female Engineer" }],
@@ -16,7 +17,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image" as const,
     title: "About | The Black Female Engineer",
-    description: "Helping 250K+ people build skills, wealth, and freedom with AI.",
+    description: "Helping 350K+ people build skills, wealth, and freedom with AI.",
     images: ["/images/bfeimage2.png"],
   },
 };
@@ -56,20 +57,9 @@ export default function AboutPage() {
       <Navigation />
       <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
         {/* Hero */}
-        <section className="bg-[var(--background)] pb-16 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-                Building <span className="italic text-[var(--accent)]">skills</span>,
-                <br />
-                wealth, and freedom
-              </h1>
-              <p className="mt-6 text-xl text-[var(--gray-600)]">
-                I created the Black Female Engineer 5+ years ago to help people use AI and technology to level up their skills, earn more, and build a life on their own terms.
-              </p>
-            </div>
-          </div>
-        </section>
+        <StudioHero file="about-naya.txt" eyebrow="ENGINEER. CREATOR. FOUNDER." title={<>An engineer’s brain.<br />A creator’s <em>eye.</em></>} description="I’m Naya. I make technology worth paying attention to, and help people turn what they know into work the world can see.">
+          <figure className="studio-portrait-window"><Image src="/studio/assets/naya-on-set.jpg" width={1179} height={960} alt="Naya on set behind the camera" priority /><figcaption>On both sides of the lens.</figcaption></figure>
+        </StudioHero>
 
         {/* Mission */}
         <section className="bg-[var(--dark-section-bg)] py-16 md:py-24">

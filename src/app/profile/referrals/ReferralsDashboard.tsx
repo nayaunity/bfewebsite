@@ -413,7 +413,7 @@ export default function ReferralsDashboard({
             </div>
             <Link
               href="/pricing"
-              className="inline-flex items-center justify-center rounded-full bg-[var(--cta-bg)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#d84a21]"
+              className="inline-flex items-center justify-center rounded-full bg-[var(--cta-bg)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
             >
               View paid plans
             </Link>
@@ -826,7 +826,7 @@ export default function ReferralsDashboard({
                           setLoadingAi(false);
                         }
                       }}
-                      className="rounded-full bg-[var(--cta-bg)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#d84a21] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-full bg-[var(--cta-bg)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {loadingAi ? "Generating..." : "Personalize with AI"}
                     </button>
@@ -862,7 +862,7 @@ export default function ReferralsDashboard({
                     type="button"
                     disabled={updatingId === selectedRequest.id || (status === "queued" && !access.canSubmitLive)}
                     onClick={() => handleStatusUpdate(selectedRequest.id, status)}
-                    className="rounded-full bg-[var(--cta-bg)] px-4 py-2 text-sm font-medium text-white hover:bg-[#d84a21] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-full bg-[var(--cta-bg)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {status === "queued" ? "Submit live request" : `Mark ${STATUS_LABELS[status].toLowerCase()}`}
                   </button>

@@ -1,3 +1,4 @@
+import { WindowBar } from "@/components/studio/StudioChrome";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -328,6 +329,7 @@ export default function AIVideoEditorWorkshopPage() {
         <section id="hero" className="pt-32 md:pt-44 pb-16 md:pb-24">
           <div className={CONTAINER}>
             <div className="max-w-3xl mx-auto text-center">
+              <p className="studio-eyebrow mb-6 text-[var(--accent)]">FROM INSIDE MY STUDIO / THE AI EDITING TEAM</p>
               <h1 className="font-serif font-bold text-[2.6rem] leading-[1.05] sm:text-5xl lg:text-6xl">
                 Editing has become the worst part of content creation.
               </h1>
@@ -336,7 +338,8 @@ export default function AIVideoEditorWorkshopPage() {
               </p>
             </div>
 
-            <div className="mt-10 md:mt-14">
+            <div className="studio-window mt-10 md:mt-14">
+              <WindowBar title="a-folder-of-clips-to-a-finished-reel.mp4" detail="The walkthrough" />
               <DemoVideo />
               <p className="mt-4 text-center text-sm text-[var(--gray-600)]">
                 A folder of clips in. A finished Reel out.

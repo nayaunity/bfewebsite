@@ -182,13 +182,13 @@ All new pages, components, and assets **must** follow the site's theme system. N
 
 - **Use CSS variables** for all colors: `var(--background)`, `var(--foreground)`, `var(--card-bg)`, `var(--card-border)`, `var(--cta-bg)`, `var(--accent)`, `var(--accent-hover)`, `var(--surface-warm)`, `var(--border-warm)`, `var(--dark-section-bg)`, `var(--dark-card-bg)`, `var(--dark-card-hover)`, `var(--gray-50)` through `var(--gray-800)`, accent variables like `var(--accent-blue-bg)`, etc.
 - **Use Tailwind classes** for layout, spacing, and typography rather than inline styles.
-- **Primary accent**: `#4d1b27` (burgundy) for CTAs, highlights, active states, and hover effects. Use `var(--cta-bg)` for button backgrounds, `var(--accent)` for text/border accents.
-- **Background**: `#fdfaf6` (warm cream) in light mode. Never use cold white `#ffffff` for page backgrounds.
-- **Headings**: Use `font-serif` class (Playfair Display). Body text inherits Inter. Script/signature text uses `font-script` (Dancing Script).
+- **Primary palette (approved December 13, 2026)**: butter yellow `#feffa8`, restrained internet blue `#1478aa`, ink `#292923`, paper `#fffef5`, desktop `#f2f0e9`. Use `var(--cta-bg)` for yellow buttons with `var(--cta-text)` dark text, and `var(--accent)` for blue links. Avoid large saturated blue sections.
+- **Background**: `var(--background)` is warm desktop paper in light mode. Use the shared theme in `src/app/studio-site.css` and the studio components.
+- **Headings**: bold Inter with Georgia italic accents. Body text inherits Inter. Use the `StudioHero`, `StudioWindow`, and `WindowBar` components for public pages.
 - **Cards**: `bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl`
 - **Dark mode**: The site supports light/dark via `data-theme` attribute on `<html>`. CSS variables automatically switch. Never hardcode colors; always use CSS variables.
-- **Brand elements**: Decorative components in `src/components/brand/`: `ChromeStar`, `SparkleGroup`, `PolaroidFrame`, `BrandSignature`. Use sparingly for visual accents.
-- **Page structure**: Navigation + hero section + content sections + Footer. Hero uses serif headings with burgundy italic accent span.
+- **Brand elements**: paper windows, blue folders, selection handles, restrained photo frames. `PinkFolder` keeps its historical component API but now renders the blue folder. Avoid the former pink/burgundy palette.
+- **Page structure**: shared Navigation + hero + content + Footer. Match the Open Studio window/folder aesthetic. The mobile homepage keeps the photo collage banner with its headline below, outside the face area.
 
 See `src/app/globals.css` for the full variable list.
 

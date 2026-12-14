@@ -1,3 +1,4 @@
+import { StudioHero, WindowBar } from "@/components/studio/StudioChrome";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -27,7 +28,7 @@ export default function ResourcesPage() {
       title: "AI & Skills",
       description: "Learn to use AI to build, earn, and grow.",
       items: [
-        { name: "The Content Engineering Blueprint", description: "How I use AI, automation, and engineering principles to build a $1M/year media company", tag: "New", href: "/resources/content-engineering-blueprint" },
+        { name: "The Content Engineering Blueprint", description: "The AI workflows, prompts, and systems behind my content", tag: "New", href: "/resources/content-engineering-blueprint" },
         { name: "The $60K/Month Blueprint", description: "The business model, systems, and AI leverage behind building a $60K/month business", tag: "New", href: "/blog/60-k-business-breakdown" },
         { name: "The 3-Hour Workday Ebook", description: "A step-by-step guide to using AI to reclaim your time with a 5-phase system", tag: "Featured", href: "/resources/3-hour-workday" },
         { name: "Claude Code 101", description: "Your beginner's guide to building with AI in the terminal", tag: "Beginner", href: "/resources/claude-code-101" },
@@ -49,44 +50,13 @@ export default function ResourcesPage() {
     },
   ];
 
-  const getTagColor = (tag: string) => {
-    const colors: Record<string, string> = {
-      "Popular": "bg-[var(--cta-bg)] text-white",
-      "Free": "bg-[var(--accent-green-bg)] text-[var(--accent-green-text)]",
-      "Essential": "bg-[var(--gray-100)] text-[var(--foreground)]",
-      "Advanced": "bg-[var(--accent-purple-bg)] text-[var(--accent-purple-text)]",
-      "Beginner": "bg-[var(--accent-blue-bg)] text-[var(--accent-blue-text)]",
-      "In-Demand": "bg-[var(--cta-bg)]/10 text-[var(--accent)]",
-      "Trending": "bg-pink-100 text-pink-800",
-      "Growth": "bg-teal-100 text-teal-800",
-      "Hot": "bg-red-100 text-red-800",
-      "Featured": "bg-[var(--cta-bg)] text-white",
-      "New": "bg-emerald-100 text-emerald-800",
-      "Goal": "bg-indigo-100 text-indigo-800",
-    };
-    return colors[tag] || "bg-[var(--gray-100)] text-[var(--foreground)]";
-  };
-
   return (
     <>
       <PagePresenceTracker page="resources" />
       <Navigation />
       <main className="pt-32 md:pt-40 bg-[var(--background)] text-[var(--foreground)]">
         {/* Hero */}
-        <section className="bg-[var(--background)] pb-16 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-                Free <span className="italic text-[var(--accent)]">resources</span>
-                <br />
-                to level up
-              </h1>
-              <p className="mt-6 text-xl text-[var(--gray-600)]">
-                Guides, tools, and strategies on AI, career growth, and building income.
-              </p>
-            </div>
-          </div>
-        </section>
+        <StudioHero file="the-resource-folder" eyebrow="TAKE WHAT YOU NEED. MAKE SOMETHING OF IT." title={<>Good ideas.<br /><em>Open access.</em></>} description="The guides, tools, and working systems behind the content. Open a folder, find your starting point, and put something into practice." />
 
         {/* Resource Categories */}
         {resourceCategories.map((category, categoryIndex) => (
@@ -105,25 +75,14 @@ export default function ResourcesPage() {
                   <Link
                     key={itemIndex}
                     href={item.href || "#"}
-                    className="bg-[var(--card-bg)] p-6 rounded-2xl border border-[var(--card-border)] hover:border-[var(--accent)] hover:shadow-lg transition-all group"
+                    className="studio-resource-card bg-[var(--card-bg)] p-6 rounded-2xl border border-[var(--card-border)] hover:border-[var(--accent)] hover:shadow-lg transition-all group"
                   >
-                    <div className="flex items-start justify-between mb-3">
-                      <span className={`text-xs px-2 py-1 rounded-full font-medium ${getTagColor(item.tag)}`}>
-                        {item.tag}
-                      </span>
-                      <svg
-                        className="w-5 h-5 text-[var(--gray-200)] group-hover:text-[var(--accent)] transition-colors"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
+                    <WindowBar title={item.tag === "New" ? "New in the folder" : "From the resource folder"} detail={item.tag} />
+                    <div className="studio-resource-card-content">
+                      <h3>{item.name}</h3>
+                      <p className="text-sm text-[var(--gray-600)]">{item.description}</p>
+                      <span>Open resource ↗</span>
                     </div>
-                    <h3 className="font-serif text-xl group-hover:text-[var(--accent)] transition-colors">
-                      {item.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-[var(--gray-600)]">{item.description}</p>
                   </Link>
                 ))}
               </div>
