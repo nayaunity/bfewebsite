@@ -16,6 +16,20 @@
 .draftLines i { height:1px; background:var(--card-border); }
 .draftLines i:last-child { width:60%; }
 .draftNote { display:inline-block; background:var(--butter); color:var(--studio-ink); font:italic 18px/1.4 Georgia,serif; padding:10px 16px; transform:rotate(-5deg); }
+.businessCase { padding:45px 6%; border-top:1px solid var(--card-border); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:35px 55px; background:var(--background); }
+.businessIntro h2 { font-size:clamp(30px,3.3vw,44px); line-height:1.08; margin-bottom:22px; }
+.businessIntro h2 em { font:italic 1em/1.1 Georgia,serif; }
+.businessIntro>p:last-child { color:var(--gray-600); font-size:15px; line-height:1.8; }
+.businessCase :global(.studio-eyebrow) { font-size:10px; margin-bottom:20px; }
+.evidence ol { list-style:none; }
+.evidence li { display:flex; gap:22px; padding:19px 0; border-bottom:1px solid var(--card-border); }
+.evidence li:first-child { padding-top:0; }
+.evidence li>strong { flex:0 0 82px; color:var(--accent); font-size:43px; font-weight:600; letter-spacing:-.06em; line-height:1; }
+.evidence h3 { font-size:16px; line-height:1.35; margin-bottom:8px; }
+.evidence li p { font-size:12px; line-height:1.65; color:var(--gray-600); }
+.researchSource { font-size:10px; line-height:1.8; margin-top:18px; color:var(--gray-600); }
+.researchSource a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.businessClose { grid-column:1/-1; padding:22px 25px; background:var(--butter); color:var(--studio-ink); font-size:16px; line-height:1.7; border-radius:5px; }
 .credibility { padding-bottom:95px; }
 .credibility p + p { margin-top:18px; color:var(--gray-600); }
 .audience { display:flex; align-items:center; gap:25px; padding-top:30px; }
@@ -67,10 +81,33 @@
 .booking :global(.studio-action) { font-size:16px; padding:18px 24px; gap:25px; }
 .calendarIcon { width:95px; padding:15px 10px; background:var(--butter); color:var(--studio-ink); border:1px solid var(--studio-border); border-top:10px solid var(--folder-back); border-radius:5px; font-size:40px; font-weight:650; line-height:1; transform:rotate(5deg); box-shadow:4px 5px 0 var(--studio-shadow); }
 .calendarIcon small { display:block; font-size:8px; letter-spacing:.12em; margin-top:8px; }
+.application { min-width:0; }
+.application>fieldset { min-width:0; }
+.application>fieldset>legend { font:italic 30px/1.2 Georgia,serif; margin-bottom:24px; }
+.application label,.choices legend { display:block; font-size:14px; font-weight:550; line-height:1.5; }
+.application textarea,.application select { display:block; width:100%; min-width:0; padding:14px; margin:10px 0; border:1px solid var(--card-border); border-radius:5px; background:var(--background); color:var(--foreground); font:inherit; font-size:16px; }
+.application textarea { resize:vertical; }
+.application :is(textarea,select,input,button):focus-visible,.applicationResult:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.choices { margin:28px 0; }
+.choices legend { margin-bottom:10px; }
+.choices label { display:flex; align-items:flex-start; gap:10px; padding:13px; border:1px solid var(--card-border); border-radius:5px; margin-top:8px; cursor:pointer; font-size:13px; font-weight:400; }
+.choices label:has(input:checked) { border-color:var(--accent); background:var(--background); }
+.choices input { flex:0 0 auto; margin-top:3px; accent-color:var(--accent); width:16px; height:16px; }
+.application :global(.studio-action) { margin:24px 0 12px; }
+.application :global(.studio-action):disabled { cursor:wait; opacity:.65; }
+.applicationHint,.section .applicationHint { font-size:11px; line-height:1.7; color:var(--gray-600); }
+.applicationError { padding:12px; border:1px solid var(--card-border); font-size:13px; }
+.applicationNote { margin-top:25px; font-size:13px; color:var(--gray-600); }
+.applicationResult { padding:28px; border:1px solid var(--card-border); border-radius:6px; background:var(--background); }
+.applicationResult h3 { font:italic 32px/1.15 Georgia,serif; margin:18px 0; }
+.applicationResult>p:not(:global(.studio-eyebrow)) { font-size:14px; }
+.applicationResult :global(.studio-action) { margin:22px 0; font-size:14px; }
+.editAnswers { display:block; margin-top:22px; font-size:12px; color:var(--accent); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
 @media(max-width:850px) {
   .engagement :global(.studio-page-hero-content) { grid-template-columns:1fr; }
   .engagement :global(.studio-page-hero) { margin-bottom:65px; }
   .draft { max-width:440px; width:100%; margin:15px auto 5px; }
+  .businessCase { grid-template-columns:1fr; padding:35px 7%; gap:30px; }
   .section { width:89%; }
   .portrait { max-width:480px; margin:5px auto; }
   .brands { flex-direction:column; align-items:start; gap:20px; }
@@ -92,4 +129,8 @@
   .roles { grid-template-columns:1fr; }
   .booking :global(.studio-action) { font-size:14px; padding:16px; gap:15px; }
   .handoff ul { padding:5px 22px; }
+  .evidence li { gap:14px; }
+  .evidence li>strong { flex-basis:65px; font-size:36px; }
+  .applicationResult { padding:20px; }
+  .applicationResult :global(.studio-action) { padding:14px; gap:10px; }
 }

@@ -6,7 +6,7 @@ function coachingDesktop() {
   const wave = [10,18,29,15,36,50,31,20,44,64,47,28,14,30,52,66,39,23,47,58,34,17,27,43,30,12];
   return `<aside class="coaching-desktop" aria-labelledby="coaching-title">
     <p class="coaching-label">1:1 CONTENT COACHING <span>3 MONTHS</span></p>
-    <h3 id="coaching-title">Less blank page.<br><em>More you.</em></h3>
+    <h3 id="coaching-title">Your expertise.<br><em>Market influence.</em></h3>
     <div class="coaching-canvas" role="img" aria-label="Your ideas become a voice guide and an AI-assisted content draft, built together with Naya.">
       <div class="coaching-voice" aria-hidden="true">${desktopBar('your-ideas.m4a', '01')}
         <div class="voice-wave">${wave.map(height=>`<i style="height:${height}%"></i>`).join('')}</div>
@@ -19,7 +19,7 @@ function coachingDesktop() {
       </div>
       <div class="coaching-presence" aria-hidden="true">${headshot('',true)}<span>Built<br><em>together.</em></span></div>
     </div>
-    <div class="coaching-footer"><p>For founders & executives.<br>Content coaching. AI systems for scale.</p><a class="text-link" href="${live}/content-coaching">Explore coaching <span aria-hidden="true">↗</span></a></div>
+    <div class="coaching-footer"><p>For founders & executives.<br>A public voice that builds trust. An AI team to sustain it.</p><a class="text-link" href="${live}/content-coaching">Explore the 90-day engagement <span aria-hidden="true">↗</span></a></div>
   </aside>`;
 }
 
@@ -27,7 +27,7 @@ function openStudioPage() {
   return `${experienceNav()}<main class="open-studio" id="main">
     <section class="collage-hero" aria-labelledby="hero-title">
       <div class="collage-scene"><picture class="collage-photo-sources"><img class="collage-photo" src="assets/naya-hero-photo.jpg" alt="Naya seated on wooden steps, looking up and holding her braids" width="4284" height="5712" fetchpriority="high"></picture><img class="collage-photo collage-outfit-detail" src="assets/naya-hero-updated.jpg" alt="" aria-hidden="true" width="1752" height="2336" fetchpriority="high"><img class="collage-photo collage-background-cleanup" src="assets/naya-hero-updated-clean.png" alt="" aria-hidden="true" width="1086" height="1448" fetchpriority="high">
-      <aside class="collage-notification" aria-label="A new possibility"><p><span class="notification-icon" aria-hidden="true">↗</span> A new possibility</p><h2>Too little time?</h2><p>Content coaching, with AI to help you scale.</p><a href="#your-next">Find your starting point <span aria-hidden="true">↗</span></a></aside>
+      <aside class="collage-notification" aria-label="A new possibility"><p><span class="notification-icon" aria-hidden="true">↗</span> A new possibility</p><h2>Be known for it.</h2><p>Your expertise, expressed with authority. AI systems for scale.</p><a href="#your-next">Find your starting point <span aria-hidden="true">↗</span></a></aside>
       <a class="collage-folder" href="#brief-form" data-inquiry="brand" aria-label="Ask about brand partnerships"><span class="folder-graphic" aria-hidden="true"><i></i></span><span>brand partnerships</span></a>
       <a class="collage-window collage-content-window" href="${live}/work-with-naya#brand" aria-label="Explore brand partnerships"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Behind the scenes</span><span aria-hidden="true">↗</span></span><img src="assets/naya-on-set.jpg" alt="Naya on set behind a camera" width="1179" height="960"><span class="collage-window-caption">The story is the work.</span></a>
       <button class="collage-window collage-ai-window" data-project="editor" aria-label="Watch the AI editing team demo"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI editing team</span><span aria-hidden="true">↗</span></span><img src="assets/editor-poster.jpg" alt="Preview of Naya’s AI editing workflow"><span class="collage-play"><span aria-hidden="true">▶</span> Watch the build</span></button>
@@ -46,7 +46,7 @@ function openStudioPage() {
     <section class="os-intro desktop-window" id="studio-intro" aria-labelledby="intro-title">${desktopBar('About this studio', 'Naya Bere')}
       <p class="os-index"><span>01 / A useful combination</span><span>Good work deserves to be seen.</span></p>
       <h2 id="intro-title">An engineer’s brain.<br> A creator’s <span class="os-eye">eye.<img src="assets/naya-on-set.jpg" alt="Naya behind the scenes on a shoot" width="1179" height="960" loading="lazy"></span><br> <em>A founder’s ambition.</em></h2>
-      <p class="os-intro-description">I partner with brands to make technology worth paying attention to. And I coach founders and executives to turn their expertise into content, then build AI systems to help them scale it.</p>
+      <p class="os-intro-description">I partner with brands to make technology worth paying attention to. And I help founders and executives turn their expertise into a public voice that builds trust, with AI teams that keep it consistent.</p>
       <div class="os-company"><div class="os-community"><strong>350K+</strong><span>people in the community<br> behind The Black Female Engineer</span></div><div class="os-brands"><p>A few brands I’ve partnered with</p><div class="partner-names"><span class="microsoft">Microsoft</span><span class="amazon">amazon</span><span class="openai">OpenAI</span><span class="linkedin">LinkedIn</span><span class="anthropic">ANTHROPIC</span></div></div></div>
     </section>
 
@@ -66,7 +66,7 @@ function openStudioPage() {
 
     <section class="os-speaking" aria-labelledby="speaking-title">
       <div class="os-speaking-heading"><p class="os-index">03 / In the room</p><h2 id="speaking-title">The expertise is there.<br> <em>Let’s make it visible.</em></h2></div>
-      <div class="os-stage"><div class="os-stage-copy"><p>FOR AGENCIES & VC TEAMS</p><h3>Your leaders.<br> Their <em>voices.</em></h3><p>Your clients and portfolio founders have plenty to say. A half-day content workshop, with individual social audits and a practical look at where AI can help, gives them a place to start.</p><a class="button" href="#brief-form" data-inquiry="agency">Plan a workshop <span aria-hidden="true">↗</span></a></div>${coachingDesktop()}</div>
+      <div class="os-stage"><div class="os-stage-copy"><p>FOR AGENCIES & VC TEAMS</p><h3>Your leaders.<br> Their <em>voices.</em></h3><p>Your clients and portfolio founders have expertise their buyers need to hear. A half-day workshop connects their point of view to the decisions those buyers face, with individual social audits and AI workflows to support execution.</p><a class="button" href="#brief-form" data-inquiry="agency">Plan a workshop <span aria-hidden="true">↗</span></a></div>${coachingDesktop()}</div>
     </section>
 
     <section class="os-founder" id="about" aria-labelledby="founder-title">
