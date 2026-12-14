@@ -81,3 +81,13 @@ The published Microsoft and Grok rates use only each campaign's same-date Instag
 | Grok org chart | Nov 6, 2026 | 1,271 | 15,402 | 8.3% | 457 + 148 = 605 | 47.6% |
 
 Formula: reported interactions / views × 100. Save/share share: (saves + shares) / reported interactions × 100. Rates are displayed to one decimal place, with the denominator defined on the page. The report's total interactions are used as reported (they need not equal the sum of the four listed action types). Granola retains its standard abbreviated “10K saves” value and its paid-distribution disclosure.
+
+## Follow-up: Microsoft comparison request
+
+Naya requested keeping 25.8%, removing 2.1%, and comparing the save/share proportion with other brand campaigns. The 2.1% figure has been removed from the Microsoft card, along with its now-unused denominator explanation. The retained 25.8% remains (46 saves + 16 shares) / 240 reported interactions.
+
+No matching sponsored-campaign benchmark was verified in the research on December 14, 2026. Do not turn this into a comparative uplift claim until a source measures saves plus shares divided by total interactions for a comparable campaign population. A benchmark or report has been requested from Naya.
+
+- Emplifi Q3 2026: https://emplifi.io/resources/blog/q3-2026-social-media-benchmarks/ reports brand Reels' shares alone as 9.7% of interactions. This excludes saves from the numerator and covers brand content rather than sponsored creator campaigns. It is not a valid denominator for a 25.8% comparison.
+- Socialinsider: https://www.socialinsider.io/social-media-benchmarks/instagram-engagement-report reports separate save/share counts and follower-based rates. Separate medians cannot be summed and divided by another median to fabricate a population interaction share.
+- Ordinary engagement rates by followers, views, reach, or impressions are different measures and cannot support an “X% higher” claim for this metric. The earlier same-date calculation table is retained as historical evidence, not current page copy.

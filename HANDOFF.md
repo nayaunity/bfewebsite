@@ -1,3 +1,9 @@
+# Microsoft campaign metric, December 14, 2026
+
+- Removed the Microsoft campaign's 2.1% engagement-by-views figure from `/brand-partnerships`; retained 25.8% saves/shares as a proportion of total interactions and its dated source. Granola and Grok figures are unchanged.
+- The requested comparison with other brand campaigns is pending a verified benchmark using the same numerator, denominator, and a comparable campaign population. Public research did not establish one; asked Naya for a benchmark/report. No unsupported uplift is published. Research boundaries and the original calculation are in `docs/b2b-page-evidence-2026-12-14.md`.
+- Validation: production build, changed-page lint, and diff checks passed. Browser inspection at desktop and 393px confirmed the retained 25.8%, removal of 2.1%, the correct definition, and no horizontal overflow.
+
 # Prospect inquiry cleanup and workshop refinements, December 14, 2026
 
 - Removed the coaching-graduate path from both public selectors and the standalone ongoing-support offer from Explore the work. Public inquiries now cover brands, agencies, founders, executives, and VC firms. The homepage's post-engagement note now links to the ownership section of `/content-coaching`, rather than asking existing clients to use a sales inquiry form. Old `?inquiry=support` URLs fall back to the default valid inquiry.
