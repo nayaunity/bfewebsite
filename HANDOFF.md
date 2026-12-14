@@ -1,3 +1,15 @@
+# Workshop photography, December 14, 2026
+
+- Replaced the decorative workshop brief card with Naya's supplied photo of participants raising their hands. The hero now gives the photo a full-width studio window, preserves the complete image, and uses responsive Next image delivery. The workshop share preview uses the same photo. Source: `Downloads/View recent photos 19.png`; site asset: `public/images/naya-workshop-participants.png`.
+- Validation: production build, changed-page lint, and diff checks passed. Browser checks at 1280px and 393px confirmed the image loaded, retained its full aspect ratio, and caused no horizontal overflow. The copied asset matches the supplied file byte for byte.
+
+# Brand campaign metric refinement, December 14, 2026
+
+- Removed the fourth campaign (November 4 Grok media-library reel) from `/brand-partnerships`.
+- Microsoft and the remaining Grok example now lead with engagement rate by views (2.1%, 8.3%) and saves/shares as a share of interactions (25.8%, 47.6%). Each rate uses matching-date Instagram Insights totals and defines its denominator. No Microsoft/Grok view counts remain in the campaign cards. Calculations and source dates are recorded in `docs/b2b-page-evidence-2026-12-14.md`.
+- Removed “rounded” and “approximately” from Granola's public save-count wording, retaining the standard 10K abbreviation and the paid-distribution disclosure. Updated the audience-response paragraph to use the same Grok engagement measure.
+- Validation: production build and changed-page lint passed. Browser review at 1280px and 393px confirmed exactly three campaign cards, the new percentages, removal of the old view totals/wording, and no horizontal overflow.
+
 # Brand and workshop pages, plus hero refresh fix, December 14, 2026
 
 - Added `/brand-partnerships`: four verified Instagram embeds, creative objectives, dated metrics with paid distribution explicitly identified for Granola, current-access Fohr demographic estimates by platform, Microsoft/AfroTech and Content to Company speaking, and ongoing partnership scopes. No approved testimonials were available, so none were invented or published. Full evidence and limitations are in `docs/b2b-page-evidence-2026-12-14.md`. The rejected 2024 media kit is not used.
