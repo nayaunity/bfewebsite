@@ -1,0 +1,90 @@
+/* A working desktop scene for the coaching offer. */
+.open-studio .os-stage { grid-template-columns:.85fr 1.2fr; gap:8%; }
+.coaching-desktop { position:relative; min-width:0; }
+.coaching-label { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.62rem; letter-spacing:.04em; }
+.coaching-label>span { border:1px solid var(--studio-ink); border-radius:20px; padding:7px 11px; white-space:nowrap; }
+.coaching-desktop>h3 { font-size:clamp(2.4rem,3.8vw,4rem); line-height:.98; letter-spacing:-.055em; margin:25px 0 5px; font-weight:600; }
+.coaching-desktop>h3 em { font-size:1.15em; }
+.coaching-canvas { height:355px; position:relative; margin:20px 0 35px; isolation:isolate; }
+.coaching-canvas .desktop-window-bar { height:29px; min-height:29px; padding-inline:10px; gap:7px; font-size:.5rem; }
+.coaching-canvas .desktop-window-detail { font-size:.5rem; }
+.coaching-canvas .window-dots { gap:3px; }
+.coaching-canvas .window-dots>i { width:5px; height:5px; }
+.coaching-voice { position:absolute; width:62%; top:10px; left:-3%; background:var(--studio-paper); border:1px solid var(--desktop-border); border-radius:7px; box-shadow:0 10px 22px var(--desktop-shadow); transform:rotate(-6deg); overflow:hidden; z-index:1; }
+.voice-wave { display:flex; align-items:center; justify-content:space-between; gap:4px; height:77px; padding:10px 20px; }
+.voice-wave>i { display:block; flex:1; max-width:4px; border-radius:5px; background:var(--studio-ink); }
+.voice-wave>i:nth-child(4n) { background:var(--folder-back); }
+.coaching-voice>p { margin:0 17px; padding:10px 0 14px; border-top:1px solid var(--desktop-border); font-size:.75rem; }
+.coaching-voice>p em { font-size:1.25em; }
+.coaching-guide { position:absolute; top:0; right:-1%; width:53%; padding:15px 18px 25px; background:var(--studio-paper); border:1px solid var(--desktop-border); box-shadow:3px 5px 0 var(--desktop-border),0 12px 20px var(--desktop-shadow); transform:rotate(7deg); z-index:2; }
+.guide-file { display:flex; justify-content:space-between; gap:10px; font-size:.55rem; padding-bottom:10px; border-bottom:1px solid var(--desktop-border); }
+.guide-file>span:last-child { color:var(--studio-blue); font-size:1rem; }
+.coaching-guide>strong { display:block; font-size:clamp(1.2rem,1.65vw,1.7rem); letter-spacing:-.04em; line-height:1.15; font-weight:500; margin-top:15px; }
+.coaching-guide>strong em { font-size:1.12em; }
+.guide-underline { display:block; width:80%; height:7px; margin-top:6px; border-top:2px solid var(--folder-back); border-radius:50%; transform:rotate(-2deg); }
+.coaching-draft { position:absolute; left:4%; bottom:0; width:80%; background:var(--studio-paper); border:1px solid var(--desktop-border); border-radius:6px; box-shadow:0 15px 25px var(--desktop-shadow); transform:rotate(-2deg); z-index:3; }
+.coaching-draft>.desktop-window-bar { border-radius:6px 6px 0 0; }
+.draft-copy { padding:19px 20px 25px; }
+.draft-copy>span { font-size:.48rem; letter-spacing:.06em; }
+.draft-copy>strong { display:block; font-size:clamp(1.8rem,2.9vw,3rem); letter-spacing:-.055em; line-height:1.2; margin:12px 0 20px; font-weight:500; white-space:nowrap; }
+.draft-copy>strong>em { display:inline-block; position:relative; border:1px solid var(--folder-back); padding:1px 5px 3px; margin-left:5px; }
+.draft-copy>strong>em>i { position:absolute; width:5px; height:5px; border:1px solid var(--folder-back); background:var(--studio-paper); }
+.draft-copy>strong>em>i:nth-child(1) { left:-3px; top:-3px; }
+.draft-copy>strong>em>i:nth-child(2) { right:-3px; top:-3px; }
+.draft-copy>strong>em>i:nth-child(3) { left:-3px; bottom:-3px; }
+.draft-copy>strong>em>i:nth-child(4) { right:-3px; bottom:-3px; }
+.draft-lines { display:grid; gap:9px; }
+.draft-lines>i { display:block; height:4px; width:90%; background:var(--desktop-border); border-radius:2px; }
+.draft-lines>i:last-child { width:62%; }
+.draft-cursor { position:absolute; right:7%; bottom:27px; display:flex; align-items:end; color:var(--folder-back); transform:rotate(-4deg); }
+.draft-cursor>span { padding:5px 8px; background:var(--folder-back); color:var(--studio-paper); font-size:.55rem; transform:translateY(10px); }
+.coaching-presence { position:absolute; right:-1%; bottom:-14px; z-index:4; display:flex; gap:9px; align-items:center; transform:rotate(5deg); background:var(--butter); padding:6px 10px 6px 6px; box-shadow:0 5px 13px var(--desktop-shadow); }
+.coaching-presence>img { width:42px; height:50px; object-fit:cover; object-position:center; border:2px solid var(--studio-paper); }
+.coaching-presence>span { font-size:.65rem; line-height:1.2; }
+.coaching-presence em { font-size:1.25em; }
+.coaching-footer { display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid var(--desktop-border); padding-top:20px; }
+.coaching-footer>p { font-size:.7rem; line-height:1.65; }
+.coaching-footer>.text-link { flex:none; background:none; border:0; border-bottom:1px solid currentColor; padding-inline:0; font-size:.75rem; }
+@media(max-width:1100px) and (min-width:901px) {
+  .coaching-canvas { height:335px; }
+  .draft-copy { padding-inline:15px; }
+  .draft-copy>strong { font-size:2rem; }
+  .coaching-guide { padding-inline:12px; }
+  .coaching-footer { align-items:start; flex-direction:column; gap:10px; }
+}
+@media(max-width:900px) {
+  .open-studio .os-stage { grid-template-columns:1fr; gap:55px; }
+  .open-studio .os-stage-copy { max-width:550px; }
+  .open-studio .os-stage-copy h3 { font-size:3.9rem; }
+  .open-studio .os-stage-copy>p:not(:first-child) { max-width:490px; }
+  .coaching-desktop { max-width:560px; width:100%; justify-self:center; }
+  .coaching-desktop>h3 { font-size:3.3rem; }
+  .coaching-canvas { height:365px; }
+  .coaching-guide>strong { font-size:1.4rem; }
+  .draft-copy>strong { font-size:2.7rem; }
+}
+@media(max-width:560px) {
+  .coaching-desktop { margin-top:55px; }
+  .coaching-label { font-size:.54rem; }
+  .coaching-label>span { padding:6px 8px; }
+  .coaching-desktop>h3 { font-size:2.55rem; }
+  .coaching-canvas { height:335px; margin-top:25px; }
+  .coaching-voice { width:69%; left:-1%; }
+  .voice-wave { height:66px; padding-inline:14px; gap:3px; }
+  .coaching-voice>p { font-size:.65rem; margin-inline:13px; }
+  .coaching-guide { width:62%; top:20px; right:-1%; padding:12px 12px 20px; }
+  .guide-file { font-size:.48rem; padding-bottom:10px; }
+  .coaching-guide>strong { font-size:1.2rem; margin-top:14px; }
+  .coaching-draft { width:94%; left:0; }
+  .coaching-canvas .desktop-window-bar { font-size:.43rem; gap:5px; padding-inline:7px; }
+  .coaching-canvas .desktop-window-detail { display:none; }
+  .draft-copy { padding:16px 15px 25px; }
+  .draft-copy>strong { font-size:1.9rem; }
+  .draft-cursor { right:5%; bottom:22px; }
+  .coaching-presence { right:-1%; bottom:-16px; padding:4px 7px 4px 4px; gap:6px; }
+  .coaching-presence>img { width:32px; height:38px; }
+  .coaching-presence>span { font-size:.55rem; }
+  .coaching-footer { align-items:start; gap:15px; }
+  .coaching-footer>p { font-size:.65rem; max-width:165px; }
+  .coaching-footer>.text-link { font-size:.65rem; }
+}

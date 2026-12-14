@@ -73,3 +73,7 @@ NBere_Resume.pdf
 /worker/test/integration/recon-*.json
 /worker/test/integration/smoke-results-*.json
 /worker/test/integration/wd-debug-*.png
+
+# Generated production adapter for the approved studio design
+/public/studio/
+/src/components/studio/generated/

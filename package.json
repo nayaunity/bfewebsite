@@ -11,7 +11,10 @@
     "test:auto-apply-planning": "node --test --experimental-strip-types src/lib/auto-apply/planning.test.ts",
     "test:auto-apply-graph-metrics": "node --test --experimental-strip-types src/lib/auto-apply/graph-metrics.test.ts",
     "db:seed": "npx tsx prisma/seed.ts",
-    "db:reset": "rm -f prisma/dev.db && npx prisma db push && npm run db:seed"
+    "db:reset": "rm -f prisma/dev.db && npx prisma db push && npm run db:seed",
+    "prepare:studio": "node scripts/prepare-studio.cjs",
+    "predev": "npm run prepare:studio",
+    "prebuild": "npm run prepare:studio"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.82.0",
@@ -56,6 +59,7 @@
     "dotenv-cli": "^11.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.2",
+    "postcss": "^8.5.6",
     "prisma": "^6.19.2",
     "tailwindcss": "^4",
     "typescript": "^5"
