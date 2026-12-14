@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1752" height="2336" viewBox="0 0 1752 2336">
+  <!-- Photo-coordinate matte for the revised top only. No face or hair. -->
+  <defs><filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <path d="M741 848 L782 852 C786 875 785 895 816 902 C848 912 885 917 919 904 L925 875 L953 881 L979 912 L979 965 L946 1049 L957 1140 L943 1178 L723 1178 L699 1144 L698 1058 L719 949 L727 889 Z" fill="white" filter="url(#edge)"/>
+</svg>
