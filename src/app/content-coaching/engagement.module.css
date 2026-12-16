@@ -52,6 +52,7 @@
 .roles strong { font-size:20px; }
 .roles p { font-size:13px; color:var(--gray-600); }
 .demoNote { font-size:12px; margin-top:24px; color:var(--gray-600); }
+.demo > aside { width:100%; margin:48px 0 0; }
 .engagementPlan { background:var(--butter); color:var(--studio-ink); padding:85px 0 65px; }
 .engagementPlan :global(.studio-eyebrow) { color:var(--studio-blue); }
 .phase { background:var(--studio-paper); color:var(--studio-ink); border:1px solid var(--studio-border); border-radius:8px; overflow:hidden; box-shadow:5px 7px 0 var(--studio-shadow); }

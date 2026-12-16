@@ -1,3 +1,4 @@
+import CommunityStories from "@/components/studio/CommunityStories";
 import Link from "next/link";
 import { StudioHero, StudioWindow } from "@/components/studio/StudioChrome";
 import ToolPortrait from "@/components/studio/ToolPortrait";
@@ -25,6 +26,7 @@ export default function AboutPage() {
         <div className="studio-editorial-content"><p className="studio-eyebrow">THE TOOLS ARE PART OF THE PROCESS</p><h2>Your voice.<br /><em>Still yours.</em></h2><p>ChatGPT, Claude, Grok Bot, Notion, and Canva are part of my everyday work. I use them to move from a thought to something people can see, use, and respond to.</p><p>The decisions are still mine. The point of view, the taste, the final “yes, that sounds like me.” That judgment is what makes your public voice worth trusting. I help founders and executives communicate it with clarity, then build AI teams that keep their branding and perspective consistent.</p><Link className="studio-action" href="/resources">Open my resource folder <span aria-hidden="true">↗</span></Link></div>
       </StudioWindow>
     </div>
+    <CommunityStories placement="teaching" />
     <section className="studio-next-step"><p className="studio-eyebrow">NOW, ABOUT YOU</p><h2>You have something<br /><em>worth putting out there.</em></h2><p>A product with a story. A founder with a point of view. A leadership team ready to show up.</p><Link className="studio-action" href="/#your-next">Find your starting point <span aria-hidden="true">↗</span></Link></section>
   </main>;
 }

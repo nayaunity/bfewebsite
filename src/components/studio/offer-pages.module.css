@@ -38,6 +38,7 @@
 .audienceFoot { display:grid; grid-template-columns:1.2fr 1fr; gap:8%; margin-top:40px; }
 .audienceFoot h3 { font-size:25px; margin-bottom:15px; }
 .audienceFoot p { line-height:1.8; }
+.audienceFoot + aside { width:100%; margin:40px 0 0; }
 .stageList { border-top:1px solid var(--card-border); margin-top:35px; }
 .stage { display:grid; grid-template-columns:160px 1fr auto; gap:30px; align-items:start; padding:30px 0; border-bottom:1px solid var(--card-border); }
 .stage h3 { font-size:29px; margin-bottom:10px; }

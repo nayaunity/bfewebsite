@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import StudioHome from "@/components/studio/StudioHome";
+import CommunityStories from "@/components/studio/CommunityStories";
 import { PagePresenceTracker } from "@/components/PagePresenceTracker";
 import markup from "@/components/studio/generated/markup.json";
 
@@ -22,7 +23,9 @@ export default function Home() {
   return (
     <>
       <PagePresenceTracker page="home" />
-      <StudioHome html={markup.html} />
+      <StudioHome html={markup.html}>
+        <CommunityStories placement="reel" />
+      </StudioHome>
     </>
   );
 }
