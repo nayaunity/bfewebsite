@@ -58,7 +58,7 @@ const workflow = [
 ];
 
 function BriefDownload() {
-  return <a className={`${styles.textLink} ${css.download}`} download href="/downloads/workshops/v3/Naya_Bere_Executive_Thought_Leadership_Workshop.pdf">Download workshop brief (PDF) <span aria-hidden="true">↓</span></a>;
+  return <a className={`${styles.textLink} ${css.download}`} download href="/downloads/workshops/v3/Naya_Bere_Executive_Thought_Leadership_Workshop.pdf?rev=2">Download workshop brief (PDF) <span aria-hidden="true">↓</span></a>;
 }
 
 function WorkshopActions() {
@@ -96,7 +96,7 @@ export default function WorkshopsPage() {
           <ul>
             <li><strong>350K+</strong> community across platforms</li>
             <li>AI systems operator and media business founder</li>
-            <li>Speaker with <Link href="/brand-partnerships#speaking">Microsoft at AfroTech</Link> and keynote speaker at <Link href="/talks/content-to-company">Content to Company</Link></li>
+            <li>Speaker with <Link href="/brand-partnerships#speaking">Microsoft</Link> and TikTok, and keynote speaker at <Link href="/talks/content-to-company">Content to Company</Link></li>
           </ul>
         </section>
       </StudioHero>
@@ -211,7 +211,7 @@ export default function WorkshopsPage() {
             <h3>How I turn a folder of footage into a Reel</h3>
             <p>When I have a story in mind, the footage I need can be scattered across dozens of clips. Finding the right shot for each line of a voiceover takes time.</p>
             <p>So I built an AI editing team. I give it the story, footage and a style reference. One assistant finds shots, another assembles a first cut. I review the timing and text on screen, ask for changes and decide what goes out.</p>
-            <p>I teach this process in Disgustingly Paid, my AI education community. In a workshop, we adapt it to your team’s tools, voice and approval process.</p>
+            <p>I teach this process in my AI education community. In a workshop, we adapt it to your team’s tools, voice and approval process.</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5">
               <Link href="/ai-video-editor-workshop" className={styles.textLink}>See how the edit came together ↗</Link>
               <Link href="/brand-partnerships#speaking" className={styles.textLink}>Speaking & brand work ↗</Link>
@@ -233,9 +233,11 @@ export default function WorkshopsPage() {
         <details><summary>What do participants need?</summary><p>A laptop, access to an organization-approved AI tool, and a few examples of their own public or approved work. Use only approved or non-sensitive source material throughout. Your organization’s information-sharing and communications policies guide the exercises.</p></details>
         <details><summary>How do you work with our existing agency or communications team?</summary><p>We begin by agreeing on the client’s objectives, approved tools, brand guidelines, review permissions and delivery scope. Your agency remains the relationship owner, and your communications team can participate in the process. Any follow-on engagement or direct client communication is agreed with the agency in advance.</p></details>
         <details><summary>How do we measure whether it was useful?</summary><p>Start with completed assets: the audit priorities, positioning statement, drafts, and 30-day plan. Then review publishing follow-through, time from idea to approved draft, and relevant audience responses. Agree on your baseline and measures in the brief.</p></details>
-        <details><summary>Does a fully autonomous AI team get built in the workshop?</summary><p>The workshop establishes positioning and a practical AI-supported content workflow. Leaders who need a team built around their business can explore the separate <Link className={styles.textLink} href="/content-coaching">90-day engagement</Link>. Follow-on support is optional and coordinated with the referring agency or VC team.</p></details>
+        <details><summary>Does a fully autonomous AI team get built in the workshop?</summary><p>The workshop establishes positioning and a practical AI-supported content workflow. For three months of private implementation and handover, explore <Link className={styles.textLink} href="/executive-advisory">Executive AI Content Advisory</Link>. Follow-on support is optional and coordinated with the referring agency or VC team.</p></details>
         <details><summary>How do we arrange delivery and a proposal?</summary><p>Tell me who the workshop is for. If you know your timing, group size or tool requirements, include those too. We’ll agree on the scope, preparation and delivery before booking.</p></details>
-      </div><WorkshopActions /></section>
+      </div><WorkshopActions />
+        <p className="mt-5">Need one-to-one implementation after the workshop? <Link className={styles.textLink} href="/executive-advisory">Explore private executive advisory ↗</Link></p>
+      </section>
 
       <div id="forward" className={styles.wrap}>
         <StudioWindow title="forward-this-brief.txt" detail="Ready to share">

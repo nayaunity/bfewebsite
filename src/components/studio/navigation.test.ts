@@ -25,5 +25,5 @@ test("editorial links keep BFE pages in the same tab and retire old purchase des
 });
 
 test("dedicated B2B pages retain the shared site navigation", () => {
-  for (const path of ["/brand-partnerships", "/workshops", "/content-coaching"]) assert.equal(hasSharedNavigation(path), true);
+  for (const path of ["/brand-partnerships", "/workshops", "/executive-advisory", "/content-coaching"]) assert.equal(hasSharedNavigation(path), true);
 });

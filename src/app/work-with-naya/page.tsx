@@ -23,7 +23,19 @@ export default function WorkWithNayaPage() {
       </StudioHero>
       <div className="studio-offers">
         {offers.map((offer, index) => <StudioWindow key={offer.label} id={offer.inquiry} title={offer.label} detail={`0${index + 1}`}>
-          <div className="studio-offer-content"><p className="studio-eyebrow">{offer.label}</p><h2>{offer.title}</h2><p>{offer.copy}</p><ul>{offer.formats.split(' / ').map(point => <li key={point}>{point}</li>)}</ul><Link className="studio-action" href={offer.inquiry === "founder" ? "/content-coaching" : offer.inquiry === "brand" ? "/brand-partnerships" : offer.inquiry === "agency" ? "/workshops" : `/?inquiry=${offer.inquiry}#brief-form`}>{offer.inquiry === "agency" ? "Explore the workshop" : offer.inquiry === "brand" ? "Explore brand partnerships" : offer.cta}<span aria-hidden="true">↗</span></Link></div>
+          <div className="studio-offer-content">
+            <p className="studio-eyebrow">{offer.label}</p>
+            <h2>{offer.title}</h2>
+            <p>{offer.copy}</p>
+            <ul>{offer.formats.split(' / ').map(point => <li key={point}>{point}</li>)}</ul>
+            <Link className="studio-action" href={offer.inquiry === "founder" ? "/content-coaching" : offer.inquiry === "brand" ? "/brand-partnerships" : offer.inquiry === "agency" ? "/workshops" : `/?inquiry=${offer.inquiry}#brief-form`}>{offer.inquiry === "agency" ? "Explore the workshop" : offer.inquiry === "brand" ? "Explore brand partnerships" : offer.cta}<span aria-hidden="true">↗</span></Link>
+            {offer.inquiry === "agency" && (
+              <Link href="/executive-advisory" className="mt-3 flex min-h-11 w-fit items-center gap-2 text-sm text-[var(--accent)]">
+                <span className="underline underline-offset-4">Explore 1:1 executive advisory</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            )}
+          </div>
         </StudioWindow>)}
       </div>
       <CommunityStories placement="reel" />
