@@ -16,7 +16,6 @@ export const metadata: Metadata = {
     images: [{ url: "/studio/assets/naya-hero-updated.jpg", width: 1752, height: 2336, alt: "Naya Bere, The Black Female Engineer" }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/studio/assets/naya-hero-updated.jpg"] },
-  icons: { icon: "/studio/assets/favicon.svg" },
 };
 
 export default function Home() {

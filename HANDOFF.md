@@ -1,3 +1,8 @@
+# Site-wide favicon, December 16, 2026
+
+- The shared Next.js icon in `src/app/icon.svg` uses the Open Studio butter-yellow italic n. The homepage inherits it along with the rest of the site. Keep all pages on the same versioned icon URL.
+- Naya wants reported site defects investigated, fixed and verified, even when phrased as “why”. If a fix is blocked, explain the specific blocker and what remains. Respect the scope of the request and existing deployment permissions.
+
 # Executive workshop brief, December 15, 2026
 
 - All five workshop downloads use the single-page Letter PDF in `public/downloads/workshops/v3/`. The sharing buttons use the canonical public workshop URL.
