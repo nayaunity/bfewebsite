@@ -1,11 +1,11 @@
 # Executive workshop brief, December 15, 2026
 
-- The updated `/workshops` page and one-page Letter PDF are prepared locally. All PDF download buttons use `public/downloads/workshops/v2/` as of December 16. The sharing buttons use the canonical public workshop URL.
-- The v2 brief uses Naya’s revised opening and bio, with Amazon and OpenAI identified as brand partners and Microsoft at AfroTech as a speaking credit. No training relationship is implied. Add a single short community quote only after securing permission for use in the forwardable PDF.
+- All five workshop downloads use the single-page Letter PDF in `public/downloads/workshops/v3/`. The sharing buttons use the canonical public workshop URL.
+- The v3 brief retains Naya’s revised opening and bio, with Amazon and OpenAI identified as brand partners and Microsoft at AfroTech as a speaking credit. It features Kimmoy M.’s October 2026 community testimonial.
 - Four audience links preselect the proposal form via `?inquiry=executive|team|agency|vc#proposal`. Only the category goes into the URL. The visitor reviews and sends an email draft. Optional referral details travel in its body. There is no CRM write or automatic email.
 - The founder example uses the existing public editing demo and finished Reel. The sample social audit remains fictional. Advisory availability and measured client results are unconfirmed.
 - December 16. The workshop grid and the readers on Home, 1:1 Coaching, About, Explore the Work, AI Video Editor Workshop and Brand Partnerships share the same dated community stories. The coaching reader sits inside the demonstration to preserve six sections.
-- Local development uses the ignored `.community-stories.local.json` file. The private review is separate. Production uses only `approvedStories` in `src/components/studio/community-stories.ts`, currently empty. Confirm each member’s edited excerpt, result, display name, title and any photo before adding their entry. Keep draft material private. Use first names with last initials, generic bot wording, the original post month and year, and the community attribution.
+- On December 16 Naya confirmed approval for all four reviewed testimonials. Development and production both use the approved display copy in `src/components/studio/community-stories.ts`. Keep review files and source posts private. Use first names with last initials, generic bot wording, original post month and year, and community attribution.
 - The production build, targeted lint, navigation, inquiry and draft tests passed. All five PDF links returned the same one-page file over HTTP. Checked phone layouts at 320 and 393 CSS pixels and tested desktop navigation, copy controls and audience selection. The email handoff was simulated without sending mail.
 
 # Microsoft share-count comparison, December 14, 2026
