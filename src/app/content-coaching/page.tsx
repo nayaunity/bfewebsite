@@ -4,6 +4,7 @@ import { PagePresenceTracker } from "@/components/PagePresenceTracker";
 import { StudioHero, WindowBar } from "@/components/studio/StudioChrome";
 import PageViewTracker from "./PageViewTracker";
 import DiscoveryApplication from "./DiscoveryApplication";
+import CommunityStories from "@/components/studio/CommunityStories";
 import styles from "./engagement.module.css";
 
 const title = "90-Day Content Coaching for Executives | Naya Bere";
@@ -61,6 +62,7 @@ export default function ContentCoachingPage() {
           <div className={styles.demoWindow}><WindowBar title="inside-my-ai-team.mp4" detail="51-second walkthrough" /><video controls playsInline preload="metadata" poster="/videos/grok-editor-demo-poster.jpg" aria-label="Watch Naya demonstrate her existing AI video editing team"><source src="/videos/grok-editor-demo.mp4" type="video/mp4" /></video><p className={styles.videoCaption}>Real footage. A working team. My final say.</p></div>
           <div><ol className={styles.roles}>{roles.map(([name,job], i) => <li key={name}><span aria-hidden="true">0{i + 1}</span><div><strong>{name}</strong><p>{job}</p></div></li>)}</ol><p className={styles.demoNote}>Your team is built around your content and your voice. This is what that approach looks like in mine.</p></div>
         </div>
+        <CommunityStories placement="workflow" />
       </section>
 
       <section className={styles.engagementPlan} aria-labelledby="engagement-title">

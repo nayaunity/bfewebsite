@@ -77,3 +77,6 @@ NBere_Resume.pdf
 # Generated production adapter for the approved studio design
 /public/studio/
 /src/components/studio/generated/
+
+# Unpublished community excerpts for local review only
+/.community-stories.local.json
