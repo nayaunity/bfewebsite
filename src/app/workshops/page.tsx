@@ -58,7 +58,7 @@ const workflow = [
 ];
 
 function BriefDownload() {
-  return <a className={`${styles.textLink} ${css.download}`} download href="/downloads/workshops/v2/Naya_Bere_Executive_Thought_Leadership_Workshop.pdf">Download workshop brief (PDF) <span aria-hidden="true">↓</span></a>;
+  return <a className={`${styles.textLink} ${css.download}`} download href="/downloads/workshops/v3/Naya_Bere_Executive_Thought_Leadership_Workshop.pdf">Download workshop brief (PDF) <span aria-hidden="true">↓</span></a>;
 }
 
 function WorkshopActions() {
@@ -106,7 +106,7 @@ export default function WorkshopsPage() {
           <a href="#why">Why it matters</a><a href="#formats">Training formats</a>
           <a href="#agenda">Agenda</a><a href="#workflow">AI workflow</a><a href="#audit">Sample audit</a>
           <a href="#deliverables">Deliverables</a>
-          {communityStories.length > 0 && <a href="#testimonials">Community stories</a>}
+          {communityStories.length > 0 && <a href="#testimonials">Testimonials</a>}
           <a href="#planning">Planning details</a><a href="#forward">Forward this brief ↗</a>
         </nav>
         <section id="why" className={styles.section}>
