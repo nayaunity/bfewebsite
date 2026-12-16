@@ -1,3 +1,9 @@
+# Executive advisory and workshop briefs, December 16, 2026
+
+- The private three-month advisory page at `/executive-advisory` uses the stage photograph for the founder section and link previews. The downloadable one-page advisory PDF retains the approved headshot. Workshops and Work with Naya link to the new page.
+- The advisory proposal and workshop forms prepare email drafts for visitor review. The coaching page retains its own qualification and booking flow. The advisory brief places implementation in month two, while coaching builds the team in month one.
+- The workshop PDF lists Microsoft and TikTok for speaking. Its footer links to `https://www.theblackfemaleengineer.com/workshops#proposal`. Keep the membership brand out of all public offer testimonials and both briefs.
+
 # Site-wide favicon, December 16, 2026
 
 - The shared Next.js icon in `src/app/icon.svg` uses the Open Studio butter-yellow italic n. The homepage inherits it along with the rest of the site. Keep all pages on the same versioned icon URL.
@@ -6,7 +12,7 @@
 # Executive workshop brief, December 15, 2026
 
 - All five workshop downloads use the single-page Letter PDF in `public/downloads/workshops/v3/`. The sharing buttons use the canonical public workshop URL.
-- The v3 brief retains Naya’s revised opening and bio, with Amazon and OpenAI identified as brand partners and Microsoft at AfroTech as a speaking credit. It features Kimmoy M.’s October 2026 community testimonial.
+- The v3 brief retains Naya’s revised opening and bio, with Amazon and OpenAI identified as brand partners. It features Kimmoy M.’s October 2026 community testimonial.
 - Four audience links preselect the proposal form via `?inquiry=executive|team|agency|vc#proposal`. Only the category goes into the URL. The visitor reviews and sends an email draft. Optional referral details travel in its body. There is no CRM write or automatic email.
 - The founder example uses the existing public editing demo and finished Reel. The sample social audit remains fictional. Advisory availability and measured client results are unconfirmed.
 - December 16. The workshop grid and the readers on Home, 1:1 Coaching, About, Explore the Work, AI Video Editor Workshop and Brand Partnerships share the same dated community stories. The coaching reader sits inside the demonstration to preserve six sections.

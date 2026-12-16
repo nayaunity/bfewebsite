@@ -29,7 +29,7 @@ export function WorkshopStories({ stories }: { stories: Story[] }) {
       <p className="studio-eyebrow">REAL PROFESSIONALS. REAL IMPLEMENTATION.</p>
       <h2 className={styles.heading} id="community-heading">From AI education<br /><em>to real-world execution.</em></h2>
       <p className={styles.lead}>See how professionals are putting the AI systems I teach to work in their own content.</p>
-      <p className={css.disclosure}>Individual experiences from members of Disgustingly Paid, my AI education community.</p>
+      <p className={css.disclosure}>These experiences come from people in my AI education community.</p>
       {results.length > 0 && <ul className={css.reported} aria-label="Results reported by individual community members">
         {results.map(({ value, caption }) => <li key={caption}><strong>{value}</strong>{caption}</li>)}
       </ul>}

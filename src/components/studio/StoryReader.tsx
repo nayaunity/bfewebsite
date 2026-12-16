@@ -9,10 +9,10 @@ export default function StoryReader({ children }: { children: ReactNode[] }) {
   const step = (by: number) => setIndex(current => (current + by + count) % count);
 
   return (
-    <aside id="testimonials" className={css.reader} aria-label="Testimonials from the Disgustingly Paid community">
+    <aside id="testimonials" className={css.reader} aria-label="Testimonials from my AI education community">
       <div className={css.intro}>
         <h3>Notes from<br /><em>my community.</em></h3>
-        <p>Members of Disgustingly Paid, my AI education community, share their experiences.</p>
+        <p>Members of my AI education community share what they’ve put into practice.</p>
       </div>
       <div className={css.pages} aria-live="polite" aria-atomic="true">
         {children.map((child, i) => (

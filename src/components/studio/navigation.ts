@@ -14,7 +14,7 @@ export const menuLinks = [
 ];
 
 const publicSections = new Set([
-  "about", "work-with-naya", "content-coaching", "brand-partnerships", "workshops", "resources", "blog", "contact", "community",
+  "about", "work-with-naya", "content-coaching", "executive-advisory", "brand-partnerships", "workshops", "resources", "blog", "contact", "community",
   "jobs", "links", "pricing", "privacy", "terms", "talks", "skool",
   "newspaper-waitlist", "building-a-tech-audience", "ai-video-editor-workshop",
   "claude-code-workshop", "claudecode", "cohort", "profile", "members", "subscription",
