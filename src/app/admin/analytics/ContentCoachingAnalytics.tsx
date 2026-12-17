@@ -1,21 +1,23 @@
 import { prisma } from "@/lib/prisma";
 
 export default async function ContentCoachingAnalytics({ todayStart }: { todayStart: Date }) {
+  // Include historical visits to the former 1:1 URL.
+  const advisoryPages = { in: ["executive-advisory", "content-coaching"] };
   const weekStart = new Date(todayStart);
   weekStart.setDate(weekStart.getDate() - 7);
   const [periods, countries] = await Promise.all([
     Promise.all([todayStart, weekStart, undefined].map(async start => {
       const [visitors, views, clicks] = await Promise.all([
-        prisma.pagePresence.groupBy({ by: ["visitorId"], where: { page: "content-coaching", ...(start ? { lastSeenAt: { gte: start } } : {}) }, _count: true }).then(rows => rows.length),
-        prisma.blogView.count({ where: { slug: "content-coaching", ...(start ? { viewedAt: { gte: start } } : {}) } }),
+        prisma.pagePresence.groupBy({ by: ["visitorId"], where: { page: advisoryPages, ...(start ? { lastSeenAt: { gte: start } } : {}) }, _count: true }).then(rows => rows.length),
+        prisma.blogView.count({ where: { slug: advisoryPages, ...(start ? { viewedAt: { gte: start } } : {}) } }),
         prisma.linkClick.count({ where: { linkId: "content-coaching-discovery", ...(start ? { clickedAt: { gte: start } } : {}) } }),
       ]);
       return { visitors, views, clicks };
     })),
-    prisma.pagePresence.groupBy({ by: ["country"], where: { page: "content-coaching", country: { not: null } }, _count: { visitorId: true }, orderBy: { _count: { visitorId: "desc" } }, take: 10 }),
+    prisma.pagePresence.groupBy({ by: ["country"], where: { page: advisoryPages, country: { not: null } }, _count: { visitorId: true }, orderBy: { _count: { visitorId: "desc" } }, take: 10 }),
   ]);
   return <div className="mb-8">
-    <h2 className="font-serif text-xl text-[var(--foreground)] mb-4">90-Day Content Coaching</h2>
+    <h2 className="font-serif text-xl text-[var(--foreground)] mb-4">Executive Content Advisory</h2>
     <div className="grid gap-4 lg:grid-cols-3">
       {([['visitors', 'Unique visitors'], ['views', 'Page views'], ['clicks', 'Discovery-call clicks']] as const).map(([key, label]) => <div key={key} className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-4"><p className="text-sm text-[var(--gray-600)] mb-3">{label}</p><div className="flex gap-6">{periods.map((period, i) => <div key={i}><p className="text-2xl font-bold">{period[key]}</p><p className="text-xs text-[var(--gray-600)]">{['Today', 'Week', 'All time'][i]}</p></div>)}</div></div>)}
     </div>

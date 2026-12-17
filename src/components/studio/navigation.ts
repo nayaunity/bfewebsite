@@ -7,14 +7,14 @@ export const primaryLinks = [
 export const menuLinks = [
   { href: "/", label: "The studio" },
   ...primaryLinks,
-  { href: "/content-coaching", label: "The 90-day engagement" },
+  { href: "/executive-advisory", label: "Executive Content Advisory" },
   { href: "/brand-partnerships", label: "Brand partnerships" },
   { href: "/workshops", label: "Agency & VC workshops" },
   { href: "/blog", label: "The notes" },
 ];
 
 const publicSections = new Set([
-  "about", "work-with-naya", "content-coaching", "executive-advisory", "brand-partnerships", "workshops", "resources", "blog", "contact", "community",
+  "about", "work-with-naya", "executive-advisory", "brand-partnerships", "workshops", "resources", "blog", "contact", "community",
   "jobs", "links", "pricing", "privacy", "terms", "talks", "skool",
   "newspaper-waitlist", "building-a-tech-audience", "ai-video-editor-workshop",
   "claude-code-workshop", "claudecode", "cohort", "profile", "members", "subscription",

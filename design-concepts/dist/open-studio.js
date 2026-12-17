@@ -5,7 +5,7 @@ function desktopBar(label, detail = '') {
 function coachingDesktop() {
   const wave = [10,18,29,15,36,50,31,20,44,64,47,28,14,30,52,66,39,23,47,58,34,17,27,43,30,12];
   return `<aside class="coaching-desktop" aria-labelledby="coaching-title">
-    <p class="coaching-label">1:1 CONTENT COACHING <span>3 MONTHS</span></p>
+    <p class="coaching-label">EXECUTIVE CONTENT ADVISORY <span>3 MONTHS</span></p>
     <h3 id="coaching-title">Your expertise.<br><em>Market influence.</em></h3>
     <div class="coaching-canvas" role="img" aria-label="Your ideas become a voice guide and an AI-assisted content draft, built together with Naya.">
       <div class="coaching-voice" aria-hidden="true">${desktopBar('your-ideas.m4a', '01')}
@@ -19,7 +19,7 @@ function coachingDesktop() {
       </div>
       <div class="coaching-presence" aria-hidden="true">${headshot('',true)}<span>Built<br><em>together.</em></span></div>
     </div>
-    <div class="coaching-footer"><p>For founders & executives.<br>A public voice that builds trust. An AI team to sustain it.</p><a class="text-link" href="${live}/content-coaching">Explore the 90-day engagement <span aria-hidden="true">↗</span></a></div>
+    <div class="coaching-footer"><p>For founders & executives.<br>A public voice that builds trust. An AI team to sustain it.</p><a class="text-link" href="${live}/executive-advisory">Explore the 1:1 engagement <span aria-hidden="true">↗</span></a></div>
   </aside>`;
 }
 
@@ -31,8 +31,8 @@ function openStudioPage() {
       <a class="collage-folder" href="${live}/brand-partnerships" aria-label="Explore brand partnerships"><span class="folder-graphic" aria-hidden="true"><i></i></span><span>brand partnerships</span></a>
       <a class="collage-window collage-content-window" href="${live}/brand-partnerships" aria-label="Explore brand partnerships"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Behind the scenes</span><span aria-hidden="true">↗</span></span><img src="assets/naya-on-set.jpg" alt="Naya on set behind a camera" width="1179" height="960"><span class="collage-window-caption">The story is the work.</span></a>
       <button class="collage-window collage-ai-window" data-project="editor" aria-label="Watch the AI editing team demo"><span class="collage-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI editing team</span><span aria-hidden="true">↗</span></span><img src="assets/editor-poster.jpg" alt="Preview of Naya’s AI editing workflow"><span class="collage-play"><span aria-hidden="true">▶</span> Watch the build</span></button>
-      <div class="collage-caption"><span>Brand partnerships.<br> Content coaching for leaders.</span></div>
-      <div class="collage-dock" role="group" aria-label="Explore ways to work together"><a class="collage-dock-service" href="${live}/brand-partnerships">Brands</a><a class="collage-dock-service" href="${live}/content-coaching">Coaching</a><a class="collage-dock-service" href="${live}/workshops">Workshops</a><button class="collage-motion-toggle" type="button" aria-label="Pause floating animation" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="collage-motion-pause" d="M4 3h3v10H4zm5 0h3v10H9z"/><path class="collage-motion-play" d="M4 2.5 13 8l-9 5.5z"/></svg></button><a href="#studio-intro" aria-label="Explore the rest of the studio"><span aria-hidden="true">↘</span></a></div>
+      <div class="collage-caption"><span>Brand partnerships.<br> Executive Content Advisory.</span></div>
+      <div class="collage-dock" role="group" aria-label="Explore ways to work together"><a class="collage-dock-service" href="${live}/brand-partnerships">Brands</a><a class="collage-dock-service" href="${live}/executive-advisory">Advisory</a><a class="collage-dock-service" href="${live}/workshops">Workshops</a><button class="collage-motion-toggle" type="button" aria-label="Pause floating animation" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="collage-motion-pause" d="M4 3h3v10H4zm5 0h3v10H9z"/><path class="collage-motion-play" d="M4 2.5 13 8l-9 5.5z"/></svg></button><a href="#studio-intro" aria-label="Explore the rest of the studio"><span aria-hidden="true">↘</span></a></div>
       <span class="collage-selected-note" aria-hidden="true">your expertise. out in the world.</span>
       </div>
       <div class="collage-heading">
@@ -78,7 +78,7 @@ function openStudioPage() {
     <div data-community-stories></div>
     <section class="os-founder" id="about" aria-labelledby="founder-title">
       <div class="os-founder-heading"><p class="os-index">04 / The person behind it</p><span>Software engineer. Creator. Business owner.</span></div>
-      <div class="os-founder-layout">${toolPortrait()}<div class="os-founder-copy">${desktopBar('A little about me', 'Read me')}<h2 id="founder-title">I do this<br> in my own<br> <em>business.</em></h2><p>I started The Black Female Engineer to bring more people into the conversation around technology. It’s grown into a community of 350K+ and a business I’m building every day.</p><p>That audience is the result of making technical ideas clear, useful, and worth returning to. I bring the same creative judgment and engineering discipline to your brand or leadership team: a distinct perspective, backed by a system that protects it.</p><a class="text-link" href="${live}/about">A little more about me <span aria-hidden="true">↗</span></a><div class="os-founder-note"><span class="small-folder" aria-hidden="true"></span><span>After the three months</span><h3>A system you<br> <em>keep using.</em></h3><p>Continue with monthly review and tuning, or use your trained AI system independently.</p><a class="text-link" href="${live}/content-coaching#ownership-title">See what you take with you <span aria-hidden="true">↗</span></a></div></div></div>
+      <div class="os-founder-layout">${toolPortrait()}<div class="os-founder-copy">${desktopBar('A little about me', 'Read me')}<h2 id="founder-title">I do this<br> in my own<br> <em>business.</em></h2><p>I started The Black Female Engineer to bring more people into the conversation around technology. It’s grown into a community of 350K+ and a business I’m building every day.</p><p>That audience is the result of making technical ideas clear, useful, and worth returning to. I bring the same creative judgment and engineering discipline to your brand or leadership team: a distinct perspective, backed by a system that protects it.</p><a class="text-link" href="${live}/about">A little more about me <span aria-hidden="true">↗</span></a><div class="os-founder-note"><span class="small-folder" aria-hidden="true"></span><span>After the three months</span><h3>A system you<br> <em>keep using.</em></h3><p>Continue with monthly review and tuning, or use your trained AI system independently.</p><a class="text-link" href="${live}/executive-advisory#ownership-title">See what you take with you <span aria-hidden="true">↗</span></a></div></div></div>
       <div class="os-founder-signature" aria-hidden="true">Naya.</div>
     </section>
 

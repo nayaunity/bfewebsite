@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export async function GET(request: NextRequest) {
   const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "";
   const qualified = verifyQualificationToken(request.cookies.get(QUALIFICATION_COOKIE)?.value, secret);
-  if (!qualified) return NextResponse.redirect(new URL("/content-coaching#discovery-call", request.url), { status: 303, headers: { "Cache-Control": "no-store" } });
+  if (!qualified) return NextResponse.redirect(new URL("/executive-advisory#discovery-call", request.url), { status: 303, headers: { "Cache-Control": "no-store" } });
 
   const bookingUrl = "https://calendly.com/naya-bfepartnerships/15-minute-chat";
   after(async () => {

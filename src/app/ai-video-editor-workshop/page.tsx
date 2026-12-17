@@ -27,7 +27,7 @@ export default function AIEditingProject() {
       </div>
       <div className="studio-process-grid">{stages.map((stage, i) => <StudioWindow key={stage.title} title={`0${i + 1} / The process`}><div className="studio-editorial-content"><h2>{stage.title}</h2><p>{stage.text}</p></div></StudioWindow>)}</div>
       <CommunityStories placement="footage" />
-      <section className="studio-next-step"><p className="studio-eyebrow">YOUR EXPERTISE IS A BUSINESS ASSET</p><h2>Build trust in your thinking.<br /><em>Scale the voice behind it.</em></h2><p>Buyers need a reason to trust your judgment before they choose your company. In the 90-day engagement, we sharpen your positioning and build an AI content team that brings your expertise into the conversations that matter.</p><Link className="studio-action" href="/content-coaching">Discuss content coaching <span aria-hidden="true">↗</span></Link><Link className="studio-text-link" href="/#work">Back to the studio’s work →</Link></section>
+      <section className="studio-next-step"><p className="studio-eyebrow">YOUR EXPERTISE IS A BUSINESS ASSET</p><h2>Build trust in your thinking.<br /><em>Scale the voice behind it.</em></h2><p>Buyers need a reason to trust your judgment before they choose your company. In the 90-day engagement, we sharpen your positioning and build an AI content team that brings your expertise into the conversations that matter.</p><Link className="studio-action" href="/executive-advisory">Explore Executive Content Advisory <span aria-hidden="true">↗</span></Link><Link className="studio-text-link" href="/#work">Back to the studio’s work →</Link></section>
     </main>
   </>;
 }

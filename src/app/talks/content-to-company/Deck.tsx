@@ -317,7 +317,7 @@ export default function Deck() {
                   </a>
                 </p>
                 <p className="opacity-85 leading-snug">
-                  Content coaching for founders and executives, with AI systems for scale.
+                  Executive Content Advisory for founders and executives, with AI systems for scale.
                 </p>
               </li>
             </ul>
@@ -570,7 +570,7 @@ export default function Deck() {
                 .
               </p>
               <p className="mt-1 text-sm md:text-base opacity-85">
-                Content coaching, brand partnerships, and workshops for agencies and VC teams.
+                Executive Content Advisory, brand partnerships, and workshops for agencies and VC teams.
               </p>
             </div>
             <p className="font-script text-3xl md:text-4xl mt-6 text-[var(--deck-rose)]">Naya</p>

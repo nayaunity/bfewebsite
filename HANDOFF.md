@@ -1,7 +1,8 @@
-# Executive advisory and workshop briefs, December 16, 2026
+# Executive Content Advisory and workshop briefs, December 17, 2026
 
-- The private three-month advisory page at `/executive-advisory` uses the stage photograph for the founder section and link previews. The downloadable one-page advisory PDF retains the approved headshot. Workshops and Work with Naya link to the new page.
-- The advisory proposal and workshop forms prepare email drafts for visitor review. The coaching page retains its own qualification and booking flow. The advisory brief places implementation in month two, while coaching builds the team in month one.
+- Executive Content Advisory is the only 90-day 1:1 offer. Use `/executive-advisory` everywhere. The former `/content-coaching` URL and v1 download links redirect to their current equivalents. The founder section, link previews and v2 one-pager use Naya's stage photo.
+- The team is built in month one, refined in month two and handed over in month three. Keep the one-pager accessible at the top of the advisory page and on Work with Naya.
+- Direct applicants use `#discovery-call` and the existing server-side qualification checks before scheduling. Agency referrals use `#proposal` on that same page. The proposal and workshop forms prepare email drafts for visitor review.
 - The workshop PDF lists Microsoft and TikTok for speaking. Its footer links to `https://www.theblackfemaleengineer.com/workshops#proposal`. Keep the membership brand out of all public offer testimonials and both briefs.
 
 # Site-wide favicon, December 16, 2026

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { editorialLink, internalPageHref, isRetiredOfferLink, hasSharedNavigation } from "./navigation.ts";
+import { menuLinks, editorialLink, internalPageHref, isRetiredOfferLink, hasSharedNavigation } from "./navigation.ts";
 
 const preview = "http://localhost:4319/about";
 test("same-site links keep paths, queries and anchors on the current deployment", () => {
@@ -25,5 +25,11 @@ test("editorial links keep BFE pages in the same tab and retire old purchase des
 });
 
 test("dedicated B2B pages retain the shared site navigation", () => {
-  for (const path of ["/brand-partnerships", "/workshops", "/executive-advisory", "/content-coaching"]) assert.equal(hasSharedNavigation(path), true);
+  for (const path of ["/brand-partnerships", "/workshops", "/executive-advisory"]) assert.equal(hasSharedNavigation(path), true);
+});
+
+test("one menu destination represents the 1:1 engagement", () => {
+  assert.deepEqual(menuLinks.filter(link => ["/executive-advisory", "/content-coaching"].includes(link.href)), [
+    { href: "/executive-advisory", label: "Executive Content Advisory" },
+  ]);
 });

@@ -20,7 +20,7 @@ export function buildProposalDraft(form: FormData, kind: ProposalKind = "worksho
   if (!type || !field("name") || !field("email") || !field("organization")) return null;
 
   const subject = type === "advisory"
-    ? "Private advisory proposal request | Executive AI Content Advisory"
+    ? "Private advisory proposal request | Executive Content Advisory"
     : `Workshop proposal request | ${workshopTypes[type]}`;
   const fields = [
     ["Name", "name"], ["Work email", "email"], ["Organization / agency", "organization"],
@@ -35,7 +35,7 @@ export function buildProposalDraft(form: FormData, kind: ProposalKind = "worksho
   ];
   const details = fields.filter(([, key]) => field(key)).map(([label, key]) => `${label}: ${field(key)}`);
   const introduction = type === "advisory"
-    ? "I’d like to request a proposal for private, one-to-one Executive AI Content Advisory."
+    ? "I’d like to request a proposal for private, one-to-one Executive Content Advisory."
     : `I’d like to request a proposal for executive thought leadership training.\r\n\r\nWorkshop for: ${workshopTypes[type]}`;
   const body = [
     "Hi Naya,", "", introduction, "", ...details,

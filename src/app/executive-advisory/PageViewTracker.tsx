@@ -7,7 +7,7 @@ export default function PageViewTracker() {
     fetch("/api/blog/view", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug: "content-coaching", title: "90-Day Content Coaching" }),
+      body: JSON.stringify({ slug: "executive-advisory", title: "Executive Content Advisory" }),
     }).catch(() => {});
   }, []);
   return null;
