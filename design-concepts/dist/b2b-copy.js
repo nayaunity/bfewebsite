@@ -13,10 +13,10 @@ const studioOffers = [
     cta:'Plan a workshop', subject:'Content Workshop Inquiry', inquiry:'agency'
   },
   {
-    label:'1:1 content coaching', title:'Turn invisible expertise into a reason to choose you.',
-    copy:'A 90-day engagement for founders and executives whose expertise should carry more weight in the market. We sharpen your point of view, connect it to the decisions your buyers face, and build an AI content team around your brand. Build the team in month one, hone what works in month two, and establish sustainable autonomous operations in month three.',
-    formats:'Weekly 1:1 content coaching / Executive positioning & voice guide / Your AI content team / Shared support channel / Monthly results report',
-    cta:'Discuss 1:1 coaching', subject:'Executive Content Coaching Inquiry', inquiry:'founder'
+    label:'Executive Content Advisory', title:'Turn invisible expertise into a reason to choose you.',
+    copy:'In 90 days, we turn the decisions you make and the questions buyers ask into content that shows how you think. We build your AI content team in month one, refine what works in month two and hand over a system your team can run in month three.',
+    formats:'Weekly 1:1 working sessions / Executive positioning & voice guide / Your AI content team / Shared support channel / Monthly results report',
+    cta:'Explore the 1:1 engagement', subject:'Executive Content Advisory Inquiry', inquiry:'founder'
   }
 ];
 
@@ -34,31 +34,31 @@ const studioPaths = {
     ambition:'build trust in our clients’ leadership',
     title:'Their expertise. A stronger reason to trust.',
     description:'Start with a half-day workshop and an individual social audit for each executive. Clarify the perspective their buyers need to hear and how to communicate it. For deeper support, the 90-day engagement builds an AI content team to sustain that public voice.',
-    category:'Agency workshops & executive coaching', project:'editor',
+    category:'Agency workshops & advisory', project:'editor',
     question:'Which client leaders are you supporting, what gets in the way of their content, and are you exploring a workshop or 1:1 support?'
   },
   founder: {
-    pronoun:'I’m', phrase:'a founder', subject:'Founder Content Coaching Inquiry',
+    pronoun:'I’m', phrase:'a founder', briefType:'executive',
     ambition:'make my expertise an advantage for my business',
     title:'Give buyers a reason to believe in your thinking.',
     description:'Your perspective can help buyers understand why your company belongs in the conversation. Over 90 days, we sharpen that perspective, build your AI content team, and establish a consistent public voice that reflects your judgment.',
-    category:'Founder content coaching', project:'editor',
+    project:'editor',
     question:'What are you building, what do you want to be known for, and where does content currently get stuck?'
   },
   executive: {
-    pronoun:'I’m', phrase:'an executive', subject:'Executive Content Coaching Inquiry',
+    pronoun:'I’m', phrase:'an executive', subject:'Executive Content Advisory Inquiry',
     ambition:'shape how the market understands my expertise',
     title:'Your judgment deserves a wider audience.',
     description:'Make your expertise visible to the people weighing important business decisions. The 90-day engagement develops your positioning and public voice, then builds an AI content team that keeps your branding and judgment consistent as you scale.',
-    category:'Executive content coaching', project:'editor',
+    category:'Executive Content Advisory', project:'editor',
     question:'What is your role, who do you want to reach, and what makes it hard to share your expertise consistently?'
   },
   vc: {
     pronoun:'We’re', phrase:'a VC firm', subject:'Portfolio Founder Workshop Inquiry',
     ambition:'help our portfolio founders earn buyer confidence',
     title:'Put founder expertise in front of the right buyers.',
-    description:'A half-day content workshop for 15 to 30 portfolio founders, with individual social audits. Founders who want hands-on support can continue into 1:1 content coaching, with the option for your firm to sponsor it.',
+    description:'A half-day content workshop for 15 to 30 portfolio founders, with individual social audits. Founders who want hands-on support can continue into Executive Content Advisory, with the option for your firm to sponsor it.',
     category:'VC portfolio workshops', project:'editor',
-    question:'How many portfolio founders would take part, what do they need help with, and are you considering a workshop or sponsored coaching?'
+    question:'How many portfolio founders would take part, what do they need help with, and are you considering a workshop or sponsored advisory?'
   }
 };

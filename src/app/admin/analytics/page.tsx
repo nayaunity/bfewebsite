@@ -41,6 +41,7 @@ function getCountryName(code: string): string {
 // numbers reflect actual blog content.
 const NON_BLOG_SLUGS = [
   "content-coaching",
+  "executive-advisory",
   "brand-partnerships",
   "workshops",
   "claudecode",

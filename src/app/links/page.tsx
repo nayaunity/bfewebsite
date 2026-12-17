@@ -60,7 +60,7 @@ function SocialIcon({ icon }: { icon: string }) {
 export default async function LinksPage() {
   // Curated alongside the homepage. Legacy database promotions are not public offers.
   const links = [
-    { id: "studio-work", title: "Work with Naya", description: "Brand partnerships, content workshops, and 1:1 coaching", url: "/work-with-naya", image: null, featured: true },
+    { id: "studio-work", title: "Work with Naya", description: "Brand partnerships, content workshops, and Executive Content Advisory", url: "/work-with-naya", image: null, featured: true },
     { id: "studio-about", title: "Get to know me", description: "The engineer, creator, and founder behind the work", url: "/about", image: null, featured: false },
     { id: "studio-blueprint", title: "The Content Engineering Blueprint", description: "The thinking and systems behind my content", url: "/resources/content-engineering-blueprint", image: null, featured: false },
     { id: "studio-editor", title: "Inside my AI editing workflow", description: "A working project from my own business", url: "/ai-video-editor-workshop", image: null, featured: false },

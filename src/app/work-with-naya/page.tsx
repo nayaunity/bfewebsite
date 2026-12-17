@@ -3,11 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { PagePresenceTracker } from "@/components/PagePresenceTracker";
 import { StudioHero, StudioWindow } from "@/components/studio/StudioChrome";
+import { AdvisoryDownload } from "@/components/studio/AdvisoryDownload";
 import offers from "@/components/studio/generated/offers.json";
 import PageViewTracker from "./PageViewTracker";
 
 const title = "Work with Naya | The Black Female Engineer";
-const description = "Brand partnerships, content workshops, and 1:1 content coaching for founders and executives. Creative thinking, with AI systems for scale.";
+const description = "Brand partnerships, content workshops, and Executive Content Advisory for founders and executives. Creative thinking, with AI systems for scale.";
 export const metadata = {
   title, description,
   openGraph: { title, description, url: "/work-with-naya", type: "website", images: [{ url: "/studio/assets/naya-on-set.jpg", alt: "Naya on a creator shoot" }] },
@@ -28,13 +29,8 @@ export default function WorkWithNayaPage() {
             <h2>{offer.title}</h2>
             <p>{offer.copy}</p>
             <ul>{offer.formats.split(' / ').map(point => <li key={point}>{point}</li>)}</ul>
-            <Link className="studio-action" href={offer.inquiry === "founder" ? "/content-coaching" : offer.inquiry === "brand" ? "/brand-partnerships" : offer.inquiry === "agency" ? "/workshops" : `/?inquiry=${offer.inquiry}#brief-form`}>{offer.inquiry === "agency" ? "Explore the workshop" : offer.inquiry === "brand" ? "Explore brand partnerships" : offer.cta}<span aria-hidden="true">↗</span></Link>
-            {offer.inquiry === "agency" && (
-              <Link href="/executive-advisory" className="mt-3 flex min-h-11 w-fit items-center gap-2 text-sm text-[var(--accent)]">
-                <span className="underline underline-offset-4">Explore 1:1 executive advisory</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
-            )}
+            <Link className="studio-action" href={offer.inquiry === "founder" ? "/executive-advisory" : offer.inquiry === "brand" ? "/brand-partnerships" : offer.inquiry === "agency" ? "/workshops" : `/?inquiry=${offer.inquiry}#brief-form`}>{offer.inquiry === "agency" ? "Explore the workshop" : offer.inquiry === "brand" ? "Explore brand partnerships" : offer.cta}<span aria-hidden="true">↗</span></Link>
+            {offer.inquiry === "founder" && <div className="mt-3 text-sm"><AdvisoryDownload /></div>}
           </div>
         </StudioWindow>)}
       </div>

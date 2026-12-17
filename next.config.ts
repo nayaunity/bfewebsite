@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/content-coaching", destination: "/executive-advisory", permanent: true },
+      {
+        source: "/downloads/executive-advisory/v1/Naya_Bere_Executive_AI_Content_Advisory.pdf",
+        destination: "/downloads/executive-advisory/v2/Naya_Bere_Executive_Content_Advisory.pdf",
+        permanent: true,
+      },
+      {
+        source: "/downloads/executive-advisory/v1/brief-preview.jpg",
+        destination: "/downloads/executive-advisory/v2/brief-preview.jpg",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

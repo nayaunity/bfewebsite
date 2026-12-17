@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import styles from "./engagement.module.css";
+import styles from "./discovery.module.css";
 
 type Result = "qualified" | "not-ready" | null;
 
 export default function DiscoveryApplication() {
-  const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<Result>(null);
   const [error, setError] = useState("");
@@ -42,12 +41,6 @@ export default function DiscoveryApplication() {
     }
   }
 
-  if (!open) return <div className={styles.booking}>
-    <span className={styles.calendarIcon} aria-hidden="true">90<small>DAYS TO BUILD</small></span>
-    <button type="button" className="studio-action" onClick={() => setOpen(true)}>Apply for a discovery call <span aria-hidden="true">↗</span></button>
-    <p>A few questions first.<br />A conversation with Naya if it’s a fit.</p>
-  </div>;
-
   if (result) return <div className={styles.applicationResult} ref={resultRef} tabIndex={-1} role="status">
     <p className="studio-eyebrow">{result === "qualified" ? "LET’S TALK" : "A BETTER NEXT STEP"}</p>
     <h3>{result === "qualified" ? "This looks like a fit." : "Let’s meet when you’re ready."}</h3>
@@ -66,11 +59,11 @@ export default function DiscoveryApplication() {
     <fieldset disabled={pending}>
       <legend>Before we find a time</legend>
       <label htmlFor="coaching-goal">What would you like your content to do for your business, and what’s getting in the way?</label>
-      <textarea autoFocus id="coaching-goal" name="goal" required minLength={30} maxLength={2000} defaultValue={answers.goal} rows={4} placeholder="The outcome you want and the challenge you’re facing" aria-describedby="coaching-goal-hint" />
+      <textarea id="coaching-goal" name="goal" required minLength={30} maxLength={2000} defaultValue={answers.goal} rows={4} placeholder="The outcome you want and the challenge you’re facing" aria-describedby="coaching-goal-hint" />
       <p id="coaching-goal-hint" className={styles.applicationHint}>A couple of sentences is enough.</p>
 
       <fieldset className={styles.choices}>
-        <legend>Are you ready to put a meaningful investment towards building your content brand and AI team?</legend>
+        <legend>Are you ready to put a meaningful investment towards building your public voice and AI content team?</legend>
         <label><input type="radio" name="investment" value="ready" defaultChecked={answers.investment === "ready"} required />Yes, I’m ready to invest.</label>
         <label><input type="radio" name="investment" value="approval" defaultChecked={answers.investment === "approval"} />I need to secure the investment first.</label>
         <label><input type="radio" name="investment" value="exploring" defaultChecked={answers.investment === "exploring"} />I’m exploring, not ready to invest yet.</label>

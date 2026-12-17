@@ -29,7 +29,7 @@ function setup(search = '') {
 
 for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
   const { element, window } = setup(`?inquiry=${path}`);
-  assert.equal(element('#brief-type').value, path);
+  assert.equal(element('#brief-type').value, path === 'founder' ? 'executive' : path);
   assert.equal(element('#visitor-type').value, path);
   element('#brief-company').value = '  Acme & Co  ';
   element('#brief-context').value = '  A founder’s voice.\nA clear point of view.  ';
@@ -41,6 +41,10 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
   assert.equal(draft.protocol, 'mailto:');
   assert.equal(draft.pathname, 'naya@bfepartnerships.com');
   assert.match(draft.searchParams.get('subject'), /Inquiry$/);
+  if (path === 'founder' || path === 'executive') {
+    assert.equal(draft.searchParams.get('subject'), 'Executive Content Advisory Inquiry');
+    assert.match(draft.searchParams.get('body'), path === 'founder' ? /I’m a founder/ : /I’m an executive/);
+  }
   assert.match(draft.searchParams.get('body'), /Acme & Co/);
   assert.match(draft.searchParams.get('body'), /A founder’s voice.\nA clear point of view./);
   element('#brief-type').value = 'brand';
@@ -48,7 +52,7 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
   assert.equal(element('#visitor-type').value, 'brand');
   element('#visitor-type').value = path;
   element('#visitor-type').handlers.change();
-  assert.equal(element('#brief-type').value, path);
+  assert.equal(element('#brief-type').value, path === 'founder' ? 'executive' : path);
 }
 {
   const { element, offers, window } = setup('?inquiry=unknown');
@@ -62,7 +66,7 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
     assert.match(element('#experience-dialog-content').innerHTML, new RegExp(`data-inquiry="${path}"`));
     element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry: path } }) } });
     assert.equal(element('#experience-dialog').open, false);
-    assert.equal(element('#brief-type').value, path);
+    assert.equal(element('#brief-type').value, path === 'founder' ? 'executive' : path);
     assert.ok(element('#brief-type').focused);
   });
 }
@@ -72,11 +76,15 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
   assert.equal(photoLayers.length, 3);
   photoLayers.forEach(layer => assert.match(layer, /style="visibility:hidden"/, 'The server HTML must never expose an incomplete portrait.'));
   assert.doesNotMatch(html, /data-offer=/, 'Homepage offers must lead directly to the composer, without a repeated sales modal.');
+  assert.doesNotMatch(html, /content-coaching|content coaching/i);
+  assert.match(html, /Executive Content Advisory/i);
+  const briefTopics = html.match(/<select id="brief-type"[^>]*>(.*?)<\/select>/)[1];
+  assert.equal((briefTopics.match(/Executive Content Advisory/g) || []).length, 1);
   const inquiries = [...html.matchAll(/<a[^>]*href="#brief-form"[^>]*data-inquiry="([^"]+)"[^>]*>/g)].map(match => match[1]);
   assert.deepEqual(inquiries, ['agency']);
   assert.doesNotMatch(html, /coaching graduate|returning client|value="support"|data-inquiry="support"/);
-  assert.match(html, /href="\/content-coaching#ownership-title">See what you take with you/);
-  assert.match(html, /href="\/content-coaching">Explore the 90-day engagement/);
+  assert.match(html, /href="\/executive-advisory#ownership-title">See what you take with you/);
+  assert.match(html, /href="\/executive-advisory">Explore the 1:1 engagement/);
   const { element } = setup();
   for (const inquiry of inquiries) {
     element('root').handlers.click({ target: { closest: () => ({ dataset: { inquiry } }) } });
@@ -89,7 +97,7 @@ for (const path of ['brand', 'agency', 'founder', 'executive', 'vc']) {
   element('#visitor-type').value = 'vc';
   element('#visitor-type').handlers.change();
   assert.equal(element('.invitation-work-link').href, '/workshops');
-  for (const [inquiry, destination] of Object.entries({brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/content-coaching',executive:'/content-coaching'})) {
+  for (const [inquiry, destination] of Object.entries({brand:'/brand-partnerships',agency:'/workshops',vc:'/workshops',founder:'/executive-advisory',executive:'/executive-advisory'})) {
     const context = setup(`?inquiry=${inquiry}`);
     assert.equal(context.element('.invitation-work-link').href, destination);
   }
