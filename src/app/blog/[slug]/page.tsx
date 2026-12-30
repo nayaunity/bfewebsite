@@ -188,6 +188,42 @@ function renderContent(content: string) {
       continue;
     }
 
+    // Handle blockquotes (group consecutive "> " lines into one quote)
+    if (trimmed.startsWith(">")) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i++;
+        // Allow a single blank line between lines of the same quote
+        if (
+          i < lines.length &&
+          !lines[i].trim() &&
+          i + 1 < lines.length &&
+          lines[i + 1].trim().startsWith(">")
+        ) {
+          i++;
+        }
+      }
+      elements.push(
+        <blockquote
+          key={keyIndex++}
+          className="my-6 border-l-4 border-[var(--accent)] bg-[var(--surface-warm)] rounded-r-2xl pl-5 pr-5 py-4"
+        >
+          {quoteLines
+            .filter((quoteLine) => quoteLine.length > 0)
+            .map((quoteLine, quoteIndex) => (
+              <p
+                key={`q-${keyIndex}-${quoteIndex}`}
+                className="text-[var(--foreground)] leading-relaxed mb-3 last:mb-0"
+              >
+                {parseInlineMarkdown(quoteLine, `q-${keyIndex}-${quoteIndex}`)}
+              </p>
+            ))}
+        </blockquote>
+      );
+      continue;
+    }
+
     // Handle h3 headings FIRST (more specific match)
     if (trimmed.startsWith("### ")) {
       elements.push(
