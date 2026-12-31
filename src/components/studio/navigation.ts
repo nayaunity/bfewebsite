@@ -41,7 +41,8 @@ export function isRetiredOfferLink(href: string) {
   const internal = internalPageHref(href, "https://www.theblackfemaleengineer.com");
   const pathname = internal?.split(/[?#]/)[0];
   if (pathname && ["/pricing", "/claudecode", "/claude-code-workshop", "/cohort", "/building-a-tech-audience", "/skool-creators", "/skool-waitlist", "/newspaper-waitlist", "/auto-apply", "/auto-apply/landing"].includes(pathname)) return true;
-  if (/^https?:\/\/(?:www\.)?skool\.com\/(?:disgustingly-paid|bigstage)(?:\/|$)/i.test(href) || href.startsWith("https://buy.stripe.com/5kQeVcfop7f91y36Ni1VK00")) {
+  // Disgustingly Paid is still sold, so its Skool links stay live in editorial copy.
+  if (/^https?:\/\/(?:www\.)?skool\.com\/bigstage(?:\/|$)/i.test(href) || href.startsWith("https://buy.stripe.com/5kQeVcfop7f91y36Ni1VK00")) {
     return true;
   }
   return false;
